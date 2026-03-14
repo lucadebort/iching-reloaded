@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Ching Oracle - Ancient Wisdom, Living Guidance</title>
+  <meta name="description" content="Consult the oldest oracle on Earth. Cast hexagrams with the traditional three-coin method. All 64 hexagrams with Wilhelm/Baynes translations. AI-powered interpretation that speaks to your question.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:title" content="I Ching Oracle">
+  <meta property="og:description" content="Consult the oldest oracle on Earth. 3,000 years of wisdom in your pocket.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ichingoracle.app">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* App fonts — src/design/theme.ts */
+      --serif: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* Dark theme (default) */
+    [data-theme="dark"] {
+      --void: #0a0a0f;
+      --surface: #12121a;
+      --gold: #C9A55C;
+      --gold-light: #DDB877;
+      --gold-dim: #7A6530;
+      --gold-glow: #E8CFA0;
+      --gold-muted: #A08050;
+      --text: #e8e6e3;
+      --text-secondary: #b8b6b3;
+      --text-muted: #8a8a9a;
+      --violet: #8b5cf6;
+      --border-subtle: rgba(255,255,255,0.06);
+    }
+
+    /* Light theme */
+    [data-theme="light"] {
+      --void: #f5f3ef;
+      --surface: #eae7e1;
+      --gold: #886a00;
+      --gold-light: #d4af37;
+      --gold-dim: #6b4f00;
+      --gold-glow: #f4cf67;
+      --gold-muted: #8a6700;
+      --text: #1a1a1a;
+      --text-secondary: #4a4a4a;
+      --text-muted: #7a7a7a;
+      --violet: #7b7fc9;
+      --border-subtle: rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--void);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(212,175,55,0.03) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 30% 70%, rgba(99,102,241,0.02) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 70% 60%, rgba(139,92,246,0.02) 0%, transparent 60%);
+    }
+
+    /* Layout */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 0;
+      max-width: 600px;
+    }
+
+    /* ── Solar Corona ──
+       Pure CSS recreation of src/components/oracle/SolarCorona.tsx
+       Three SVG-gradient layers with cross-fading opacity animation.
+       Dark center (event horizon) + bright chromosphere ring + extended corona.
+    */
+    .solar-corona {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .corona-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Layer C — outermost wisp, elliptical, very faint */
+    .corona-layer-c {
+      background:
+        radial-gradient(ellipse 55% 48% at 48% 52%,
+          transparent 28%,
+          rgba(201,168,104,0.06) 38%,
+          rgba(139,92,246,0.04) 55%,
+          rgba(139,92,246,0.02) 72%,
+          transparent 100%
+        ),
+        radial-gradient(ellipse 45% 58% at 54% 47%,
+          transparent 30%,
+          rgba(212,175,55,0.04) 42%,
+          rgba(139,92,246,0.03) 60%,
+          transparent 85%
+        );
+      animation: pulseC 14s ease-in-out infinite, driftC 20s ease-in-out infinite;
+    }
+
+    /* Layer B — extended corona, cross-fades opposite to A */
+    .corona-layer-b {
+      background:
+        radial-gradient(ellipse 52% 46% at 49% 51%,
+          transparent 24%,
+          rgba(244,207,103,0.35) 27%,
+          rgba(212,175,55,0.18) 33%,
+          rgba(201,168,104,0.08) 42%,
+          rgba(201,168,104,0.03) 55%,
+          transparent 75%
+        ),
+        radial-gradient(ellipse 44% 54% at 52% 48%,
+          transparent 25%,
+          rgba(244,207,103,0.20) 29%,
+          rgba(212,175,55,0.10) 36%,
+          rgba(139,92,246,0.03) 50%,
+          transparent 70%
+        );
+      animation: pulseB 9s ease-in-out infinite, driftB 16s ease-in-out infinite;
+    }
+
+    /* Layer A — chromosphere (bright edge glow) + inner corona */
+    .corona-layer-a {
+      background:
+        radial-gradient(ellipse 48% 50% at 50% 50%,
+          transparent 23.5%,
+          rgba(255,245,224,0.5) 25%,
+          rgba(255,245,224,0.65) 26%,
+          rgba(255,232,163,0.4) 27.5%,
+          rgba(244,207,103,0.18) 30%,
+          rgba(212,175,55,0.06) 36%,
+          rgba(212,175,55,0.02) 44%,
+          transparent 60%
+        ),
+        radial-gradient(ellipse 50% 47% at 51% 49%,
+          transparent 24%,
+          rgba(244,207,103,0.25) 27%,
+          rgba(212,175,55,0.12) 33%,
+          rgba(201,168,104,0.04) 44%,
+          transparent 60%
+        );
+      animation: pulseA 7s ease-in-out infinite;
+    }
+
+    /* Event horizon — dark center */
+    .event-horizon {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle,
+        var(--void) 21%,
+        rgba(10,10,15,0.95) 23%,
+        rgba(10,10,15,0.5) 25%,
+        transparent 27%
+      );
+    }
+
+    /* Opacity pulses — breathing effect */
+    @keyframes pulseA {
+      0% { opacity: 0.45; }
+      46% { opacity: 1; }
+      100% { opacity: 0.45; }
+    }
+
+    @keyframes pulseB {
+      0% { opacity: 0.08; }
+      47% { opacity: 0.6; }
+      100% { opacity: 0.08; }
+    }
+
+    @keyframes pulseC {
+      0% { opacity: 0.1; }
+      50% { opacity: 0.55; }
+      100% { opacity: 0.1; }
+    }
+
+    /* Slow drifts — subtle rotation + scale gives living feel */
+    @keyframes driftB {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes driftC {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-5deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .epithet {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .invocation {
+      font-family: var(--serif);
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 300;
+      font-style: normal;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    /* App Store CTA */
+    .cta {
+      margin-bottom: 64px;
+    }
+
+    .cta button {
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta button.cta-clicked {
+      background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%);
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .cta a, .cta button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%);
+      color: var(--void);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 24px rgba(212,175,55,0.2);
+    }
+
+    .cta a:hover, .cta button:hover:not(.cta-clicked) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(212,175,55,0.35);
+    }
+
+    .cta-icon {
+      font-size: 20px;
+    }
+
+    /* Divider */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      margin-bottom: 64px;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      max-width: 680px;
+      margin-bottom: 80px;
+      text-align: center;
+    }
+
+    .feature-symbol {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .feature-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Wisdom quote */
+    .wisdom {
+      max-width: 500px;
+      text-align: center;
+      margin-bottom: 80px;
+      padding: 0 20px;
+    }
+
+    .wisdom blockquote {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .wisdom cite {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      font-style: normal;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      padding: 40px 0 48px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .footer-links {
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 16px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    /* Theme switcher */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      color: var(--text-muted);
+    }
+
+    .theme-toggle:hover {
+      color: var(--gold);
+      border-color: var(--gold-dim);
+    }
+
+    /* Light theme corona adjustments */
+    [data-theme="light"] .corona-layer-a {
+      opacity: 0.7;
+    }
+
+    [data-theme="light"] .corona-layer-b {
+      opacity: 0.5;
+    }
+
+    [data-theme="light"] .corona-layer-c {
+      opacity: 0.4;
+    }
+
+    [data-theme="light"] .event-horizon {
+      background: radial-gradient(circle,
+        var(--void) 21%,
+        rgba(245,243,239,0.95) 23%,
+        rgba(245,243,239,0.5) 25%,
+        transparent 27%
+      );
+    }
+
+    [data-theme="light"] .ambient {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(136,106,0,0.04) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 30% 70%, rgba(99,102,241,0.03) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 70% 60%, rgba(123,127,201,0.03) 0%, transparent 60%);
+    }
+
+    /* Mobile */
+    @media (max-width: 560px) {
+      .features {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        max-width: 280px;
+      }
+      .hero { padding-top: 80px; }
+      .solar-corona {
+        width: 280px;
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="theme-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+  <div class="ambient"></div>
+
+  <div class="page">
+    <div class="hero">
+      <div class="solar-corona">
+        <div class="corona-layer corona-layer-c"></div>
+        <div class="corona-layer corona-layer-b"></div>
+        <div class="corona-layer corona-layer-a"></div>
+        <div class="event-horizon"></div>
+      </div>
+
+      <h1>I Ching Oracle</h1>
+      <p class="epithet">The Book of Changes &middot; 3,000 Years of Wisdom</p>
+
+      <p class="invocation">
+        The oldest oracle on Earth, now in your hands.
+        Ask your question. Cast the coins.
+        Let the ancient lines speak.
+      </p>
+
+      <div class="cta">
+        <button onclick="this.textContent='Coming Soon on the App Store'; this.disabled=true; this.classList.add('cta-clicked');">
+          <span class="cta-icon">&#63743;</span>
+          Download for iPhone
+        </button>
+      </div>
+
+      <div class="divider"></div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-symbol">&#9775;&#xFE0E;</div>
+        <div class="feature-title">Cast the Oracle</div>
+        <div class="feature-desc">Traditional three-coin method with animated ritual. Ask, cast, receive.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-symbol">&#19968;</div>
+        <div class="feature-title">64 Hexagrams</div>
+        <div class="feature-desc">Complete Wilhelm/Baynes translations. Every line, every image, every counsel.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-symbol">&#9774;&#xFE0E;</div>
+        <div class="feature-title">Living Guidance</div>
+        <div class="feature-desc">AI interpretation woven around your question through the Oracle's imagery.</div>
+      </div>
+    </div>
+
+    <div class="wisdom">
+      <blockquote>
+        &ldquo;The Book of Changes &mdash; the I Ching &mdash; is unquestionably one of the most important books in the world's literature.&rdquo;
+      </blockquote>
+      <cite>Carl Gustav Jung</cite>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+      </div>
+      <p class="copyright">&copy; 2026 I Ching Oracle</p>
+    </footer>
+  </div>
+  <script>
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      document.querySelector('.icon-moon').style.display = theme === 'dark' ? 'block' : 'none';
+      document.querySelector('.icon-sun').style.display = theme === 'light' ? 'block' : 'none';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a0a0f' : '#f5f3ef';
+      localStorage.setItem('theme', theme);
+    }
+
+    function toggleTheme() {
+      var isDark = document.body.getAttribute('data-theme') === 'dark';
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    // Restore saved preference
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') setTheme('light');
+    })();
+  </script>
+</body>
+</html>

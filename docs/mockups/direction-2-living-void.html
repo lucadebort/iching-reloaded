@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction 2: Living Void — Oracle & Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .label {
+    width: 100%;
+    text-align: center;
+    color: #C9A55C;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 200;
+    letter-spacing: 6px;
+    margin-bottom: -20px;
+  }
+  .label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8a8a9a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .phone {
+    width: 393px;
+    height: 852px;
+    background: #0a0a0f;
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+  }
+
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e8e6e3;
+    position: relative;
+    z-index: 10;
+  }
+  .status-icons { font-size: 12px; letter-spacing: 2px; }
+
+  /* ========== AMBIENT BACKGROUND ========== */
+  .ambient {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ambient::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(201,165,92,0.06) 0%, rgba(201,165,92,0.02) 40%, transparent 70%);
+    animation: breathe 8s ease-in-out infinite;
+  }
+  .ambient::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    bottom: 20%;
+    left: 30%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(99,102,241,0.03) 0%, transparent 60%);
+    animation: breathe 12s ease-in-out infinite reverse;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.15; }
+    100% { transform: scale(1); opacity: 0.3; }
+  }
+
+  /* ========== SCREEN 1: Oracle Casting ========== */
+  .cast-screen {
+    position: relative;
+    z-index: 2;
+    height: calc(100% - 54px - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+  }
+
+  .cast-question-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #A08050;
+    margin-bottom: 16px;
+  }
+  .cast-question {
+    font-size: 18px;
+    font-weight: 300;
+    color: #e8e6e3;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    max-width: 280px;
+  }
+
+  .cast-coins {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    animation: float 4s ease-in-out infinite;
+  }
+  .coin {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 300;
+    position: relative;
+  }
+  .coin::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,165,92,0.15);
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+  .coin.heads {
+    background: linear-gradient(135deg, #C9A55C, #DDB877);
+    color: #0a0a0f;
+  }
+  .coin.tails {
+    background: rgba(201,165,92,0.08);
+    border: 1px solid rgba(201,165,92,0.2);
+    color: #C9A55C;
+  }
+
+  .cast-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .cast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(201,165,92,0.15);
+  }
+  .cast-dot.done { background: #C9A55C; }
+  .cast-dot.current {
+    background: #C9A55C;
+    box-shadow: 0 0 12px rgba(201,165,92,0.4);
+  }
+
+  .cast-instruction {
+    font-size: 13px;
+    font-weight: 400;
+    color: #8a8a9a;
+    letter-spacing: 0.5px;
+  }
+
+  .cast-lines-building {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 40px;
+    min-height: 60px;
+  }
+  .built-line {
+    height: 4px;
+    border-radius: 2px;
+    width: 64px;
+    animation: line-appear 0.5s ease-out forwards;
+    opacity: 0;
+  }
+  .built-line.yang { background: #e8e6e3; }
+  .built-line.yin {
+    background: transparent;
+    display: flex;
+    gap: 16px;
+  }
+  .built-line.yin::before,
+  .built-line.yin::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: #e8e6e3;
+  }
+  .built-line:nth-child(1) { animation-delay: 0s; opacity: 1; }
+  .built-line:nth-child(2) { animation-delay: 0.2s; opacity: 1; }
+  .built-line:nth-child(3) { animation-delay: 0.4s; opacity: 1; }
+
+  @keyframes line-appear {
+    from { opacity: 0; transform: scaleX(0); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+
+  /* ========== SCREEN 2: Home / Daily ========== */
+  .home-screen {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    overflow-y: auto;
+    height: calc(100% - 54px - 80px);
+  }
+
+  .home-greeting {
+    font-size: 14px;
+    font-weight: 400;
+    color: #8a8a9a;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .home-title {
+    font-size: 32px;
+    font-weight: 200;
+    color: #C9A55C;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  /* Borderless cards with surface differentiation */
+  .void-card {
+    background: #0f0f18;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .void-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,165,92,0.1), transparent);
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7A6530;
+    margin-bottom: 12px;
+  }
+
+  .daily-hex-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .daily-hex-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .daily-line {
+    height: 4px;
+    width: 48px;
+    border-radius: 2px;
+  }
+  .daily-line.yang { background: #e8e6e3; }
+  .daily-line.yin {
+    display: flex;
+    gap: 12px;
+  }
+  .daily-line.yin::before,
+  .daily-line.yin::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: #e8e6e3;
+  }
+
+  .daily-info {
+    flex: 1;
+  }
+  .daily-name {
+    font-size: 20px;
+    font-weight: 300;
+    color: #DDB877;
+    margin-bottom: 4px;
+  }
+  .daily-chinese {
+    font-size: 13px;
+    font-weight: 400;
+    color: #A08050;
+    letter-spacing: 1px;
+  }
+
+  .daily-mantra {
+    font-size: 15px;
+    font-weight: 300;
+    color: #b8b6b3;
+    line-height: 1.6;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* Journey card */
+  .journey-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .journey-stat {
+    flex: 1;
+    text-align: center;
+    padding: 16px 0;
+    background: rgba(201,165,92,0.03);
+    border-radius: 12px;
+  }
+  .stat-value {
+    font-size: 22px;
+    font-weight: 300;
+    color: #DDB877;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #8a8a9a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .journey-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    gap: 14px;
+  }
+  .journey-item:last-child { border-bottom: none; }
+  .journey-date {
+    font-size: 12px;
+    font-weight: 400;
+    color: #8a8a9a;
+    width: 50px;
+  }
+  .journey-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C9A55C;
+  }
+  .journey-hex {
+    font-size: 14px;
+    font-weight: 400;
+    color: #e8e6e3;
+    flex: 1;
+  }
+  .journey-num {
+    font-size: 12px;
+    font-weight: 500;
+    color: #A08050;
+  }
+
+  /* Blurred tab bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+    padding-bottom: 20px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    z-index: 10;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #5a6578;
+  }
+  .tab-item.active { color: #C9A55C; }
+  .tab-icon {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="label">
+  Direction 2: Living Void
+  <span>Atmospheric depth with ambient light</span>
+</div>
+
+<!-- SCREEN 1: Oracle Casting -->
+<div class="phone">
+  <div class="ambient"></div>
+  <div class="status-bar">
+    <span>12:39</span>
+    <span class="status-icons">&#9679; &#9679; &#9679;</span>
+  </div>
+
+  <div class="cast-screen">
+    <div class="cast-question-label">Your Question</div>
+    <div class="cast-question">How should I approach this new chapter in my career?</div>
+
+    <div class="cast-lines-building">
+      <div class="built-line yang"></div>
+      <div class="built-line yin"></div>
+      <div class="built-line yang"></div>
+    </div>
+
+    <div class="cast-coins">
+      <div class="coin heads">陽</div>
+      <div class="coin heads">陽</div>
+      <div class="coin tails">陰</div>
+    </div>
+
+    <div class="cast-progress">
+      <div class="cast-dot done"></div>
+      <div class="cast-dot done"></div>
+      <div class="cast-dot done"></div>
+      <div class="cast-dot current"></div>
+      <div class="cast-dot"></div>
+      <div class="cast-dot"></div>
+    </div>
+
+    <div class="cast-instruction">Tap to cast the fourth line</div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab-item">
+      <span class="tab-icon">☰</span>
+      I CHING
+    </div>
+    <div class="tab-item active">
+      <span class="tab-icon">◎</span>
+      ORACOLO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">☷</span>
+      DIARIO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">◇</span>
+      STUDIO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">◎</span>
+      AMICI
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: Home / Daily Hexagram -->
+<div class="phone">
+  <div class="ambient"></div>
+  <div class="status-bar">
+    <span>12:39</span>
+    <span class="status-icons">&#9679; &#9679; &#9679;</span>
+  </div>
+
+  <div class="home-screen">
+    <div class="home-greeting">Buongiorno, Luca</div>
+    <div class="home-title">Il tuo cammino</div>
+
+    <!-- Daily hexagram card -->
+    <div class="void-card">
+      <div class="card-label">Ultimo esagramma</div>
+      <div class="daily-hex-row">
+        <div class="daily-hex-lines">
+          <div class="daily-line yin"></div>
+          <div class="daily-line yin"></div>
+          <div class="daily-line yin"></div>
+          <div class="daily-line yang"></div>
+          <div class="daily-line yang"></div>
+          <div class="daily-line yang"></div>
+        </div>
+        <div class="daily-info">
+          <div class="daily-name">11. Peace</div>
+          <div class="daily-chinese">泰 · Tài</div>
+        </div>
+      </div>
+      <div class="daily-mantra">"I open to what descends and rise to meet it"</div>
+    </div>
+
+    <!-- Journey card -->
+    <div class="void-card">
+      <div class="card-label">Il tuo viaggio</div>
+      <div class="journey-stats">
+        <div class="journey-stat">
+          <div class="stat-value">42</div>
+          <div class="stat-label">Letture</div>
+        </div>
+        <div class="journey-stat">
+          <div class="stat-value">28</div>
+          <div class="stat-label">Unici</div>
+        </div>
+        <div class="journey-stat">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Giorni</div>
+        </div>
+      </div>
+
+      <div class="journey-item">
+        <div class="journey-date">Oggi</div>
+        <div class="journey-dot"></div>
+        <div class="journey-hex">Peace</div>
+        <div class="journey-num">11</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">Ieri</div>
+        <div class="journey-dot"></div>
+        <div class="journey-hex">The Receptive</div>
+        <div class="journey-num">2</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">12 Mar</div>
+        <div class="journey-dot"></div>
+        <div class="journey-hex">Duration</div>
+        <div class="journey-num">32</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">10 Mar</div>
+        <div class="journey-dot"></div>
+        <div class="journey-hex">The Creative</div>
+        <div class="journey-num">1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab-item active">
+      <span class="tab-icon">☰</span>
+      I CHING
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">◎</span>
+      ORACOLO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">☷</span>
+      DIARIO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">◇</span>
+      STUDIO
+    </div>
+    <div class="tab-item">
+      <span class="tab-icon">◎</span>
+      AMICI
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision C — The Seasonal Breath</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: rgba(94,140,110,0.2); color: #fff; }
+
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  body {
+    background: #060606;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #e0dcd4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ═══ HERO ═══ */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 32px; max-width: 800px; margin: 0 auto; }
+  .h-tag { font-size: 11px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: #5e8c6e; margin-bottom: 48px; opacity:0; animation: rise .8s var(--ease) .2s forwards; }
+  .h-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,5vw,56px); font-weight: 300; font-style: italic; color: #e0dcd4; text-align: center; line-height: 1.3; margin-bottom: 40px; opacity:0; animation: rise .8s var(--ease) .4s forwards; }
+  .h-body { font-size: 15px; line-height: 1.9; color: #5a5850; text-align: center; max-width: 560px; opacity:0; animation: rise .8s var(--ease) .6s forwards; }
+  .h-body b { color: #8a8878; font-weight: 500; }
+  .h-body em { color: #5e8c6e; font-style: normal; }
+  @keyframes rise { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .reasoning { max-width: 640px; margin: 0 auto; padding: 80px 32px; }
+  .r-block { margin-bottom: 64px; opacity:0; transform:translateY(30px); transition: all .7s var(--ease); }
+  .r-block.visible { opacity:1; transform:translateY(0); }
+  .r-observation { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #5e8c6e; margin-bottom: 12px; }
+  .r-insight { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; font-style: italic; line-height: 1.5; color: #a8a498; margin-bottom: 16px; }
+  .r-therefore { font-size: 14px; line-height: 1.8; color: #5a5850; }
+  .r-therefore b { color: #8a8878; font-weight: 600; }
+
+  .divider { height: 1px; max-width: 100px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(94,140,110,.12), transparent); }
+
+  /* ═══ SHOWCASE ═══ */
+  .showcase { padding: 100px 24px; }
+  .showcase-title { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: #3a3a38; margin-bottom: 80px; }
+  .phones { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; max-width: 1500px; margin: 0 auto; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .phone-col .p-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #3a3a38; }
+  .phone-col .p-why { font-size: 12px; color: #5a5850; max-width: 340px; text-align: center; line-height: 1.6; margin-top: -8px; }
+  .phone-col .p-why em { color: #5e8c6e; font-style: normal; }
+
+  .phone {
+    width: 375px; height: 812px; border-radius: 48px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .phone:hover { transform: translateY(-8px); }
+  .phone.dk {
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,.03);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 60px 120px rgba(0,0,0,.2);
+  }
+  .phone.lt {
+    background: #f4f4f2;
+    border: 1px solid rgba(0,0,0,.04);
+    box-shadow: 0 20px 60px rgba(0,0,0,.08), 0 60px 120px rgba(0,0,0,.04);
+  }
+  .notch { width: 126px; height: 36px; background: #000; border-radius: 20px; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10; }
+  .lt .notch { background: #1e1e1e; }
+  .sb { height: 58px; padding: 16px 28px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; }
+  .dk .sb { color: #e0dcd4; }
+  .lt .sb { color: #1a1a18; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ════════════════════════════════════════════
+     THE SEASONAL BREATH — the design idea
+
+     Everything in this app moves slowly:
+     - Solar terms change every 15 days
+     - Learning gates unlock over weeks
+     - Readings accumulate over months
+     - The yin/yang balance shifts with the solstices
+
+     The design should feel like the app LIVES
+     in seasonal time. Not "here are some screens"
+     but "this is what February looks like."
+
+     The accent color shifts with the Wu Xing season:
+     Spring = jade green (Wood)
+     Summer = warm amber (Fire)
+     Autumn = pale gold (Metal)
+     Winter = deep blue (Water)
+     Late summer = muted ochre (Earth)
+
+     RIGHT NOW it's late winter → early spring.
+     The green is JUST arriving. Still mostly muted.
+  ════════════════════════════════════════════ */
+
+  /* Seasonal accent — jade, because it's late winter/early spring */
+  .dk .accent { color: #5e8c6e; }
+  .lt .accent { color: #3a6a4a; }
+  .dk .accent-bg { background: rgba(94,140,110,.04); }
+  .lt .accent-bg { background: rgba(94,140,110,.03); }
+
+  /* Gold only for hexagram lines — the ONE constant across all seasons */
+  .dk .hex-gold { color: #c8b060; }
+  .lt .hex-gold { color: #a09040; }
+
+  /* ═══ CAST — the question lives in seasonal space ═══ */
+  .cast-seasonal { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
+  /* The season is ABOVE the question — it frames everything */
+  .cs-season-frame { text-align: center; padding-bottom: 24px; margin-bottom: 20px; }
+  .dk .cs-season-frame { border-bottom: 1px solid rgba(255,255,255,.03); }
+  .lt .cs-season-frame { border-bottom: 1px solid rgba(0,0,0,.03); }
+  .cs-season-cn { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; letter-spacing: .1em; margin-bottom: 4px; }
+  .dk .cs-season-cn { color: #5e8c6e; }
+  .lt .cs-season-cn { color: #3a6a4a; }
+  .cs-season-en { font-size: 11px; font-weight: 500; letter-spacing: 2px; }
+  .dk .cs-season-en { color: #3a3a38; }
+  .lt .cs-season-en { color: #a0a098; }
+
+  .cs-question { font-size: 14px; padding-bottom: 16px; }
+  .dk .cs-question { color: #4a4a48; }
+  .lt .cs-question { color: #8a8a88; }
+
+  .cs-void { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cs-glyph { font-size: 72px; margin-bottom: 24px; }
+  .dk .cs-glyph { color: #c8b060; opacity: .3; }
+  .lt .cs-glyph { color: #a09040; opacity: .25; }
+  .cs-btn {
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; padding: 16px 36px; cursor: pointer;
+    border: none; border-radius: 14px; transition: all .3s var(--ease);
+  }
+  /* The button is seasonal-colored — in spring, it's green */
+  .dk .cs-btn { background: rgba(94,140,110,.08); color: #5e8c6e; border: 1px solid rgba(94,140,110,.1); }
+  .dk .cs-btn:hover { background: rgba(94,140,110,.14); }
+  .lt .cs-btn { background: rgba(58,106,74,.04); color: #3a6a4a; border: 1px solid rgba(58,106,74,.06); }
+
+  .cs-yin-yang { margin-top: auto; text-align: center; padding-top: 20px; }
+  .cs-yy-track { width: 100px; height: 2px; margin: 0 auto 6px; border-radius: 1px; }
+  .dk .cs-yy-track { background: rgba(255,255,255,.04); }
+  .lt .cs-yy-track { background: rgba(0,0,0,.04); }
+  .cs-yy-fill { height: 100%; border-radius: 1px; }
+  .dk .cs-yy-fill { background: #5e8c6e; }
+  .lt .cs-yy-fill { background: #3a6a4a; }
+  .cs-yy-label { font-size: 10px; }
+  .dk .cs-yy-label { color: #2a2a28; }
+  .lt .cs-yy-label { color: #b0b0a8; }
+
+  /* ═══ READING — seasonal context woven in ═══ */
+  .reading-seasonal { padding: 16px 0 60px; }
+  .rs-header { text-align: center; padding: 0 32px 24px; }
+  .rs-season-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 12px; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .dk .rs-season-tag { background: rgba(94,140,110,.06); color: #5e8c6e; }
+  .lt .rs-season-tag { background: rgba(58,106,74,.04); color: #3a6a4a; }
+  .rs-season-tag .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .rs-num { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .dk .rs-num { color: #4a4a48; }
+  .lt .rs-num { color: #8a8a88; }
+  .rs-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; line-height: 1.15; margin-bottom: 6px; }
+  .dk .rs-name { color: #e0dcd4; }
+  .lt .rs-name { color: #1a1a18; }
+  .rs-cn { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; font-style: italic; letter-spacing: .1em; }
+  .dk .rs-cn { color: #c8b060; }
+  .lt .rs-cn { color: #a09040; }
+
+  .rs-hex { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; }
+  .rs-hex .hrow { display: flex; gap: 14px; height: 7px; align-items: center; }
+  .rs-hex .seg { height: 7px; border-radius: 3px; }
+  .rs-hex .seg.yang { width: 130px; }
+  .rs-hex .seg.yin { width: 56px; }
+  .dk .rs-hex .seg { background: #c8b060; }
+  .lt .rs-hex .seg { background: #a09040; }
+  .dk .rs-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #5e8c6e; box-shadow: 0 0 8px rgba(94,140,110,.15); }
+  .lt .rs-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #3a6a4a; }
+
+  .rs-section { padding: 0 32px; margin-bottom: 8px; }
+  .rs-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .dk .rs-label { color: #3a3a38; }
+  .lt .rs-label { color: #a0a098; }
+
+  .rs-oracle { padding: 20px 32px; }
+  .dk .rs-oracle { background: rgba(200,176,96,.015); }
+  .lt .rs-oracle { background: rgba(160,144,64,.02); }
+  .rs-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; font-style: italic; line-height: 1.8; }
+  .dk .rs-oracle-text { color: #d4c480; }
+  .lt .rs-oracle-text { color: #7a6828; }
+
+  .rs-commentary { font-size: 14px; line-height: 1.7; }
+  .dk .rs-commentary { color: #5a5a58; }
+  .lt .rs-commentary { color: #7a7a78; }
+
+  /* The seasonal context woven INTO the reading */
+  .rs-seasonal-note { padding: 16px 32px; margin-top: 8px; }
+  .dk .rs-seasonal-note { background: rgba(94,140,110,.02); }
+  .lt .rs-seasonal-note { background: rgba(94,140,110,.02); }
+  .rs-seasonal-text { font-size: 14px; line-height: 1.7; }
+  .dk .rs-seasonal-text { color: #6a8a70; }
+  .lt .rs-seasonal-text { color: #4a6a50; }
+  .dk .rs-seasonal-text strong { color: #5e8c6e; font-weight: 500; }
+  .lt .rs-seasonal-text strong { color: #3a6a4a; font-weight: 500; }
+
+  .rs-notes { padding: 20px 32px; }
+  .rs-notes-input { font-size: 14px; padding: 12px 0; }
+  .dk .rs-notes-input { color: #3a3a38; border-bottom: 1px solid rgba(255,255,255,.03); }
+  .lt .rs-notes-input { color: #a0a098; border-bottom: 1px solid rgba(0,0,0,.03); }
+
+  .rs-save { padding: 20px 32px; }
+  .rs-btn { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all .3s var(--ease); }
+  .dk .rs-btn { background: rgba(94,140,110,.08); color: #5e8c6e; }
+  .dk .rs-btn:hover { background: rgba(94,140,110,.12); }
+  .lt .rs-btn { background: rgba(58,106,74,.05); color: #3a6a4a; }
+
+  /* ═══ 天時 — THE SEASON AS PROTAGONIST ═══ */
+  .tianshi-seasonal { padding: 16px 0 60px; }
+  .tss-header { text-align: center; padding: 0 32px 16px; }
+  .tss-cn { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1; margin-bottom: 8px; }
+  .dk .tss-cn { color: #5e8c6e; } /* Seasonal! Green in spring */
+  .lt .tss-cn { color: #3a6a4a; }
+  .tss-en { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+  .dk .tss-en { color: #e0dcd4; }
+  .lt .tss-en { color: #1a1a18; }
+  .tss-pin { font-size: 11px; letter-spacing: 1.5px; }
+  .dk .tss-pin { color: #3a3a38; }
+  .lt .tss-pin { color: #a0a098; }
+
+  /* The seasonal interpretation */
+  .tss-oracle { padding: 24px 32px; }
+  .dk .tss-oracle { background: rgba(94,140,110,.02); }
+  .lt .tss-oracle { background: rgba(94,140,110,.02); }
+  .tss-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; font-style: italic; line-height: 1.9; text-align: center; }
+  .dk .tss-oracle-text { color: #6a8a70; }
+  .lt .tss-oracle-text { color: #4a6a50; }
+
+  .tss-data { padding: 24px 32px; }
+  .tss-row { display: flex; justify-content: space-between; padding: 10px 0; }
+  .dk .tss-row { border-bottom: 1px solid rgba(255,255,255,.02); }
+  .lt .tss-row { border-bottom: 1px solid rgba(0,0,0,.02); }
+  .tss-row-l { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .dk .tss-row-l { color: #2a2a28; }
+  .lt .tss-row-l { color: #a0a098; }
+  .tss-row-v { font-size: 14px; font-weight: 500; }
+  .dk .tss-row-v { color: #8a8a88; }
+  .lt .tss-row-v { color: #5a5a58; }
+
+  .tss-balance { padding: 0 32px 16px; }
+  .tss-bar { height: 3px; border-radius: 2px; margin-bottom: 6px; }
+  .dk .tss-bar { background: rgba(255,255,255,.03); }
+  .lt .tss-bar { background: rgba(0,0,0,.03); }
+  .dk .tss-bar-fill { background: #5e8c6e; height: 100%; border-radius: 2px; }
+  .lt .tss-bar-fill { background: #3a6a4a; height: 100%; border-radius: 2px; }
+  .tss-bar-labels { display: flex; justify-content: space-between; font-size: 10px; }
+  .dk .tss-bar-labels { color: #2a2a28; }
+  .lt .tss-bar-labels { color: #a0a098; }
+
+  /* Next solar term — showing the cycle continues */
+  .tss-next { padding: 16px 32px; text-align: center; }
+  .dk .tss-next { border-top: 1px solid rgba(255,255,255,.02); }
+  .lt .tss-next { border-top: 1px solid rgba(0,0,0,.02); }
+  .tss-next-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .dk .tss-next-label { color: #2a2a28; }
+  .lt .tss-next-label { color: #a0a098; }
+  .tss-next-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; }
+  .dk .tss-next-name { color: #4a4a48; }
+  .lt .tss-next-name { color: #8a8a88; }
+  .tss-next-date { font-size: 11px; margin-top: 2px; }
+  .dk .tss-next-date { color: #2a2a28; }
+  .lt .tss-next-date { color: #a0a098; }
+
+  .tss-sync { padding: 20px 32px; }
+  .dk .tss-sync { background: rgba(94,140,110,.02); }
+  .lt .tss-sync { background: rgba(94,140,110,.02); }
+  .tss-sync-text { font-size: 15px; line-height: 1.8; text-align: center; }
+  .dk .tss-sync-text { color: #8a8a88; }
+  .lt .tss-sync-text { color: #5a5a58; }
+  .dk .tss-sync-text strong { color: #5e8c6e; font-weight: 500; }
+  .lt .tss-sync-text strong { color: #3a6a4a; font-weight: 500; }
+
+  .nav { height: 80px; display: flex; align-items: center; justify-content: center; gap: 28px; flex-shrink: 0; border-top: 1px solid; }
+  .dk .nav { border-color: rgba(255,255,255,.03); }
+  .lt .nav { border-color: rgba(0,0,0,.03); }
+  .nav-item { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; }
+  .dk .nav-item { color: #2a2a28; }
+  .dk .nav-item.on { color: #5e8c6e; }
+  .lt .nav-item { color: #b0b0a8; }
+  .lt .nav-item.on { color: #3a6a4a; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal:nth-child(2) { transition-delay: .12s; }
+  .reveal:nth-child(3) { transition-delay: .24s; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="h-tag">Vision C</div>
+  <div class="h-title">"The app lives in seasonal time.<br>Right now, it's late winter.<br>The green is just arriving."</div>
+  <div class="h-body">
+    Solar terms change every 15 days. Learning gates unlock over weeks. Readings accumulate over months. The app's natural rhythm is <b>slow and cyclical</b>. This vision makes the accent color itself <em>seasonal</em> — right now it's jade green (Wood/Spring arriving). In summer it would be warm amber (Fire). Gold stays constant: the hexagram lines, the one thing that never changes across 3,000 years.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="reasoning">
+  <div class="r-block reveal">
+    <div class="r-observation">Rhythm Observation</div>
+    <div class="r-insight">The solar terms change every 15 days. This is the app's natural heartbeat — not daily, not yearly, but fortnightly.</div>
+    <div class="r-therefore"><b>Therefore:</b> the accent color shifts with the Wu Xing season. Users open the app and it looks subtly different — <b>the season has turned</b>. Spring = jade green. Summer = warm amber. Autumn = pale gold. Winter = deep blue. This gives users a reason to return.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Rhythm Observation</div>
+    <div class="r-insight">Learning gates unlock over weeks. The user's journey is patient. The "five gates" take months to traverse.</div>
+    <div class="r-therefore"><b>Therefore:</b> nothing in the UI screams for attention. The seasonal accent is <b>quiet, not vibrant</b>. Like actual seasons — you notice the change has happened, not the moment it happened.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Rhythm Observation</div>
+    <div class="r-insight">The yin/yang balance shifts astronomically — Winter Solstice (max yin) to Summer Solstice (max yang). This is real data, not decoration.</div>
+    <div class="r-therefore"><b>Therefore:</b> the yin/yang bar appears on the cast screen itself — a tiny seasonal pulse visible before every reading. Your casting always happens inside cosmic time.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">The hexagram lines are the oldest constant in the app — 3,000 years of unbroken tradition. Everything else changes; the lines endure.</div>
+    <div class="r-therefore"><b>Therefore:</b> gold is reserved EXCLUSIVELY for hexagram lines. Not for buttons, not for labels, not for accents. The lines are the one thing that transcends seasons. Gold = eternity. The seasonal accent = impermanence.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="showcase">
+  <div class="showcase-title">Dark — Late Winter / Early Spring</div>
+  <div class="phones">
+    <div class="phone-col reveal">
+      <div class="p-label">The Cast</div>
+      <div class="p-why">The season sits ABOVE the question — framing everything. The <em>yin/yang pulse</em> shows where we are in the cosmic year. The cast button is seasonal green.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cast-seasonal">
+            <div class="cs-season-frame">
+              <div class="cs-season-cn">雨水</div>
+              <div class="cs-season-en">Rain Water · Feb 19 — Mar 5</div>
+            </div>
+            <div class="cs-question">What weighs on your mind?</div>
+            <div class="cs-void">
+              <div class="cs-glyph">☰</div>
+              <div class="cs-btn">Consult the Oracle</div>
+            </div>
+            <div class="cs-yin-yang">
+              <div class="cs-yy-track"><div class="cs-yy-fill" style="width:38%"></div></div>
+              <div class="cs-yy-label">Yang 38% · Yin 62%</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Reading</div>
+      <div class="p-why">Gold lines = eternal. The <em>seasonal tag</em> (green pill) shows this reading happened during Rain Water. Changing lines marked in seasonal green, not gold — they represent <em>transformation</em>, not tradition.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="reading-seasonal">
+            <div class="rs-header">
+              <div class="rs-season-tag"><span class="dot"></span>Rain Water · 雨水</div>
+              <div class="rs-num">Hexagram 51</div>
+              <div class="rs-name">The Arousing</div>
+              <div class="rs-cn">震 Zhèn</div>
+            </div>
+            <div class="rs-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+            <div class="rs-oracle">
+              <div class="rs-section"><div class="rs-label">The Judgment</div></div>
+              <div class="rs-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div>
+            </div>
+            <div class="rs-section" style="padding-top:16px"><div class="rs-label">Commentary</div><div class="rs-commentary">Thunder doubled: the eldest son, the arousing force. Shock preceded renewal in the ancient court.</div></div>
+            <div class="rs-oracle">
+              <div class="rs-section"><div class="rs-label">Oracle Interpretation</div></div>
+              <div class="rs-oracle-text">The ground shakes so that what is loose may fall away. Stand still within the shock.</div>
+            </div>
+            <div class="rs-seasonal-note">
+              <div class="rs-seasonal-text"><strong>Cast during Rain Water</strong> — the ice melting, the first whisper of spring. Thunder in the thawing season: your disruption carries the energy of new growth.</div>
+            </div>
+            <div class="rs-notes"><div class="rs-section"><div class="rs-label">Your Reflections</div></div><div class="rs-notes-input">Write what this means to you...</div></div>
+            <div class="rs-save"><div class="rs-btn">Save Reading</div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">天時 The Season</div>
+      <div class="p-why">The season IS the page. The <em>next solar term</em> shows the cycle continues — always looking forward. Your reading nestled inside the cosmic pattern.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="tianshi-seasonal">
+            <div class="tss-header">
+              <div class="tss-cn">雨水</div>
+              <div class="tss-en">Rain Water</div>
+              <div class="tss-pin">Yǔshuǐ · 2nd of 24 Solar Terms · Feb 19 — Mar 5</div>
+            </div>
+            <div class="tss-oracle">
+              <div class="tss-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. Not the force of spring, but its first whisper.</div>
+            </div>
+            <div class="tss-data">
+              <div class="tss-row"><div class="tss-row-l">Trigram</div><div class="tss-row-v">☳ Thunder · 震 Zhèn</div></div>
+              <div class="tss-row"><div class="tss-row-l">Element</div><div class="tss-row-v">木 Wood · East</div></div>
+              <div class="tss-row"><div class="tss-row-l">Virtue</div><div class="tss-row-v">仁 Benevolence</div></div>
+            </div>
+            <div class="tss-balance">
+              <div class="tss-bar"><div class="tss-bar-fill" style="width:38%"></div></div>
+              <div class="tss-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div>
+            </div>
+            <div class="tss-next">
+              <div class="tss-next-label">Next Solar Term</div>
+              <div class="tss-next-name">驚蟄 Jīngzhé — Awakening of Insects</div>
+              <div class="tss-next-date">Mar 5 — Mar 20</div>
+            </div>
+            <div class="tss-sync">
+              <div class="tss-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. The trigram of your reading aligns with the governing trigram of this solar term. <strong>A genuine synchronicity.</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item on">天時</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="showcase" style="background: linear-gradient(180deg, #060606, #0a0a0a 20%, #0a0a0a 80%, #060606);">
+  <div class="showcase-title">Light — Late Winter / Early Spring</div>
+  <div class="phones">
+    <div class="phone-col reveal">
+      <div class="p-label">The Cast</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cast-seasonal">
+            <div class="cs-season-frame"><div class="cs-season-cn">雨水</div><div class="cs-season-en">Rain Water · Feb 19 — Mar 5</div></div>
+            <div class="cs-question">What weighs on your mind?</div>
+            <div class="cs-void"><div class="cs-glyph">☰</div><div class="cs-btn">Consult the Oracle</div></div>
+            <div class="cs-yin-yang"><div class="cs-yy-track"><div class="cs-yy-fill" style="width:38%"></div></div><div class="cs-yy-label">Yang 38% · Yin 62%</div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+    <div class="phone-col reveal">
+      <div class="p-label">The Reading</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="reading-seasonal">
+            <div class="rs-header"><div class="rs-season-tag"><span class="dot"></span>Rain Water · 雨水</div><div class="rs-num">Hexagram 51</div><div class="rs-name">The Arousing</div><div class="rs-cn">震 Zhèn</div></div>
+            <div class="rs-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+            <div class="rs-oracle"><div class="rs-section"><div class="rs-label">The Judgment</div></div><div class="rs-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha!"</div></div>
+            <div class="rs-section" style="padding-top:16px"><div class="rs-label">Commentary</div><div class="rs-commentary">Thunder doubled: the eldest son, the arousing force.</div></div>
+            <div class="rs-oracle"><div class="rs-section"><div class="rs-label">Oracle Interpretation</div></div><div class="rs-oracle-text">The ground shakes so that what is loose may fall away. Stand still within the shock.</div></div>
+            <div class="rs-seasonal-note"><div class="rs-seasonal-text"><strong>Cast during Rain Water</strong> — the ice melting, the first whisper of spring. Thunder in the thawing season: your disruption carries the energy of new growth.</div></div>
+            <div class="rs-notes"><div class="rs-section"><div class="rs-label">Your Reflections</div></div><div class="rs-notes-input">Write what this means to you...</div></div>
+            <div class="rs-save"><div class="rs-btn">Save Reading</div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+    <div class="phone-col reveal">
+      <div class="p-label">天時 The Season</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="tianshi-seasonal">
+            <div class="tss-header"><div class="tss-cn">雨水</div><div class="tss-en">Rain Water</div><div class="tss-pin">Yǔshuǐ · 2nd of 24 Solar Terms · Feb 19 — Mar 5</div></div>
+            <div class="tss-oracle"><div class="tss-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. Not the force of spring, but its first whisper.</div></div>
+            <div class="tss-data">
+              <div class="tss-row"><div class="tss-row-l">Trigram</div><div class="tss-row-v">☳ Thunder · 震 Zhèn</div></div>
+              <div class="tss-row"><div class="tss-row-l">Element</div><div class="tss-row-v">木 Wood · East</div></div>
+              <div class="tss-row"><div class="tss-row-l">Virtue</div><div class="tss-row-v">仁 Benevolence</div></div>
+            </div>
+            <div class="tss-balance"><div class="tss-bar"><div class="tss-bar-fill" style="width:38%"></div></div><div class="tss-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div></div>
+            <div class="tss-next"><div class="tss-next-label">Next Solar Term</div><div class="tss-next-name">驚蟄 Jīngzhé — Awakening of Insects</div><div class="tss-next-date">Mar 5 — Mar 20</div></div>
+            <div class="tss-sync"><div class="tss-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. The trigram aligns with the governing trigram of this solar term. <strong>A genuine synchronicity.</strong></div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item on">天時</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const o = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target)} }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => o.observe(el));
+</script>
+</body>
+</html>

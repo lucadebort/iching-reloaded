@@ -1,0 +1,358 @@
+/**
+ * Quick Meanings Part 2 (Italian) — Interpretazioni evocative per esagrammi 33-64
+ */
+
+export const quickMeaningsItPart2: Record<number, { hexagram: string; lines: string[] }> = {
+  33: {
+    hexagram: "La montagna sotto il cielo — il forte si ritira prima che l'oscurità avanzi. Non è sconfitta: è disimpegno strategico. Il saggio si ritira al momento giusto, non per paura ma per lucidità. La forza nella ritirata preserva ciò che la forza in battaglia perderebbe.",
+    lines: [
+      "In coda alla ritirata — la posizione più pericolosa. Non intraprendere nulla adesso. Resisti e basta.",
+      "Legato con pelle di bue gialla. Il vincolo è troppo forte per essere spezzato da chiunque. Ciò che ti trattiene è giusto e inevitabile.",
+      "Una sosta nella ritirata. Estenuante e pericolosa. Tieni vicini i tuoi fidati. Modalità di sopravvivenza, non strategia.",
+      "Ritirata volontaria. La persona nobile si ritira con grazia. La persona meschina non ne è capace — si aggrappa.",
+      "Ritirata amichevole. La fermezza nella decisione rende il distacco pulito. La buona sorte segue una partenza chiara.",
+      "Ritirata serena. Tutto è favorevole. Quando la separazione è completa e il cuore è leggero, la ritirata era quella giusta.",
+    ],
+  },
+  34: {
+    hexagram: "Il tuono sopra il cielo — la potenza che ha fatto breccia. Non è forza silenziosa; è vigore reso visibile. Ma il nobile non percorre sentieri che non siano in accordo con l'ordine stabilito. Il potere senza principi diventa distruzione. Il caprone che carica la staccionata ferisce solo se stesso.",
+    lines: [
+      "Potenza nelle dita dei piedi. Avanzare ora porta sventura con certezza. La forza è nel punto più basso — non basta a sostenere un vero movimento.",
+      "La perseveranza porta buona sorte. La via di mezzo sostiene la potenza. Né troppo aggressivi né troppo passivi.",
+      "La persona meschina usa la forza sconsideratamente. Il nobile no. Restare impigliati nella siepe. Il caprone cozza e resta intrappolato.",
+      "La perseveranza porta buona sorte. Il rimorso svanisce. La siepe si apre e l'intrappolamento si scioglie. Potenza concentrata nella grande ruota.",
+      "Perdere il caprone con facilità. Nessun rimorso. A volte la fonte dell'energia aggressiva semplicemente si dissolve. Lasciala andare.",
+      "Il caprone cozza contro la siepe — non può andare avanti, non può tornare indietro. Nulla è favorevole. Ma riconoscere la difficoltà porta infine buona sorte.",
+    ],
+  },
+  35: {
+    hexagram: "Il fuoco che si leva sopra la terra — il sole che ascende a mezzogiorno. Progresso rapido e visibile. Un principe potente viene onorato con cavalli in gran numero. In un solo giorno, tre udienze. Il riconoscimento arriva a chi irradia chiarezza. Ma la luce deve servire, non cercare la gloria.",
+    lines: [
+      "Si progredisce ma si viene respinti. La perseveranza porta buona sorte. Se la fiducia non è ancora stabilita, resta calmo. Nessun errore.",
+      "Si progredisce ma nel dolore. La perseveranza porta buona sorte. Ricevere questa grande benedizione dalla madre ancestrale. Il dono arriva attraverso il lignaggio, non l'ambizione.",
+      "Tutti sono concordi. Il rimorso svanisce. Il gruppo avanza insieme. Lo scopo comune dissolve ogni dubbio.",
+      "Progredire come un criceto — accumulando e affannandosi. La perseveranza porta pericolo. L'approccio acquisitivo all'avanzamento invita la propria punizione.",
+      "Il rimorso svanisce. Non prendere a cuore guadagno e perdita. Le imprese portano buona sorte. Tutto è favorevole quando si abbandona l'attaccamento al risultato.",
+      "Progredire con le corna — usare la forza per sottomettere il proprio territorio. Consapevolezza del pericolo. Nessuna colpa. La perseveranza porta umiliazione, ma la posizione regge.",
+    ],
+  },
+  36: {
+    hexagram: "Il fuoco sospinto sottoterra — la luce nascosta dentro la terra. È l'oscuramento della luce, il tempo in cui l'intelligenza deve celarsi per sopravvivere. Il mondo esterno è ostile alla verità. Resta interiormente saldo, esteriormente cedevole. Lascia che l'oscurità passi sopra senza spegnere la tua fiamma.",
+    lines: [
+      "L'uccello abbassa le ali in volo. Il nobile non mangia per tre giorni, continuando il cammino. L'ospite ha qualcosa da dire. La discesa inizia — accettala con dignità.",
+      "Ferito alla coscia sinistra. Il soccorso arriva su un cavallo forte. Buona sorte. L'aiuto arriva, ma devi accettarlo.",
+      "Oscuramento della luce nella caccia a sud. Il grande capo viene catturato. Non aspettarti di correggere tutto immediatamente. Pazienza sopra ogni cosa.",
+      "Penetrare il lato sinistro del ventre. Raggiungere il cuore dell'oscurità. Poi uscire per porta e cortile. La verità si vede dall'interno.",
+      "La perseveranza del principe Ji. Nascondere la luce così completamente che nemmeno i più vicini possono percepirla. Questa è sopravvivenza, non resa.",
+      "Non luce ma oscurità. Prima salire al cielo, poi precipitare nella terra. L'ultima linea dell'oscurità — il ciclo deve ricominciare dal basso.",
+    ],
+  },
+  37: {
+    hexagram: "Il vento nato dal fuoco — il calore che si irradia verso l'esterno dal focolare. La famiglia è la più piccola unità della civiltà. Quando i legami dentro la casa sono giusti — i ruoli chiari, le parole vere, la condotta costante — l'influenza si estende al mondo. Comincia da ciò che ti è più vicino.",
+    lines: [
+      "Ferma separazione all'interno della famiglia. Regolare la casa prima che altri interferiscano. Quando le fondamenta si pongono presto, il rimpianto si evita.",
+      "Non dovrebbe seguire i propri capricci. Dovrebbe occuparsi del cibo all'interno. La perseveranza porta buona sorte. Il centro della casa è il centro dell'influenza.",
+      "Quando gli animi si infiammano, troppa severità — ma è meglio di troppa indulgenza. Il rimorso della rigidità guarisce; la permissività no.",
+      "Lei è il tesoro della casa. Grande buona sorte. Quando qualcuno serve la famiglia con devozione totale, la prosperità segue.",
+      "Come un re, si avvicina alla sua famiglia. Non temere. Chi ha vera autorità porta amore, non intimidazione. Buona sorte.",
+      "Il suo operato ispira rispetto. Alla fine, buona sorte. Quando il carattere è autentico, l'influenza non richiede imposizioni.",
+    ],
+  },
+  38: {
+    hexagram: "Fuoco sopra, lago sotto — due forze che si muovono in direzioni opposte. Opposizione. Ma l'opposizione crea anche la tensione da cui nasce una nuova comprensione. Le piccole cose riescono. Non forzare l'unità dove esiste la differenza. Trova il punto stretto dove gli opposti possono incontrarsi.",
+    lines: [
+      "Il rimorso svanisce. Se perdi il cavallo, non corrergli dietro — tornerà da solo. Incontrare persone cattive, ma nessuna colpa. Lascia che ciò che deve separarsi, si separi.",
+      "Incontrare il maestro in un vicolo stretto. Nessuna colpa. L'incontro è inaspettato e informale, ma è quello giusto.",
+      "Il carro trascinato indietro, i buoi fermati. All'uomo vengono tagliati capelli e naso. Un inizio terribile, ma non una fine terribile. Tieni duro.",
+      "Isolato dall'opposizione. Ma incontrare una persona affine. Fiducia reciproca nonostante il pericolo circostante. Nessuna colpa.",
+      "Il rimorso svanisce. Il compagno morde attraverso gli involucri. Andare da lui — come potrebbe essere un errore? La barriera è immaginaria.",
+      "Isolato dall'opposizione. Vedere il compagno come un maiale coperto di fango, come un carro pieno di diavoli. Tendere l'arco, poi deporlo. Non un brigante — un pretendente. La pioggia cade, e arriva la buona sorte.",
+    ],
+  },
+  39: {
+    hexagram: "Acqua sulla montagna — la via è bloccata dal pericolo. Non è il momento di forzare l'ostacolo. Rivolgiti all'interno. Esamina te stesso. Cerca alleati e consiglio. L'ostacolo non è permanente, ma è reale. Ritirarsi per raccogliere le forze è l'unica risposta intelligente.",
+    lines: [
+      "Andare porta a ostacoli. Tornare incontra la lode. Torna indietro — il cammino avanti è sbarrato. Ciò che ti attende a casa è riconoscimento.",
+      "Il servitore del re incontra ostacolo su ostacolo. Non è colpa sua. Serve una causa più grande del proprio agio.",
+      "Andare porta a ostacoli. Perciò si torna. Il ritorno porta gioia a chi aspettava. Resta con i tuoi.",
+      "Andare porta a ostacoli. Tornare porta all'unione. L'alleanza si forma nella difficoltà condivisa. I legami forgiati nella crisi reggono.",
+      "Nel mezzo dei più grandi ostacoli, gli amici arrivano. L'aiuto appare proprio quando il bisogno è più profondo.",
+      "Andare porta a ostacoli. Tornare porta a grande buona sorte. È favorevole vedere la grande persona. Il saggio ritorna dal ritiro.",
+    ],
+  },
+  40: {
+    hexagram: "Tuono e pioggia — la tensione si spezza e la tempesta si dirada. Liberazione. Ciò che era congelato inizia a muoversi. Ciò che era bloccato si scioglie. Non indugiare nel dopostoria. Torna alla vita normale il più rapidamente possibile. Se c'è qualcosa che ancora va fatto, fallo all'alba.",
+    lines: [
+      "Senza colpa. La liberazione è appena avvenuta. Riposa. Non servono altre parole — la liberazione parla da sé.",
+      "Si catturano tre volpi nel campo e si riceve una freccia gialla. La perseveranza porta buona sorte. Rimuovere gli elementi astuti e ingannevoli.",
+      "Portare un fardello sulle spalle mentre si viaggia in carrozza. Si attirano i briganti. Umiliazione. Lascia il carico — non è tuo da portare.",
+      "Liberati dall'alluce. Allora il compagno arriva, e la fiducia è possibile. Liberati prima dell'attaccamento banale.",
+      "Il nobile si libera da solo. Buona sorte. Questo dimostra ai meschini che la liberazione è vera, non simulata.",
+      "Il principe scocca una freccia contro un falco su un muro alto. Lo colpisce. Tutto è favorevole. L'ultimo ostacolo viene rimosso con precisione.",
+    ],
+  },
+  41: {
+    hexagram: "Il lago ai piedi della montagna — ciò che è in basso nutre ciò che è in alto. La diminuzione non è perdita: è redistribuzione. Quando l'eccesso viene ridotto dal basso, l'alto si rafforza. Semplicità, sincerità e moderazione rendono anche due piccole ciotole sufficienti per l'offerta.",
+    lines: [
+      "Andarsene velocemente dopo che il lavoro è fatto — nessuna colpa. Ma considera attentamente quanto diminuire gli altri a beneficio di chi sta sopra.",
+      "La perseveranza è favorevole. Intraprendere qualcosa porta sventura. Si devono accrescere gli altri senza diminuire se stessi.",
+      "Quando tre persone viaggiano insieme, una si perde. Quando una persona viaggia sola, trova un compagno. Riduci all'essenziale.",
+      "Diminuire i propri difetti. Far sì che gli altri si affrettino a portare gioia. Nessuna colpa. Guarire ciò che è malato in te stesso.",
+      "Qualcuno lo arricchisce. Dieci paia di tartarughe non possono opporsi. Suprema buona sorte. Il dono arriva e non può essere rifiutato.",
+      "Accrescere gli altri senza diminuire se stessi. Nessuna colpa. La perseveranza porta buona sorte. Ottenere servitori. Non si lavora più per fini privati.",
+    ],
+  },
+  42: {
+    hexagram: "Vento e tuono — l'accrescimento. L'energia dall'alto fluisce verso il basso per nutrire ciò che sta sotto. Questo è il momento per intraprendere grandi cose, attraversare la grande acqua, muoversi con audacia. Quando il cielo offre l'accrescimento, ricevilo a mani aperte. Ma usalo per gli altri, non solo per te stesso.",
+    lines: [
+      "È favorevole compiere grandi opere. Suprema buona sorte. Nessuna colpa. Quando grande energia arriva dall'alto, incanalala in grandi opere.",
+      "Qualcuno lo arricchisce. Dieci paia di tartarughe non possono opporsi. La perseveranza costante porta buona sorte. Il dono dell'universo è inconfondibile.",
+      "Accresciuto da eventi sfortunati. Nessuna colpa se sinceri. Camminare nel mezzo, riferire al principe con il sigillo. Anche la sventura può diventare nutrimento.",
+      "Camminare nel mezzo e riferire al principe. È favorevole essere impiegati nel trasferimento della capitale. Il mediatore che serve entrambe le parti.",
+      "Vera gentilezza che non pone domande. Suprema buona sorte. Gli altri riconoscono la tua sincerità per la gentilezza che è.",
+      "Non porta accrescimento a nessuno. Gli altri lo colpiscono. Il suo cuore non è costantemente saldo. Sventura. L'accrescimento egoistico si trasforma in diminuzione.",
+    ],
+  },
+  43: {
+    hexagram: "Il lago salito fino al cielo — la tensione è al punto di rottura. Un'unica linea oscura resta in cima e le cinque linee luminose premono verso l'alto. Questo è il momento della svolta decisiva. Proclama la verità nella corte reale. Il pericolo va denunciato apertamente. La risoluzione richiede sia coraggio che cautela.",
+    lines: [
+      "Possente nelle dita dei piedi che avanzano. Andare senza essere all'altezza del compito porta biasimo. Forza alla base, ma il momento è prematuro.",
+      "Un grido d'allarme. Armi alla sera e nella notte. Non temere. La prontezza stessa è protezione.",
+      "Essere risoluti negli zigomi porta sventura. Il nobile è fermamente deciso. Camminare da solo sotto la pioggia — il fango schizza. Mormorii, ma nessuna colpa.",
+      "La pelle sulle cosce è lacerata — camminare è difficile. Condotto come una pecora, il rimorso svanisce. Sentire queste parole non porta a credere. L'ostinazione ti intrappola.",
+      "Erbacce che vanno strappate ancora e ancora. Camminare nel mezzo non porta colpa. La porcellana continua a ricrescere. Persistenza nello sradicarla.",
+      "Nessun grido. Alla fine, sventura. L'ultimo elemento oscuro viene ignorato. Ciò che non viene affrontato ritorna.",
+    ],
+  },
+  44: {
+    hexagram: "Il vento sotto il cielo — si diffonde ovunque, tocca ogni cosa. Il principio oscuro rientra dal basso, inosservato e apparentemente innocuo. Non sottovalutare ciò che appare piccolo. Non sposare ciò che corrompe. Nominalo chiaramente e bloccalo al primo segno.",
+    lines: [
+      "Fermalo con un freno di bronzo. Anche un maiale magro ha in sé la furia. Ferma l'elemento negativo immediatamente e completamente.",
+      "Un pesce nella vasca. Contenuto. Nessuna colpa. Non mostrarlo agli ospiti. Mantieni il problema isolato e gestito.",
+      "La pelle sulle cosce è lacerata — camminare è difficile. Trattenuto dalle circostanze da un incontro pericoloso. Questo blocco è protezione.",
+      "Nessun pesce nella vasca. La disconnessione dal popolo porta sventura. Il leader ha perso il contatto con la base.",
+      "Un melone coperto di foglie di salice. Eccellenza nascosta. Qualcosa cade dal cielo. Bellezza e sostanza celate sotto l'ordinario.",
+      "Andare all'incontro con le corna. Umiliazione — ma nessuna colpa. L'incontro è aggressivo e goffo. La cosa giusta, fatta senza grazia.",
+    ],
+  },
+  45: {
+    hexagram: "Il lago sopra la terra — l'acqua che si raccoglie nei luoghi bassi. Le persone che si radunano attorno a un centro. Questo è il potere dell'assemblea, del raccogliersi attorno a uno scopo condiviso. Ma il raduno richiede un capo degno dell'offerta e un tempio degno della devozione. Preparati all'imprevisto — dove si raccolgono le folle, il disordine è possibile.",
+    lines: [
+      "Se sei sincero ma non fino in fondo, ci sarà confusione poi raccolta. Se gridi, dopo una stretta di mano c'è il riso. Non affliggerti. Andare è senza colpa.",
+      "Lasciarsi attirare porta buona sorte ed è senza colpa. Se sinceri, una piccola offerta basta. Anche il sacrificio primaverile è sufficiente.",
+      "Radunarsi tra i sospiri. Nulla è favorevole. Andare è senza colpa. Lieve umiliazione. L'assemblea non è gioiosa, ma è necessaria.",
+      "Grande buona sorte. Nessuna colpa. Il raduno riesce perché la guida è degna e lo scopo è chiaro.",
+      "Posizione senza merito. Nessuna colpa. Se non sei ancora creduto, lascia che una grande e costante perseveranza parli per te. Allora il rimorso svanisce.",
+      "Lamenti e sospiri, fiumi di lacrime. Nessuna colpa. Il raduno fallisce o si dissolve. Il dolore è la risposta onesta.",
+    ],
+  },
+  46: {
+    hexagram: "Un albero che cresce dentro la terra — all'inizio invisibile, poi emerge. Questa è l'energia dell'ascesa graduale, della spinta verso l'alto attraverso sforzo e devozione. La crescita è organica, non forzata. Incontra la grande persona. Non temere. Dirigersi a sud porta buona sorte.",
+    lines: [
+      "Una spinta verso l'alto accolta con fiducia. Grande buona sorte. L'ascesa è benvenuta da chi sta sopra.",
+      "La sincerità rende anche una piccola offerta accettabile. Il sacrificio primaverile è sufficiente. Ciò che conta è la veridicità, non la scala.",
+      "Spinta verso l'alto in una città vuota. Nessuna resistenza. Il cammino è aperto — ma il vuoto è anche un avvertimento.",
+      "Il re fa un'offerta sul Monte Qi. Buona sorte. Nessuna colpa. L'ascesa raggiunge il sacro. La devozione è riconosciuta.",
+      "La perseveranza porta buona sorte. Salire un gradino alla volta. Non affrettare l'ascesa. Ogni passo va guadagnato.",
+      "Spinta verso l'alto nell'oscurità. È favorevole essere instancabilmente perseveranti. La vetta è invisibile. Solo lo sforzo incessante ti porta fino in cima.",
+    ],
+  },
+  47: {
+    hexagram: "Il lago si è prosciugato — acqua sotto, vuoto sopra. Esaurimento. Oppressione. La situazione non offre risorse esteriori. Ma la grande persona realizza il proprio destino anche nell'esaurimento. Le parole non vengono credute ora — parlare è inutile. Solo le azioni, e la quieta persistenza dello spirito, hanno peso.",
+    lines: [
+      "Seduto oppresso sotto un albero spoglio. Smarrito in una valle oscura. Per tre anni, non si vede nulla. L'isolamento è totale, ma non eterno.",
+      "Oppresso tra cibo e bevande. Le fasce scarlatte giungono. Fare offerte e libagioni è favorevole. Partire porta sventura — ma nessuna colpa. L'abbondanza maschera la costrizione sottostante.",
+      "Oppresso dalla pietra, appoggiato a cardi e spine. Entrando in casa non si vede la moglie. Sventura. Tutto ciò che era solido è diventato un ostacolo.",
+      "Arrivare molto lentamente. Oppresso in una carrozza d'oro. Umiliazione — ma la meta si raggiunge. L'arrivo lento è pur sempre un arrivo.",
+      "Naso e piedi tagliati. Oppresso dall'uomo con le fasce porpora. Poi la gioia arriva piano. Fare offerte e libagioni è favorevole.",
+      "Oppresso da rampicanti striscianti e movimento tra situazioni precarie. Se dici a te stesso 'muoversi porta rimorso' e poi provi rimorso, puoi metterti in cammino. Buona sorte.",
+    ],
+  },
+  48: {
+    hexagram: "Un pozzo al centro del villaggio — il villaggio può sorgere o cadere, ma l'acqua non cambia. Questa è l'immagine di ciò che perdura sotto la superficie. La sorgente che nutre a prescindere dalle circostanze. Abbi cura del pozzo. Che la corda raggiunga l'acqua. Ciò che attingi sostiene tutto ciò che ti circonda.",
+    lines: [
+      "Fango nel pozzo. Nessuno ne beve. Nemmeno gli animali si avvicinano a un vecchio pozzo. La sorgente è stata trascurata troppo a lungo.",
+      "Pescare pesci sul fondo del pozzo. La brocca è rotta e perde. L'infrastruttura sta cedendo. Il talento viene sprecato in imprese banali.",
+      "Il pozzo è pulito ma nessuno ne beve. Il cuore è addolorato. Se il re fosse lucido, la fortuna potrebbe essere condivisa. Il buon lavoro resta senza riconoscimento.",
+      "Il pozzo viene rivestito. Nessuna colpa. Il lavoro silenzioso di manutenzione e riparazione. Non è affascinante, ma è essenziale.",
+      "Il pozzo è limpido. Una sorgente fresca da cui si beve. L'acqua ha raggiunto la purezza. Gli altri possono ora bere liberamente da ciò che offri.",
+      "Il pozzo è scoperto. Non nasconderlo. Suprema buona sorte. La sorgente è aperta, disponibile e inesauribile. Fidati di essa completamente.",
+    ],
+  },
+  49: {
+    hexagram: "Il fuoco nel lago — due forze che si annientano a vicenda. Rivoluzione. Il vecchio deve essere rovesciato perché il nuovo emerga. Ma la rivoluzione riesce solo quando il tempo è maturo, la causa è giusta e il capo è fidato. Nel tuo giorno, ti credono. Dopo che il cambiamento è compiuto, il rimpianto svanisce.",
+    lines: [
+      "Avvolto nella pelle di una vacca gialla. Legato e immobile. La rivoluzione non è ancora iniziata. Non agire. Alla base serve pazienza.",
+      "Quando il proprio giorno arriva, si può tentare la rivoluzione. Mettersi in cammino porta buona sorte. Nessuna colpa. Il momento matura.",
+      "Mettersi in cammino porta sventura. La perseveranza porta pericolo. Quando il discorso sulla rivoluzione ha fatto il giro tre volte ed è stato creduto, allora puoi impegnarti.",
+      "Il rimorso svanisce. Le persone credono nel cambiamento. Cambiare la forma di governo porta buona sorte. La rivoluzione è ora legittima.",
+      "La grande persona cambia come una tigre. Ancora prima di consultare l'oracolo, gli si crede. La trasformazione è visibile, potente e degna di fiducia.",
+      "Il nobile cambia come un leopardo. La persona meschina muta in volto. Mettersi in cammino porta sventura. Restare fermi porta buona sorte. La rivoluzione è finita — smetti di combattere.",
+    ],
+  },
+  50: {
+    hexagram: "Il fuoco sopra il legno — l'immagine del vaso sacrificale. Il calderone trasforma la materia grezza in nutrimento per lo spirito. Cuocere, raffinare, offrire. Questo esagramma parla del lavoro sacro di prendere ciò che è grezzo e renderlo degno di essere offerto al più alto. Suprema buona sorte.",
+    lines: [
+      "Un calderone con le gambe rovesciate. Svuotare il contenuto stagnante. Prendere una concubina per il bene del figlio. Nessuna colpa. Il vaso si svuota prima di poter essere riempito di nuovo.",
+      "C'è cibo nel calderone. I miei compagni sono invidiosi ma non possono nuocermi. Buona sorte. Il vaso è pieno e l'invidia degli altri non può sminuire ciò che contiene.",
+      "Il manico del calderone è alterato. Si è impediti nel proprio modo di vivere. Il grasso del fagiano non viene mangiato. Quando la pioggia cade, il rimorso si esaurisce. Alla fine arriva la buona sorte.",
+      "Le gambe del calderone si spezzano. Il pasto del principe si rovescia e la sua persona è insozzata. Sventura. Il vaso cede sotto il peso del compito.",
+      "Il calderone ha manici d'oro e un anello di giada per il trasporto. La perseveranza è favorevole. Il vaso è solido, nobile e adatto alla più alta offerta.",
+      "Il calderone ha anelli di giada. Grande buona sorte. Nulla che non agisca a favore. Il vaso è perfezionato. L'offerta è ricevuta.",
+    ],
+  },
+  51: {
+    hexagram: "Tuono sopra il tuono — lo scossa che scuote ogni cosa. La prima reazione è paura e tremore. Poi, dopo che lo shock passa, risate e sollievo. Chi riesce a mantenere la compostezza durante il terremoto — chi non lascia cadere il cucchiaio sacrificale — ne esce trasformato e degno del tempio.",
+    lines: [
+      "Lo shock arriva e porta paura e tremore. Poi segue il riso. Buona sorte. Il terrore iniziale si scioglie in liberazione.",
+      "Lo shock arriva portando pericolo. Perdi i tuoi tesori e devi salire sulle nove colline. Non andare a cercarli — ritornano in sette giorni.",
+      "Lo shock arriva e rende smarriti. Se lo shock spinge all'azione, non c'è sventura. Lascia che il tremore ti svegli, non che ti paralizzi.",
+      "Lo shock è impantanato nel fango. La forza non può muoversi liberamente — sprofonda nella stagnazione. Lo shock si esaurisce senza effetto.",
+      "Lo shock va e viene — pericolo. Ma i compiti essenziali non sono perduti. Il tremore continua, ma il centro regge.",
+      "Lo shock porta rovina e sguardi atterriti tutt'intorno. Partire porta sventura. Lo shock non ha ancora raggiunto il proprio corpo ma quello del vicino. Nessuna colpa. I compagni mormorano.",
+    ],
+  },
+  52: {
+    hexagram: "Montagna sopra montagna — immobilità assoluta. Quando il tempo richiede riposo, riposa completamente. Quando la schiena è così immobile che il corpo è dimenticato, e attraversi il cortile senza vedere le persone che vi si trovano, non c'è colpa. L'immobilità non è assenza: è la forma più profonda di presenza.",
+    lines: [
+      "Tenere ferme le dita dei piedi. Nessuna colpa. La perseveranza costante è favorevole. Fermare l'impulso al suo stesso inizio.",
+      "Tenere fermi i polpacci. La persona non può salvare colui che segue. Il cuore non è lieto. La moderazione è involontaria e dolorosa.",
+      "Tenere ferme le anche. Rendere rigido il sacro. Il cuore soffoca. Forzare la rigidità in ciò che dovrebbe essere fluido crea un pericolo interiore.",
+      "Tenere fermo il tronco. Nessuna colpa. L'immobilità raggiunge il nucleo del corpo. Una pausa genuina ed equilibrata.",
+      "Tenere ferme le mascelle. Le parole hanno ordine. Il rimorso svanisce. Il discorso che nasce dall'immobilità è misurato e vero.",
+      "Immobilità dal cuore nobile. Buona sorte. L'immobilità è completa, da cima a fondo. La montagna riposa in se stessa.",
+    ],
+  },
+  53: {
+    hexagram: "Un albero sulla montagna — cresce lentamente nel vento. Sviluppo che non può essere affrettato. L'oca selvatica si avvicina gradualmente alla riva, all'albero, all'altopiano, alla vetta. Ogni passo è irreversibile e corretto. Questo è l'esagramma della progressione organica e naturale — matrimoni, carriere e crescita interiore seguono tutti questo schema.",
+    lines: [
+      "L'oca selvatica si avvicina gradualmente alla riva. Il giovane figlio è in pericolo. Pettegolezzi. Nessuna colpa. Il primo passo è incerto ma necessario.",
+      "L'oca selvatica si avvicina alla scogliera. Mangiare e bere in pace e concordia. Buona sorte. Si raggiunge un terreno solido. Festeggia la stabilità.",
+      "L'oca selvatica si avvicina all'altopiano. Il marito parte e non ritorna. La moglie porta un figlio ma non lo partorisce. Sventura. La sequenza è spezzata — un avanzamento nel territorio sbagliato.",
+      "L'oca selvatica si avvicina all'albero. Forse troverà un ramo piatto. Nessuna colpa. Un posto scomodo, ma l'adattamento è possibile.",
+      "L'oca selvatica si avvicina alla vetta. Per tre anni, la donna non ha figli. Alla fine, nulla può ostacolarla. Buona sorte. La lunga attesa si compie.",
+      "L'oca selvatica si avvicina alle nuvole. Le sue piume possono essere usate per cerimonie sacre. Buona sorte. Il viaggio è completo. Ciò che è stato vissuto diventa offerta.",
+    ],
+  },
+  54: {
+    hexagram: "Il tuono sopra il lago — la sorella minore viene data in sposa. Emozione potente che entra in un accordo strutturato. C'è qualcosa di intrinsecamente disuguale qui, qualcosa che non può essere risolto con la forza. Accetta la posizione subordinata con grazia. Le imprese portano sventura — la situazione richiede tatto, non ambizione.",
+    lines: [
+      "La fanciulla che va in sposa come concubina. Uno zoppo che è capace di camminare. Le imprese portano buona sorte. La posizione inferiore, gestita con dignità.",
+      "Un uomo con un occhio solo che è capace di vedere. La perseveranza di una persona solitaria è favorevole. Visione limitata, ma ciò che resta è abbastanza chiaro.",
+      "La fanciulla che va in sposa come serva. Ritorna come concubina. Le aspettative si riducono, poi in parte si ripristinano. Pazienza con il ruolo minore.",
+      "La fanciulla che va in sposa dilata il tempo assegnato. Un matrimonio tardivo arriva a tempo debito. L'attesa è volontaria e saggia.",
+      "Il sovrano dà la figlia in sposa. Le vesti della principessa sono meno ricche di quelle della dama di compagnia. La luna quasi piena. Buona sorte. Il vero valore non sta nelle apparenze.",
+      "La donna regge il cesto, ma è vuoto. L'uomo trafigge la pecora, ma non scorre sangue. Nulla che agisca a favore. La forma è corretta, ma la sostanza manca.",
+    ],
+  },
+  55: {
+    hexagram: "Tuono e lampo insieme — pienezza, abbondanza, lo zenit del potere. Il sole a mezzogiorno illumina ogni cosa. Ma mezzogiorno è anche il momento in cui il declino comincia. Non essere triste — gioisci della pienezza. Usa la grande luce finché dura. Illumina tutto ciò che puoi. Sii come il sole a mezzogiorno.",
+    lines: [
+      "Incontrare il sovrano destinato. Anche insieme per dieci giorni, nessuna colpa. Andare è riconosciuto. L'alleanza amplifica entrambi.",
+      "La tenda è così fitta che la stella polare si vede a mezzogiorno. Andando, si incontra diffidenza e odio. Se li si risveglia con la verità, buona sorte. Squarcia l'oscurità con la luce.",
+      "La boscaglia è così fitta che le stelle piccole si vedono a mezzogiorno. Il braccio destro è spezzato. Nessuna colpa. Il potere è oscurato e il corpo indebolito, ma la verità resta.",
+      "La tenda è così fitta che la stella polare si vede a mezzogiorno. Incontrare il maestro nascosto. Buona sorte. Nell'oscurità più profonda, la stella guida diventa visibile.",
+      "Linee giungono portando splendore. Lode e buona sorte. I compagni giusti arrivano e l'abbondanza risplende di nuovo.",
+      "La casa è in stato di abbondanza. Isolare la famiglia. Spiando attraverso il cancello, quiete e desolazione. Per tre anni, non si vede nulla. Sventura. L'abbondanza si è trasformata in isolamento.",
+    ],
+  },
+  56: {
+    hexagram: "Il fuoco sulla montagna — di passaggio, tremolante, mai fermo. Il viandante non trova dimora permanente. Muoviti con cautela. Resta modesto. Non avanzare grandi pretese e non cercare legami profondi in questa stagione. Le piccole cose riescono. Il viandante prospera grazie al giudizio rapido e al cuore leggero, non attraverso l'intreccio.",
+    lines: [
+      "Il viandante si occupa di cose futili. Attira su di sé la sventura affannandosi con piccole faccende al di sotto della propria dignità.",
+      "Il viandante giunge a una locanda. Ha con sé i propri averi. Guadagna la lealtà di un giovane servitore. Modesto, corretto e ben provvisto. Una buona tappa del viaggio.",
+      "La locanda del viandante brucia. Perde la lealtà del giovane servitore. Pericolo. Per incuria, il rifugio temporaneo è distrutto.",
+      "Il viandante riposa in un riparo. Ottiene i propri averi e un'ascia. Il mio cuore non è lieto. L'essenziale è al sicuro, ma qualcosa manca.",
+      "Tira a un fagiano, perdendo una freccia. Alla fine, questo porta a lode e carica. Il sacrificio porta riconoscimento lungo la strada.",
+      "L'uccello brucia il proprio nido. Il viandante prima ride, poi deve gridare. Perdere la vacca per incuria. Sventura. Il viaggio finisce in perdita perché il viaggiatore ha dimenticato l'umiltà.",
+    ],
+  },
+  57: {
+    hexagram: "Vento che segue il vento — dolce, penetrante, persistente. Non la forza che abbatte la porta, ma l'aria che filtra da ogni fessura. Un'influenza gentile, ripetuta, alla fine raggiunge ovunque. Questa è la natura di un comando chiaro, di un'intenzione costante, di uno scopo che non vacilla. È favorevole vedere la grande persona. È favorevole attraversare la grande acqua.",
+    lines: [
+      "Nell'avanzare e ritirarsi, la perseveranza di un guerriero è favorevole. Il vento cambia direzione di continuo — ma l'intento del guerriero no.",
+      "Penetrazione sotto il letto. Indovini ed esorcisti vengono impiegati in gran numero. Buona sorte. Nessuna colpa. L'influenza deve raggiungere ciò che è nascosto e resistente.",
+      "Penetrazione ripetuta. Umiliazione. Lo stesso approccio tentato ancora e ancora senza variazione diventa imbarazzante.",
+      "Il rimorso svanisce. Durante la caccia, si catturano tre tipi di selvaggina. Quando l'autorità è salda, i risultati arrivano in abbondanza.",
+      "La perseveranza porta buona sorte. Il rimorso svanisce. Tutto agisce a favore. Nessun inizio, ma una fine. Prima del cambiamento, tre giorni; dopo, tre giorni. Trasformazione gestita con cura.",
+      "Penetrazione sotto il letto. Si perdono i propri averi e la propria ascia. La perseveranza porta sventura. L'approccio gentile è andato troppo oltre — è diventato servilismo.",
+    ],
+  },
+  58: {
+    hexagram: "Lago che riposa su lago — gioia condivisa, apertura, il piacere di un autentico scambio. Questa è la felicità che nasce dalla verità espressa liberamente, dagli amici che si incoraggiano a vicenda. Ma la gioia vera richiede fermezza interiore. Senza il nucleo solido, il piacere si dissolve in debolezza. La gioia che ispira perseveranza ha successo.",
+    lines: [
+      "Gioia appagata. Buona sorte. Gioia che non si aspetta nulla e non pretende nulla. La forma più pura di felicità.",
+      "Gioia sincera. Buona sorte. Il rimorso svanisce. La gioia è genuina, sorge dall'integrità interiore, non dall'adulazione.",
+      "Gioia che viene dall'esterno. Sventura. Il piacere viene da fuori e dipende da stimoli esterni. Vuoto e insostenibile.",
+      "Gioia che viene soppesata e considerata. La scelta tra piaceri alti e bassi. Una volta presa la decisione, segue la pace.",
+      "Riporre fiducia in qualcosa di pericoloso. La sincerità verso influenze disgregatrici è pericolosa. L'oggetto sbagliato della gioia diventa strumento di danno.",
+      "Gioia seducente. La forma più alta di gioia che è anche la più pericolosa — perché ti trascina oltre i tuoi limiti.",
+    ],
+  },
+  59: {
+    hexagram: "Il vento che soffia sull'acqua — disperdere, dissolvere, sparpagliare ciò che si è indurito. Le barriere tra le persone si dissolvono quando qualcosa di più grande le richiama insieme. Il re si avvicina al suo tempio. Attraversa la grande acqua. Questo è il momento di rompere l'egoismo, la rigidità e l'isolamento riconnettendosi a ciò che è sacro e condiviso.",
+    lines: [
+      "Porta aiuto con la forza di un cavallo. Buona sorte. Cogliere la dissoluzione presto, prima che si indurisca. Azione immediata.",
+      "Alla dissoluzione, corre verso ciò che lo sostiene. Il rimorso svanisce. Correre verso le fondamenta, non via dal problema.",
+      "Dissolve il proprio sé. Nessun rimorso. Lasciar andare l'ego per servire uno scopo più grande. Il sacrificio è volontario.",
+      "Dissolve il proprio legame con il gruppo. Suprema buona sorte. La dissoluzione porta accumulo. Un nuovo cerchio più ampio si forma. Il gruppo ristretto si dissolve nell'universale.",
+      "Le sue grida forti si dissolvono come sudore. Dissoluzione — come la residenza di un re che viene trasferita. Nessuna colpa. Un grande annuncio che cambia la struttura.",
+      "Dissolve il proprio sangue. Allontanarsi, mantenere la distanza, andarsene. Nessuna colpa. La separazione finale da ciò che è nocivo. Autoconservazione attraverso il ritiro.",
+    ],
+  },
+  60: {
+    hexagram: "Acqua sopra il lago — il lago contiene solo una certa quantità prima di straripare. La limitazione è l'arte di sapere quanto è abbastanza. Troppa restrizione soffoca la vita; troppo poca la fa traboccare. Il nobile crea forme e misure, esamina la natura della virtù e della condotta corretta. Nella limitazione amara non si deve perseverare.",
+    lines: [
+      "Non uscire dalla porta e dal cortile. Nessuna colpa. Sapere quando non varcare la soglia. Conservazione dell'energia al limite.",
+      "Non uscire dal cancello e dal cortile. Sventura. La stessa moderazione, ma ora il momento è sbagliato. L'attimo per agire è arrivato ed è stato mancato.",
+      "Chi non conosce limitazione avrà motivo di lamentarsi. Nessuna colpa. Le conseguenze dell'eccesso insegnano ciò che la disciplina non ha potuto.",
+      "Limitazione appagata. Successo. Quando il limite si sente naturale piuttosto che imposto, crea anziché costringere.",
+      "Dolce limitazione. Buona sorte. Andare porta stima. Chi pone i limiti volontariamente diventa l'esempio che gli altri seguono.",
+      "Amara limitazione. La perseveranza porta sventura. Il rimorso svanisce. Il limite è diventato crudele. Va allentato, anche se il prezzo è già stato pagato.",
+    ],
+  },
+  61: {
+    hexagram: "Il vento sopra il lago — il vento agita le profondità invisibili. Verità interiore, la forza della sincerità che raggiunge dove le parole non possono. Persino maiali e pesci ne sono toccati. Il vuoto al centro dell'esagramma è come il cuore cavo di una barca — aperto, ricettivo, capace di attraversare la grande acqua. La comprensione inizia con l'accettazione.",
+    lines: [
+      "Essere preparati porta buona sorte. Se ci sono disegni segreti, è inquietante. Lo stato di prontezza dev'essere aperto, non calcolatore.",
+      "Una gru che chiama nell'ombra. Il suo piccolo le risponde. Ho un buon calice. Lo condividerò con te. Risonanza tra spiriti affini. Il richiamo incontra la sua risposta naturalmente.",
+      "Trova un compagno. Ora batte il tamburo, ora si ferma. Ora piange, ora canta. La dipendenza dall'altro rende instabili. Gioia e dolore seguono entrambi il compagno.",
+      "La luna quasi piena. Il cavallo da tiro si smarrisce. Nessuna colpa. Vicino al picco dell'illuminazione, qualcosa viene rilasciato. La perdita era necessaria.",
+      "Possiede la verità che lega insieme. Nessuna colpa. La catena di sincerità che unisce tutti. La forza non è personale — passa attraverso di te.",
+      "Il canto del gallo penetra fino al cielo. La perseveranza porta sventura. La voce si alza troppo. La sincerità spinta oltre il suo limite naturale diventa arroganza.",
+    ],
+  },
+  62: {
+    hexagram: "Il tuono sulla montagna — un piccolo uccello in volo. Il piccolo supera il grande. Questo è un tempo per piccole misure, non grandi. L'uccello in volo porta il messaggio: non tendere verso l'alto, tendi verso il basso. Umiltà e piccolezza sono la postura corretta. Grandi cose non possono essere raggiunte ora; piccole cose sì — e devono esserlo.",
+    lines: [
+      "L'uccello incontra la sventura volando. Non si può fare nulla. Il tentativo di salire era prematuro. La colpa sta nel tempismo.",
+      "Passare accanto all'avo e incontrare l'ava. Non raggiungere il principe e incontrare il funzionario. Nessuna colpa. Il cammino indiretto, l'autorità minore — questo è corretto.",
+      "Se non si è estremamente cauti, qualcuno può venire da dietro e colpire. Sventura. Cautela al massimo grado. Il pericolo è alle spalle, non davanti.",
+      "Nessuna colpa. Incontrarlo senza oltrepassare. Andare porta pericolo — sii in guardia. Non agire. Eterna perseveranza. Il centro immobile nel tempo del piccolo.",
+      "Nuvole fitte, nessuna pioggia dal territorio occidentale. Il principe scocca e colpisce quello nella caverna. Lo sforzo è fatto ma la svolta non arriva. Mira con cura.",
+      "Passare oltre senza incontrare. L'uccello in volo se ne va. Sventura. Eccedere. Il piccolo uccello vola troppo in alto e il disastro segue.",
+    ],
+  },
+  63: {
+    hexagram: "Acqua sopra il fuoco — ogni cosa al proprio posto. L'ordine è perfetto: la pentola sulla fiamma, le linee che si alternano correttamente. Compimento. Ma il momento stesso della perfezione è quando il declino inizia. La volpe con la coda bagnata che ha quasi attraversato. Attenzione ai dettagli nelle piccole cose. L'inizio era buono; la fine porta disordine.",
+    lines: [
+      "Frena le ruote. La coda finisce nell'acqua. Nessuna colpa. Fermarsi nel momento del compimento. L'impulso a continuare viene saggiamente frenato.",
+      "La donna perde la tenda della sua carrozza. Non correrle dietro — tornerà in sette giorni. Ciò che si perde attraverso il compimento ritorna a suo tempo.",
+      "L'Illustre Antenato disciplinò la Terra dei Diavoli. Dopo tre anni, la conquistò. Persone meschine non dovrebbero essere impiegate. La vittoria richiede mezzi nobili.",
+      "I vestiti più fini si riducono a stracci. Stai attento tutto il giorno. Nel pieno del compimento, i primi segni del declino appaiono. Eterna vigilanza.",
+      "Il vicino a est che sacrifica un bue non raggiunge tanta vera felicità quanto il vicino a ovest con la sua piccola offerta. La sincera piccola offerta supera quella sontuosa ma vuota.",
+      "La testa finisce nell'acqua. Pericolo. La volpe attraversa ma si bagna proprio alla fine. L'incuria nell'ultimo momento vanifica il viaggio.",
+    ],
+  },
+  64: {
+    hexagram: "Il fuoco sopra l'acqua — nulla è ancora al suo posto definitivo. La transizione non è completa. Tutto sta sulla soglia di un nuovo ordine. La piccola volpe ha quasi attraversato il torrente, ma un solo scivolone della coda e tutto ricomincia. Resta sveglio fino all'ultimo passo. Discrimina attentamente affinché ogni cosa trovi il proprio posto.",
+    lines: [
+      "La coda finisce nell'acqua. Umiliazione. L'ansia di arrivare prima di essere arrivati. L'errore del principiante sulla soglia.",
+      "Frena le ruote. La perseveranza porta buona sorte. La saggezza di trattenersi quando ogni istinto dice di andare. Il ghiaccio non è ancora abbastanza spesso.",
+      "Prima del compimento, attaccare porta sventura. È favorevole attraversare la grande acqua. Il vecchio ordine non può essere forzato — ma il nuovo territorio attende.",
+      "La perseveranza porta buona sorte. Il rimorso svanisce. Lo shock è necessario per disciplinare la terra dei diavoli. Per tre anni, grandi regni vengono ricompensati. La campagna decisiva ha inizio.",
+      "La perseveranza porta buona sorte. Nessun rimorso. La luce del nobile è vera. Buona sorte. La nuova era sorge. Tutto è fresco e corretto.",
+      "Bere vino in genuina fiducia. Nessuna colpa. Ma se ti bagni la testa, perdi ciò che è vero. Celebra il quasi-compiuto — ma non perdere la lucidità nella celebrazione.",
+    ],
+  },
+};

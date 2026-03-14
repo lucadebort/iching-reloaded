@@ -1,0 +1,92 @@
+{
+  "expo": {
+    "name": "I Ching Oracle",
+    "slug": "iching-app-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "iching",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.synchronicity.iching",
+      "appleTeamId": "P3A53LS3TS",
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.synchronicity.iching"
+        ]
+      },
+      "infoPlist": {
+        "LSMinimumSystemVersion": "15.0",
+        "NSCameraUsageDescription": "I Ching Oracle uses the camera to let you take a profile photo.",
+        "NSPhotoLibraryUsageDescription": "I Ching Oracle accesses your photo library to let you choose a profile picture.",
+        "CFBundleLocalizations": ["en", "it"],
+        "UIPrefersShowingLanguageSettings": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.synchronicity.iching",
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "permissions": []
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "I Ching Oracle accesses your photo library to let you choose a profile picture.",
+          "cameraPermission": "I Ching Oracle uses the camera to let you take a profile photo."
+        }
+      ],
+      "expo-localization",
+      "expo-secure-store",
+      "@bacons/apple-targets",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "synchronicity-7x",
+          "project": "iching-app"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": ["./assets/fonts/Inter.ttf", "./assets/fonts/Inter_Italic.ttf"]
+        }
+      ],
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a9135b54-d020-4a58-9dea-857c0b4b99a5"
+      }
+    },
+    "owner": "lucadebort",
+    "updates": {
+      "url": "https://u.expo.dev/a9135b54-d020-4a58-9dea-857c0b4b99a5"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

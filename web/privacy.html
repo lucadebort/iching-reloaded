@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - I Ching Oracle</title>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0C0C0C;
+      --surface: #141414;
+      --gold: #C9A55C;
+      --text: #E8E0D0;
+      --text-secondary: #A09888;
+      --border: #2A2520;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0 20px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 28px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .last-updated {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-style: normal;
+    }
+    h2 {
+      font-size: 20px;
+      color: var(--text);
+      margin: 36px 0 16px;
+      font-weight: 500;
+    }
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      margin: 0 0 16px 16px;
+    }
+    ul li {
+      color: var(--text-secondary);
+      font-size: 16px;
+      padding: 4px 0;
+    }
+    ul li::before {
+      content: "\2022";
+      margin-right: 10px;
+      color: var(--gold);
+    }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&larr; I Ching Oracle</a>
+
+    <header>
+      <h1>Privacy Policy</h1>
+      <p class="last-updated">Last Updated: February 25, 2026</p>
+    </header>
+
+    <h2>1. Introduction</h2>
+    <p>
+      We respect your privacy and are committed to protecting your personal data.
+      This privacy policy describes how we collect, use, and protect your information
+      when you use I Ching Oracle, and explains your rights under applicable privacy laws.
+    </p>
+
+    <h2>2. Data We Collect</h2>
+    <p>We collect minimal data necessary to provide the I Ching experience:</p>
+    <ul>
+      <li>Account Data: If you sign in, we store your email and display name.</li>
+      <li>Profile Data: Your chosen username and your most recent hexagram result (number, name, and symbol).</li>
+      <li>Social Data: Your friends list and friend requests. We do not access your device contacts.</li>
+      <li>Readings: Hexagram results, your questions, notes, and AI-generated interpretations.</li>
+      <li>Learning Progress: Your advancement through educational content.</li>
+      <li>Preferences: Theme, haptics, and display settings.</li>
+    </ul>
+
+    <h2>3. How We Use Your Data</h2>
+    <p>Your data is used solely to:</p>
+    <ul>
+      <li>Provide and maintain the Service</li>
+      <li>Sync your readings across devices (if you sign in)</li>
+      <li>Generate AI-powered interpretations of your readings</li>
+      <li>Enable social features: your username is searchable by other users; your most recent hexagram is visible to accepted friends only</li>
+    </ul>
+    <p>We do not sell your data to third parties. We do not use your data for advertising or profiling.</p>
+
+    <h2>4. Data Storage</h2>
+    <p>
+      All your data is stored locally on your device by default. The app works fully without an account.
+    </p>
+    <p>
+      If you choose to sign in, your readings are synced to our cloud backend (hosted by Supabase on AWS infrastructure)
+      so you can access them across devices. Synced data is transmitted over HTTPS and protected by
+      row-level security policies. Your authentication tokens are stored in the iOS Keychain.
+    </p>
+
+    <h2>5. AI Processing</h2>
+    <p>
+      When you request an Oracle interpretation, your question and hexagram data are sent to a third-party
+      AI service (Anthropic) to generate a personalized reading. This data is:
+    </p>
+    <ul>
+      <li>Processed in real time and not permanently stored by the AI provider</li>
+      <li>Not used to train AI models (per Anthropic&rsquo;s commercial API terms)</li>
+      <li>Subject to rate limiting and input validation for safety</li>
+    </ul>
+
+    <h2>6. Third-Party Services</h2>
+    <p>We use the following third-party services to operate the app:</p>
+    <ul>
+      <li>Supabase (cloud database and authentication) &mdash; <a href="https://supabase.com/privacy">privacy policy</a></li>
+      <li>Anthropic (AI interpretation) &mdash; <a href="https://www.anthropic.com/privacy">privacy policy</a></li>
+      <li>RevenueCat (in-app purchases) &mdash; <a href="https://www.revenuecat.com/privacy">privacy policy</a></li>
+      <li>Apple (Sign in with Apple, App Store) &mdash; <a href="https://www.apple.com/privacy/">privacy policy</a></li>
+    </ul>
+
+    <h2>7. Data Retention</h2>
+    <p>
+      Local data remains on your device until you delete it or delete your account.
+      Cloud-synced data is retained as long as your account is active.
+      When you delete your account, all server-side data &mdash; including your profile, friends list,
+      friend requests, and readings &mdash; is permanently erased within 30 days.
+    </p>
+
+    <h2>8. Your Rights</h2>
+    <p>Under GDPR and CCPA, you have the right to:</p>
+    <ul>
+      <li>Access your personal data</li>
+      <li>Request correction of your data</li>
+      <li>Request erasure of your data</li>
+      <li>Object to processing of your data</li>
+      <li>Request transfer of your data</li>
+    </ul>
+    <p>
+      You can exercise these rights through Settings &gt; Account &gt; Delete Account in the app,
+      or by contacting us at the address below.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, please contact us at:
+      <a href="mailto:privacy@ichingoracle.app">privacy@ichingoracle.app</a>
+    </p>
+  </div>
+</body>
+</html>

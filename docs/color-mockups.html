@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Ching Oracle — Color Strategy Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    /* App palette */
+    --void: #0a0a0f;
+    --surface: #12121a;
+    --surfaceElevated: #1e1e2e;
+    --border: rgba(255,255,255,0.08);
+    --goldPrimary: #C9A55C;
+    --goldLight: #DDB877;
+    --goldMuted: #A08050;
+    --goldDark: #7A6530;
+    --goldGlow: #E8CFA0;
+    --textPrimary: #e8e6e3;
+    --textSecondary: #b8b6b3;
+    --textTertiary: #8a8a9a;
+    /* Current ethereal (stock) */
+    --indigo-stock: #6366f1;
+    --violet-stock: #8b5cf6;
+    /* Refined ethereal */
+    --indigo-warm: #7B72C9;
+    --violet-soft: #9B8AD6;
+    --violet-glow: #C4B5E8;
+  }
+
+  body {
+    background: #111;
+    color: #e8e6e3;
+    font-family: 'Inter', sans-serif;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--goldPrimary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  h1 span { color: var(--violet-soft); }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--textTertiary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  /* ── Palette Section ── */
+  .palette-section {
+    margin-bottom: 64px;
+  }
+  .palette-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--goldPrimary);
+    margin-bottom: 24px;
+  }
+  .palette-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .swatch {
+    width: 120px;
+    text-align: center;
+  }
+  .swatch-color {
+    width: 120px;
+    height: 80px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 8px;
+  }
+  .swatch-label {
+    font-size: 11px;
+    color: var(--textTertiary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .swatch-hex {
+    font-size: 13px;
+    color: var(--textSecondary);
+    font-family: monospace;
+  }
+
+  .vs-label {
+    font-size: 18px;
+    color: var(--goldMuted);
+    align-self: center;
+    padding: 0 8px;
+  }
+
+  /* ── Phone Frame ── */
+  .phones-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+  .phone-wrapper {
+    text-align: center;
+  }
+  .phone-wrapper .phone-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--goldLight);
+    margin-bottom: 12px;
+  }
+  .phone-wrapper .phone-sublabel {
+    font-size: 12px;
+    color: var(--textTertiary);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .phone {
+    width: 320px;
+    height: 640px;
+    background: var(--void);
+    border-radius: 40px;
+    border: 3px solid #2a2a38;
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-screen {
+    padding: 48px 20px 20px;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .phone-screen::-webkit-scrollbar { display: none; }
+
+  /* ── Shared UI Components ── */
+  .screen-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--goldPrimary);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .screen-subtitle {
+    font-size: 11px;
+    color: var(--textTertiary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .screen-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--textSecondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* Gate Card */
+  .gate-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gate-card .numeral {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--goldDark);
+    letter-spacing: 4px;
+    margin-bottom: 2px;
+  }
+  .gate-card .gate-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--goldPrimary);
+    margin-bottom: 2px;
+  }
+  .gate-card .gate-sub {
+    font-size: 10px;
+    color: var(--goldMuted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .gate-card .gate-sep {
+    height: 1px;
+    opacity: 0.3;
+    margin-bottom: 6px;
+  }
+  .gate-card .gate-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--textTertiary);
+  }
+  .gate-card .watermark {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    font-size: 50px;
+    opacity: 0.06;
+  }
+
+  /* Activity Card */
+  .activity-card {
+    background: var(--surfaceElevated);
+    border-left: 3px solid;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .activity-card .act-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--textPrimary);
+    margin-bottom: 3px;
+  }
+  .activity-card .act-desc {
+    font-size: 12px;
+    color: var(--textTertiary);
+    line-height: 1.4;
+  }
+  .activity-card .act-arrow {
+    font-size: 16px;
+    color: var(--textTertiary);
+    margin-left: 12px;
+    flex-shrink: 0;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 65%;
+  }
+
+  /* Section Divider */
+  .section-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 64px 0;
+  }
+
+  /* Option Header */
+  .option-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .option-badge {
+    background: var(--surfaceElevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--goldPrimary);
+    letter-spacing: 1px;
+  }
+  .option-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--textPrimary);
+  }
+  .option-desc {
+    font-size: 14px;
+    color: var(--textSecondary);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 700px;
+  }
+
+  /* Premium card */
+  .premium-card {
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .premium-card .prem-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .premium-card .prem-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .premium-card .prem-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Oracle sphere mockup */
+  .oracle-sphere {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+  }
+  .oracle-sphere .inner {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+
+  /* Journal entry */
+  .journal-entry {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .journal-entry .j-date {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .journal-entry .j-hex {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--textPrimary);
+    margin-bottom: 2px;
+  }
+  .journal-entry .j-question {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--textTertiary);
+  }
+
+  /* Dot indicator */
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+  .tab-item {
+    text-align: center;
+    font-size: 10px;
+    color: var(--textTertiary);
+    letter-spacing: 0.5px;
+  }
+  .tab-item.active { color: var(--goldPrimary); }
+  .tab-icon {
+    width: 20px;
+    height: 20px;
+    margin: 0 auto 2px;
+    border-radius: 4px;
+    opacity: 0.4;
+  }
+  .tab-item.active .tab-icon { opacity: 1; }
+
+  /* ── Comparison arrows ── */
+  .comparison-note {
+    background: var(--surfaceElevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    max-width: 700px;
+  }
+  .comparison-note h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--goldPrimary);
+    margin-bottom: 8px;
+  }
+  .comparison-note ul {
+    list-style: none;
+    padding: 0;
+  }
+  .comparison-note li {
+    font-size: 13px;
+    color: var(--textSecondary);
+    padding: 4px 0;
+    line-height: 1.5;
+  }
+  .comparison-note li::before {
+    content: '→ ';
+    color: var(--goldMuted);
+  }
+</style>
+</head>
+<body>
+
+<h1>I Ching Oracle — Gold <span>&</span> Violet</h1>
+<p class="page-subtitle">Proposte cromatiche per l'intera app</p>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PALETTE COMPARISON                          -->
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="palette-section">
+  <h2>Palette: Stock vs Raffinata</h2>
+  <div class="palette-row">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #6366f1;"></div>
+      <div class="swatch-label">Indigo (stock)</div>
+      <div class="swatch-hex">#6366f1</div>
+    </div>
+    <span class="vs-label">→</span>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #7B72C9;"></div>
+      <div class="swatch-label">Indigo (warm)</div>
+      <div class="swatch-hex">#7B72C9</div>
+    </div>
+    <div style="width: 32px;"></div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #8b5cf6;"></div>
+      <div class="swatch-label">Violet (stock)</div>
+      <div class="swatch-hex">#8b5cf6</div>
+    </div>
+    <span class="vs-label">→</span>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #9B8AD6;"></div>
+      <div class="swatch-label">Violet (soft)</div>
+      <div class="swatch-hex">#9B8AD6</div>
+    </div>
+    <div style="width: 32px;"></div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #C4B5E8;"></div>
+      <div class="swatch-label">Violet Glow</div>
+      <div class="swatch-hex">#C4B5E8</div>
+    </div>
+  </div>
+  <h2 style="margin-top: 32px;">Gold Spectrum (invariato)</h2>
+  <div class="palette-row">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #C9A55C;"></div>
+      <div class="swatch-label">Gold Primary</div>
+      <div class="swatch-hex">#C9A55C</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #DDB877;"></div>
+      <div class="swatch-label">Gold Light</div>
+      <div class="swatch-hex">#DDB877</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #A08050;"></div>
+      <div class="swatch-label">Gold Muted</div>
+      <div class="swatch-hex">#A08050</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #7A6530;"></div>
+      <div class="swatch-label">Gold Dark</div>
+      <div class="swatch-hex">#7A6530</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #E8CFA0;"></div>
+      <div class="swatch-label">Gold Glow</div>
+      <div class="swatch-hex">#E8CFA0</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- OPZIONE A: BRAND DUO                       -->
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="option-header">
+  <span class="option-badge">A</span>
+  <span class="option-title">Secondo Colore Brand</span>
+</div>
+<p class="option-desc">
+  Gold + Violet come coppia identitaria dell'app. Il viola appare in ogni sezione come accento secondario.
+  Rapporto 60/30/10: void / gold / violet.
+</p>
+
+<div class="phones-row">
+
+  <!-- A: Oracle -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Oracle</div>
+    <div class="phone-sublabel">Aura viola sulla sfera</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div style="text-align: center;">
+          <div class="screen-title" style="font-size: 28px;">Oracolo</div>
+          <div class="screen-subtitle">METODO DELLE TRE MONETE</div>
+          <div class="screen-intro" style="text-align: center;">
+            L'Oracolo parla attraverso gli antichi modelli del cambiamento.
+          </div>
+        </div>
+
+        <!-- Sphere with violet aura -->
+        <div class="oracle-sphere" style="background: radial-gradient(circle, rgba(155,138,214,0.25) 0%, rgba(155,138,214,0.08) 50%, transparent 70%);">
+          <div class="inner" style="background: radial-gradient(circle at 35% 35%, #2a2a38, #12121a); box-shadow: 0 0 40px rgba(155,138,214,0.2), 0 0 80px rgba(201,165,92,0.1);"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <div class="cta-btn" style="background: var(--goldDark); color: #fff; width: 80%;">
+            Consulta l'Oracolo
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <div style="flex: 1; background: var(--surface); border-radius: 8px; padding: 12px; border-left: 2px solid var(--violet-soft);">
+            <div style="font-size: 11px; color: var(--violet-soft); margin-bottom: 4px;">2 / giorno</div>
+            <div style="font-size: 12px; color: var(--textTertiary);">Consultazioni</div>
+          </div>
+          <div style="flex: 1; background: var(--surface); border-radius: 8px; padding: 12px; border-left: 2px solid var(--goldMuted);">
+            <div style="font-size: 11px; color: var(--goldMuted); margin-bottom: 4px;">Tre Monete</div>
+            <div style="font-size: 12px; color: var(--textTertiary);">Metodo attivo</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>I Ching</div>
+        <div class="tab-item active"><div class="tab-icon" style="background: var(--goldPrimary);"></div>Oracolo</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Journal</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Impara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A: Learn -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Learn</div>
+    <div class="phone-sublabel">Gate con accenti viola progressivi</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div class="screen-title">Impara</div>
+        <div class="screen-subtitle">CINQUE PORTE VERSO LA COMPRENSIONE</div>
+
+        <div class="gate-card">
+          <div class="watermark" style="color: var(--goldPrimary);">&#x262F;&#xFE0E;</div>
+          <div class="numeral">I</div>
+          <div class="gate-title">La Duplice Natura</div>
+          <div class="gate-sub">YIN E YANG</div>
+          <div class="gate-sep" style="background: var(--goldDark);"></div>
+          <div class="gate-tagline">Impara le due forze dietro ogni lettura</div>
+        </div>
+
+        <div class="gate-card">
+          <div class="watermark" style="color: var(--goldMuted);">&#x2630;</div>
+          <div class="numeral">II</div>
+          <div class="gate-title">Gli Otto Simboli</div>
+          <div class="gate-sub">I TRIGRAMMI</div>
+          <div class="gate-sep" style="background: var(--goldMuted);"></div>
+          <div class="gate-tagline">Padroneggia gli otto simboli</div>
+        </div>
+
+        <div class="gate-card">
+          <div class="watermark" style="color: var(--indigo-warm);">&#x4DC0;</div>
+          <div class="numeral">III</div>
+          <div class="gate-title">I Sessantaquattro</div>
+          <div class="gate-sub">GLI ESAGRAMMI</div>
+          <div class="gate-sep" style="background: var(--indigo-warm);"></div>
+          <div class="gate-tagline">Esplora i 64 esagrammi</div>
+        </div>
+
+        <div class="gate-card">
+          <div class="watermark" style="color: var(--violet-soft);">&#x9053;</div>
+          <div class="numeral">IV</div>
+          <div class="gate-title">La Via del Mutamento</div>
+          <div class="gate-sub">TRASFORMAZIONE</div>
+          <div class="gate-sep" style="background: var(--violet-soft);"></div>
+          <div class="gate-tagline">Come le letture si trasformano</div>
+        </div>
+
+        <div class="gate-card">
+          <div class="watermark" style="color: var(--goldDark);">&#x6613;</div>
+          <div class="numeral">V</div>
+          <div class="gate-title">La Tradizione Vivente</div>
+          <div class="gate-sub">STORIA E FILOSOFIA</div>
+          <div class="gate-sep" style="background: var(--goldDark);"></div>
+          <div class="gate-tagline">Tremila anni di saggezza</div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>I Ching</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Oracolo</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Journal</div>
+        <div class="tab-item active"><div class="tab-icon" style="background: var(--goldPrimary);"></div>Impara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A: Journal -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Journal</div>
+    <div class="phone-sublabel">Dot viola per le date</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div class="screen-title">Il tuo viaggio</div>
+        <div class="screen-subtitle">3 LETTURE</div>
+
+        <div style="font-size: 12px; color: var(--textTertiary); letter-spacing: 1px; margin: 16px 0 8px;">OGGI</div>
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--violet-soft);"></span><span style="color: var(--textTertiary);">8 Mar 2026 · 14:32</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 29 → 7</div>
+          <div style="font-size: 13px; color: var(--textPrimary); margin-bottom: 4px;">L'Abissale → L'Esercito</div>
+          <div class="j-question">"Come affrontare il nuovo progetto?"</div>
+          <div style="margin-top: 8px;">
+            <span style="font-size: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(155,138,214,0.15); color: var(--violet-soft);">2 linee mutanti</span>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--violet-soft);"></span><span style="color: var(--textTertiary);">7 Mar 2026 · 09:15</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 11</div>
+          <div style="font-size: 13px; color: var(--textPrimary);">La Pace</div>
+          <div class="j-question">"Qual e il prossimo passo?"</div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--textTertiary); letter-spacing: 1px; margin: 16px 0 8px;">IERI</div>
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--goldMuted);"></span><span style="color: var(--textTertiary);">6 Mar 2026 · 21:40</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 53</div>
+          <div style="font-size: 13px; color: var(--textPrimary);">Lo Sviluppo Graduale</div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>I Ching</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Oracolo</div>
+        <div class="tab-item active"><div class="tab-icon" style="background: var(--goldPrimary);"></div>Journal</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Impara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A: Premium -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Premium</div>
+    <div class="phone-sublabel">Card hero con glow viola</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div style="font-size: 22px; color: var(--goldPrimary); margin-bottom: 4px;">←</div>
+
+        <div class="premium-card" style="background: linear-gradient(135deg, var(--surface) 0%, rgba(155,138,214,0.08) 100%); border: 1px solid rgba(155,138,214,0.2); margin-top: 16px;">
+          <div class="prem-title" style="color: var(--goldPrimary);">✦ I Ching Premium</div>
+          <div class="prem-desc" style="color: var(--textSecondary);">
+            Consultazioni illimitate dell'Oracolo. Accesso completo alla libreria dell'I Ching.
+          </div>
+          <div class="prem-cta" style="background: rgba(155,138,214,0.15); color: var(--violet-soft); border: 1px solid rgba(155,138,214,0.3);">
+            Esplora Premium →
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <div style="font-size: 13px; color: var(--goldPrimary); font-weight: 500; margin-bottom: 12px;">Cosa include</div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+            <span class="dot" style="background: var(--violet-soft);"></span>
+            <span style="font-size: 13px; color: var(--textPrimary);">Oracolo illimitato</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+            <span class="dot" style="background: var(--violet-soft);"></span>
+            <span style="font-size: 13px; color: var(--textPrimary);">Tutti i 64 esagrammi</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+            <span class="dot" style="background: var(--violet-soft);"></span>
+            <span style="font-size: 13px; color: var(--textPrimary);">Linee mutanti complete</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+            <span class="dot" style="background: var(--violet-soft);"></span>
+            <span style="font-size: 13px; color: var(--textPrimary);">Storico letture infinito</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; text-align: center;">
+          <div class="cta-btn" style="background: var(--violet-soft); color: #fff; width: 90%;">
+            Abbonati — €4.99/mese
+          </div>
+          <div class="cta-btn" style="background: transparent; color: var(--goldPrimary); border: 1px solid var(--goldDark); width: 90%; margin-top: 10px;">
+            Annuale — €29.99/anno
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="comparison-note">
+  <h3>Opzione A — Dove appare il viola</h3>
+  <ul>
+    <li><strong>Oracle:</strong> aura viola sulla sfera, info card con bordo viola, badge consultazioni</li>
+    <li><strong>Learn:</strong> Gate III (indigo) e Gate IV (violet) come ora, colori raffinati</li>
+    <li><strong>Journal:</strong> dot viola per le date, badge "linee mutanti" in viola</li>
+    <li><strong>Browse:</strong> trigram names in viola nella list view</li>
+    <li><strong>Premium:</strong> hero card con glow viola, dots lista, CTA primaria viola</li>
+    <li><strong>Profile:</strong> progress bar viola per il journey</li>
+  </ul>
+</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- OPZIONE B: RISERVATO AL MISTICO            -->
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="option-header">
+  <span class="option-badge">B</span>
+  <span class="option-title">Riservato al Mistico</span>
+</div>
+<p class="option-desc">
+  Il viola appare SOLO dove c'e qualcosa di esoterico/spirituale: Oracle e Learn avanzato.
+  Browse, Journal, Profile restano gold puro. Il viola segnala "qui succede qualcosa di magico".
+</p>
+
+<div class="phones-row">
+
+  <!-- B: Oracle (viola forte) -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Oracle</div>
+    <div class="phone-sublabel">Viola forte — zona sacra</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div style="text-align: center;">
+          <div class="screen-title" style="font-size: 28px;">Oracolo</div>
+          <div class="screen-subtitle">METODO DELLE TRE MONETE</div>
+          <div class="screen-intro" style="text-align: center;">
+            Quieta la mente, custodisci la tua domanda.
+          </div>
+        </div>
+
+        <!-- Sphere with STRONGER violet aura -->
+        <div class="oracle-sphere" style="background: radial-gradient(circle, rgba(155,138,214,0.35) 0%, rgba(155,138,214,0.15) 40%, rgba(123,114,201,0.05) 60%, transparent 75%);">
+          <div class="inner" style="background: radial-gradient(circle at 35% 35%, #2a2a38, #0d0a14); box-shadow: 0 0 50px rgba(155,138,214,0.3), 0 0 100px rgba(155,138,214,0.1);"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <div class="cta-btn" style="background: var(--goldDark); color: #fff; width: 80%;">
+            Consulta l'Oracolo
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <div style="flex: 1; background: var(--surface); border-radius: 8px; padding: 12px;">
+            <div style="font-size: 11px; color: var(--goldMuted); margin-bottom: 4px;">Tre Monete</div>
+            <div style="font-size: 12px; color: var(--textTertiary);">Metodo attivo</div>
+          </div>
+          <div style="flex: 1; background: var(--surface); border-radius: 8px; padding: 12px;">
+            <div style="font-size: 11px; color: var(--goldMuted); margin-bottom: 4px;">2 / giorno</div>
+            <div style="font-size: 12px; color: var(--textTertiary);">Consultazioni</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>I Ching</div>
+        <div class="tab-item active"><div class="tab-icon" style="background: var(--goldPrimary);"></div>Oracolo</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Journal</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Impara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Learn (viola in gates III-IV) -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Learn — Gate IV</div>
+    <div class="phone-sublabel">Viola nelle attivita avanzate</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="font-size: 22px; color: var(--goldPrimary);">←</span>
+          <div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; color: var(--goldPrimary);">La Via del Mutamento</div>
+            <div style="font-size: 10px; color: var(--goldMuted); letter-spacing: 2px;">IV · TRASFORMAZIONE</div>
+          </div>
+        </div>
+
+        <div class="screen-intro" style="text-align: left;">
+          L'I Ching e il Libro dei Mutamenti. Comprenderlo significa vedere come ogni situazione contiene il seme della propria trasformazione.
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft);">
+          <div>
+            <div class="act-title">Il Gioco della Trasformazione</div>
+            <div class="act-desc">Individua le linee mutanti, segui la catena</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft);">
+          <div>
+            <div class="act-title">Le Posizioni delle Linee</div>
+            <div class="act-desc">Ognuna delle sei linee porta un significato</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft);">
+          <div>
+            <div class="act-title">Il Metodo di Lancio</div>
+            <div class="act-desc">Impara il rituale delle tre monete</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft);">
+          <div>
+            <div class="act-title">L'Arte di Domandare</div>
+            <div class="act-desc">Padroneggia la formulazione delle domande</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft); opacity: 0.35;">
+          <div>
+            <div class="act-title">Simulatore di Lettura</div>
+            <div class="act-desc">Completa l'attivita precedente per sbloccare</div>
+          </div>
+          <span class="act-arrow" style="font-size: 14px;">🔒</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Journal (solo gold) -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Journal</div>
+    <div class="phone-sublabel">Solo gold — zona quotidiana</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div class="screen-title">Il tuo viaggio</div>
+        <div class="screen-subtitle">3 LETTURE</div>
+
+        <div style="font-size: 12px; color: var(--textTertiary); letter-spacing: 1px; margin: 16px 0 8px;">OGGI</div>
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--goldMuted);"></span><span style="color: var(--textTertiary);">8 Mar 2026 · 14:32</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 29 → 7</div>
+          <div style="font-size: 13px; color: var(--textPrimary); margin-bottom: 4px;">L'Abissale → L'Esercito</div>
+          <div class="j-question">"Come affrontare il nuovo progetto?"</div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--goldMuted);"></span><span style="color: var(--textTertiary);">7 Mar 2026 · 09:15</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 11</div>
+          <div style="font-size: 13px; color: var(--textPrimary);">La Pace</div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--textTertiary); letter-spacing: 1px; margin: 16px 0 8px;">IERI</div>
+        <div class="journal-entry">
+          <div class="j-date"><span class="dot" style="background: var(--goldMuted);"></span><span style="color: var(--textTertiary);">6 Mar 2026 · 21:40</span></div>
+          <div class="j-hex" style="color: var(--goldPrimary);">Esagramma 53</div>
+          <div style="font-size: 13px; color: var(--textPrimary);">Lo Sviluppo Graduale</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px; font-size: 12px; color: var(--textTertiary); font-style: italic;">
+          Nessun viola. Gold puro.<br>Il journal e "quotidiano".
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>I Ching</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Oracolo</div>
+        <div class="tab-item active"><div class="tab-icon" style="background: var(--goldPrimary);"></div>Journal</div>
+        <div class="tab-item"><div class="tab-icon" style="background: var(--goldMuted);"></div>Impara</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="comparison-note">
+  <h3>Opzione B — Mappa cromatica</h3>
+  <ul>
+    <li><strong>Oracle:</strong> Viola forte — aura sfera, background tints, particelle casting. Il "tempio".</li>
+    <li><strong>Learn III-IV:</strong> Viola medio — come ora ma con colori raffinati. Conoscenza esoterica.</li>
+    <li><strong>Browse:</strong> Solo gold. E la "biblioteca", non il "tempio".</li>
+    <li><strong>Journal:</strong> Solo gold. E il "quotidiano", non il "mistico".</li>
+    <li><strong>Premium:</strong> Solo gold. Evita di associare viola = paywall.</li>
+    <li><strong>Profile:</strong> Solo gold.</li>
+  </ul>
+</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- OPZIONE C: SOLO LEARN (RAFFINATO)          -->
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="option-header">
+  <span class="option-badge">C</span>
+  <span class="option-title">Solo Learn, Colori Raffinati</span>
+</div>
+<p class="option-desc">
+  Minimo intervento: cambia solo 2 valori hex in colors.ts. Il viola resta confinato dentro Learn
+  per i gate III-IV, ma i colori passano da stock (Tailwind) a raffinati (armonizzati col gold).
+</p>
+
+<div class="phones-row">
+  <!-- C: Side by side color comparison -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Prima (Stock)</div>
+    <div class="phone-sublabel">Indigo e Violet troppo saturi</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="font-size: 22px; color: var(--goldPrimary);">←</span>
+          <div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--goldPrimary);">I Sessantaquattro</div>
+            <div style="font-size: 10px; color: var(--goldMuted); letter-spacing: 2px;">III · GLI ESAGRAMMI</div>
+          </div>
+        </div>
+
+        <div class="screen-intro" style="text-align: left;">
+          Ogni esagramma e un momento nel tempo.
+        </div>
+
+        <div class="activity-card" style="border-left-color: #6366f1;">
+          <div>
+            <div class="act-title">Esagramma del Giorno</div>
+            <div class="act-desc">Un esagramma al giorno per la contemplazione</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: #6366f1;">
+          <div>
+            <div class="act-title">Coppie di Esagrammi</div>
+            <div class="act-desc">Scopri le 32 coppie complementari</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div style="text-align: center; margin: 16px 0;">
+          <div class="cta-btn" style="background: #6366f1; color: #fff; width: 85%; font-size: 13px;">
+            Avanti →
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" style="background: #6366f1;"></div>
+        </div>
+        <div style="text-align: center; margin-top: 8px; font-size: 11px; color: var(--textTertiary);">
+          #6366f1 — freddo, neon, "Tailwind stock"
+        </div>
+
+        <div style="margin-top: 24px; padding: 12px; border-left: 2px solid #6366f1; background: rgba(99,102,241,0.08); border-radius: 0 8px 8px 0;">
+          <div style="font-size: 12px; color: #6366f1; font-weight: 500; margin-bottom: 4px;">GIUDIZIO</div>
+          <div style="font-size: 12px; color: var(--textSecondary);">Troppo vivace, stacca dal gold</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-wrapper">
+    <div class="phone-label">Dopo (Raffinato)</div>
+    <div class="phone-sublabel">Indigo caldo, armonizzato col gold</div>
+    <div class="phone">
+      <div class="phone-screen" style="padding-bottom: 72px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="font-size: 22px; color: var(--goldPrimary);">←</span>
+          <div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--goldPrimary);">I Sessantaquattro</div>
+            <div style="font-size: 10px; color: var(--goldMuted); letter-spacing: 2px;">III · GLI ESAGRAMMI</div>
+          </div>
+        </div>
+
+        <div class="screen-intro" style="text-align: left;">
+          Ogni esagramma e un momento nel tempo.
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--indigo-warm);">
+          <div>
+            <div class="act-title">Esagramma del Giorno</div>
+            <div class="act-desc">Un esagramma al giorno per la contemplazione</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div class="activity-card" style="border-left-color: var(--indigo-warm);">
+          <div>
+            <div class="act-title">Coppie di Esagrammi</div>
+            <div class="act-desc">Scopri le 32 coppie complementari</div>
+          </div>
+          <span class="act-arrow">→</span>
+        </div>
+
+        <div style="text-align: center; margin: 16px 0;">
+          <div class="cta-btn" style="background: var(--indigo-warm); color: #fff; width: 85%; font-size: 13px;">
+            Avanti →
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" style="background: var(--indigo-warm);"></div>
+        </div>
+        <div style="text-align: center; margin-top: 8px; font-size: 11px; color: var(--textTertiary);">
+          #7B72C9 — caldo, dusty, si fonde col gold
+        </div>
+
+        <div style="margin-top: 24px; padding: 12px; border-left: 2px solid var(--indigo-warm); background: rgba(123,114,201,0.08); border-radius: 0 8px 8px 0;">
+          <div style="font-size: 12px; color: var(--indigo-warm); font-weight: 500; margin-bottom: 4px;">GIUDIZIO</div>
+          <div style="font-size: 12px; color: var(--textSecondary);">Sofisticato, armonioso, "designed"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Violet comparison -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Gate IV — Prima vs Dopo</div>
+    <div class="phone-sublabel">etherealViolet raffinato</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div style="font-size: 14px; color: var(--goldPrimary); margin-bottom: 16px; font-weight: 500;">Stock #8b5cf6</div>
+
+        <div class="activity-card" style="border-left-color: #8b5cf6;">
+          <div>
+            <div class="act-title">Il Metodo di Lancio</div>
+            <div class="act-desc">Troppo elettrico</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin: 8px 0 4px;">
+          <div class="cta-btn" style="background: #8b5cf6; color: #fff; width: 85%; font-size: 12px; padding: 10px;">
+            Completa
+          </div>
+        </div>
+        <div class="progress-bar" style="margin-bottom: 24px;">
+          <div class="progress-fill" style="background: #8b5cf6; width: 45%;"></div>
+        </div>
+
+        <div style="height: 1px; background: var(--border); margin: 16px 0;"></div>
+
+        <div style="font-size: 14px; color: var(--goldPrimary); margin-bottom: 16px; font-weight: 500;">Raffinato #9B8AD6</div>
+
+        <div class="activity-card" style="border-left-color: var(--violet-soft);">
+          <div>
+            <div class="act-title">Il Metodo di Lancio</div>
+            <div class="act-desc">Elegante, ametista</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin: 8px 0 4px;">
+          <div class="cta-btn" style="background: var(--violet-soft); color: #fff; width: 85%; font-size: 12px; padding: 10px;">
+            Completa
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="background: var(--violet-soft); width: 45%;"></div>
+        </div>
+
+        <div style="height: 1px; background: var(--border); margin: 24px 0;"></div>
+        <div style="text-align: center; font-size: 11px; color: var(--textTertiary);">
+          Solo 2 valori hex cambiano.<br>Resto dell'app invariato.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="comparison-note">
+  <h3>Opzione C — Impatto</h3>
+  <ul>
+    <li><strong>File modificati:</strong> 1 solo (src/design/colors.ts)</li>
+    <li><strong>Rischio:</strong> Minimo — nessuna modifica strutturale</li>
+    <li><strong>Beneficio:</strong> I colori si armonizzano col gold invece di staccare</li>
+    <li><strong>Oracle, Browse, Journal, Premium, Profile:</strong> Zero cambiamenti</li>
+  </ul>
+</div>
+
+<hr class="section-divider">
+
+<div style="text-align: center; padding: 32px 0; color: var(--textTertiary); font-size: 13px;">
+  Apri questo file nel browser: <code style="color: var(--goldMuted);">open docs/color-mockups.html</code>
+</div>
+
+</body>
+</html>

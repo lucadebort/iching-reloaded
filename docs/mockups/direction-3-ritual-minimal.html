@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction 3: Ritual Minimal — Friends & Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .label {
+    width: 100%;
+    text-align: center;
+    color: #C9A55C;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 200;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: -20px;
+  }
+  .label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8a8a9a;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .phone {
+    width: 393px;
+    height: 852px;
+    background: #000;
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.04);
+    flex-shrink: 0;
+  }
+
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.87);
+  }
+  .status-icons { font-size: 12px; letter-spacing: 2px; }
+
+  /* ========== SCREEN 1: Friends ========== */
+  .friends-screen {
+    padding: 0 24px;
+    overflow-y: auto;
+    height: calc(100% - 54px - 64px);
+  }
+
+  .minimal-title {
+    font-size: 36px;
+    font-weight: 200;
+    color: #C9A55C;
+    letter-spacing: 4px;
+    margin-top: 16px;
+    margin-bottom: 48px;
+  }
+
+  .friend-row {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    gap: 16px;
+  }
+
+  .friend-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 500;
+    background: rgba(201,165,92,0.06);
+    color: #C9A55C;
+  }
+
+  .friend-info { flex: 1; }
+  .friend-name {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.87);
+    letter-spacing: 0.3px;
+    margin-bottom: 3px;
+  }
+  .friend-username {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 0.5px;
+  }
+
+  .friend-hex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .friend-line {
+    height: 2px;
+    width: 20px;
+    border-radius: 1px;
+  }
+  .friend-line.yang { background: rgba(255,255,255,0.38); }
+  .friend-line.yin {
+    display: flex;
+    gap: 6px;
+  }
+  .friend-line.yin::before,
+  .friend-line.yin::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    border-radius: 1px;
+    background: rgba(255,255,255,0.38);
+  }
+
+  .section-letter {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-top: 32px;
+    margin-bottom: 8px;
+  }
+
+  .search-minimal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .search-minimal svg {
+    width: 18px;
+    height: 18px;
+    color: rgba(255,255,255,0.25);
+  }
+  .search-placeholder {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  /* ========== SCREEN 2: Diary ========== */
+  .diary-screen {
+    padding: 0 24px;
+    overflow-y: auto;
+    height: calc(100% - 54px - 64px);
+  }
+
+  .diary-entry {
+    padding: 32px 0;
+  }
+  .diary-entry + .diary-entry {
+    border-top: none;
+  }
+
+  .diary-date {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .diary-hex-visual {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .diary-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .diary-line {
+    height: 4px;
+    width: 56px;
+    border-radius: 0;
+  }
+  .diary-line.yang { background: #C9A55C; }
+  .diary-line.yin {
+    display: flex;
+    gap: 14px;
+  }
+  .diary-line.yin::before,
+  .diary-line.yin::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    background: #C9A55C;
+  }
+
+  .diary-hex-info {}
+  .diary-hex-number {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .diary-hex-name {
+    font-size: 24px;
+    font-weight: 200;
+    color: rgba(255,255,255,0.87);
+    letter-spacing: 1px;
+  }
+
+  .diary-question {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.60);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .diary-mantra {
+    font-size: 16px;
+    font-weight: 300;
+    color: #C9A55C;
+    line-height: 1.5;
+  }
+
+  .diary-separator {
+    text-align: center;
+    padding: 16px 0;
+  }
+  .diary-separator-line {
+    width: 40px;
+    height: 3px;
+    background: #C9A55C;
+    margin: 0 auto;
+  }
+
+  /* Minimal tab bar — text only */
+  .tab-bar-minimal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 16px;
+    padding-bottom: 16px;
+    z-index: 10;
+  }
+  .tab-min {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    padding: 8px 4px;
+  }
+  .tab-min.active {
+    color: #C9A55C;
+  }
+
+  /* Empty state */
+  .empty-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    margin-top: 40px;
+  }
+  .empty-line {
+    width: 48px;
+    height: 3px;
+    background: #C9A55C;
+    margin-bottom: 24px;
+  }
+  .empty-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 0.5px;
+  }
+
+  /* Add button - minimal */
+  .add-btn-min {
+    position: absolute;
+    bottom: 80px;
+    right: 28px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .add-btn-min svg {
+    width: 24px;
+    height: 24px;
+    color: #C9A55C;
+  }
+</style>
+</head>
+<body>
+
+<div class="label">
+  Ritual Minimal
+  <span>Pure void. Every element earns its place.</span>
+</div>
+
+<!-- SCREEN 1: Friends -->
+<div class="phone">
+  <div class="status-bar">
+    <span>12:39</span>
+    <span class="status-icons">&#9679; &#9679; &#9679;</span>
+  </div>
+
+  <div class="friends-screen">
+    <div class="minimal-title">Amici</div>
+
+    <div class="search-minimal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span class="search-placeholder">Cerca</span>
+    </div>
+
+    <div class="section-letter">L</div>
+    <div class="friend-row">
+      <div class="friend-avatar">LC</div>
+      <div class="friend-info">
+        <div class="friend-name">Luca C.</div>
+        <div class="friend-username">@lucac</div>
+      </div>
+      <div class="friend-hex">
+        <div class="friend-line yang"></div>
+        <div class="friend-line yin"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yin"></div>
+        <div class="friend-line yang"></div>
+      </div>
+    </div>
+
+    <div class="section-letter">M</div>
+    <div class="friend-row">
+      <div class="friend-avatar">MR</div>
+      <div class="friend-info">
+        <div class="friend-name">Marco R.</div>
+        <div class="friend-username">@marcor</div>
+      </div>
+      <div class="friend-hex">
+        <div class="friend-line yin"></div>
+        <div class="friend-line yin"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yin"></div>
+      </div>
+    </div>
+
+    <div class="section-letter">S</div>
+    <div class="friend-row">
+      <div class="friend-avatar">SC</div>
+      <div class="friend-info">
+        <div class="friend-name">Sara Costantini</div>
+        <div class="friend-username">@matildasemiotica</div>
+      </div>
+      <div class="friend-hex">
+        <div class="friend-line yin"></div>
+        <div class="friend-line yin"></div>
+        <div class="friend-line yin"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yang"></div>
+        <div class="friend-line yang"></div>
+      </div>
+    </div>
+
+    <div class="empty-center">
+      <div class="empty-line"></div>
+      <div class="empty-text">Add friends to walk the path together</div>
+    </div>
+  </div>
+
+  <div class="add-btn-min">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
+
+  <div class="tab-bar-minimal">
+    <div class="tab-min">I Ching</div>
+    <div class="tab-min">Oracolo</div>
+    <div class="tab-min">Diario</div>
+    <div class="tab-min">Studio</div>
+    <div class="tab-min active">Amici</div>
+  </div>
+</div>
+
+<!-- SCREEN 2: Diary -->
+<div class="phone">
+  <div class="status-bar">
+    <span>12:39</span>
+    <span class="status-icons">&#9679; &#9679; &#9679;</span>
+  </div>
+
+  <div class="diary-screen">
+    <div class="minimal-title">Diario</div>
+
+    <div class="diary-entry">
+      <div class="diary-date">14 Marzo 2026</div>
+      <div class="diary-hex-visual">
+        <div class="diary-lines">
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yang"></div>
+          <div class="diary-line yang"></div>
+          <div class="diary-line yang"></div>
+        </div>
+        <div class="diary-hex-info">
+          <div class="diary-hex-number">XI</div>
+          <div class="diary-hex-name">Peace</div>
+        </div>
+      </div>
+      <div class="diary-question">How should I approach this new chapter in my career?</div>
+      <div class="diary-mantra">"I open to what descends and rise to meet it"</div>
+    </div>
+
+    <div class="diary-separator"><div class="diary-separator-line"></div></div>
+
+    <div class="diary-entry">
+      <div class="diary-date">13 Marzo 2026</div>
+      <div class="diary-hex-visual">
+        <div class="diary-lines">
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yin"></div>
+        </div>
+        <div class="diary-hex-info">
+          <div class="diary-hex-number">II</div>
+          <div class="diary-hex-name">The Receptive</div>
+        </div>
+      </div>
+      <div class="diary-question">What do I need to understand about patience right now?</div>
+      <div class="diary-mantra">"The earth yields, and in yielding, holds everything"</div>
+    </div>
+
+    <div class="diary-separator"><div class="diary-separator-line"></div></div>
+
+    <div class="diary-entry">
+      <div class="diary-date">12 Marzo 2026</div>
+      <div class="diary-hex-visual">
+        <div class="diary-lines">
+          <div class="diary-line yin"></div>
+          <div class="diary-line yang"></div>
+          <div class="diary-line yang"></div>
+          <div class="diary-line yin"></div>
+          <div class="diary-line yang"></div>
+          <div class="diary-line yang"></div>
+        </div>
+        <div class="diary-hex-info">
+          <div class="diary-hex-number">XXXII</div>
+          <div class="diary-hex-name">Duration</div>
+        </div>
+      </div>
+      <div class="diary-question">Is this relationship worth continuing?</div>
+      <div class="diary-mantra">"What endures is not rigid, but constant"</div>
+    </div>
+  </div>
+
+  <div class="tab-bar-minimal">
+    <div class="tab-min">I Ching</div>
+    <div class="tab-min">Oracolo</div>
+    <div class="tab-min active">Diario</div>
+    <div class="tab-min">Studio</div>
+    <div class="tab-min">Amici</div>
+  </div>
+</div>
+
+</body>
+</html>

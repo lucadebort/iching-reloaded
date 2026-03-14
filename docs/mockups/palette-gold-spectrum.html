@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Spectrum — Dark Palette</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: rgba(212,175,55,0.25); color: #fff; }
+
+  :root {
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* ═══ THE GOLD SPECTRUM ═══
+       Not "gold everywhere at the same intensity."
+       Gold as a GRADIENT OF MEANING:
+
+       goldGlow    #ffe8a3  → Oracle's peak moment (judgment text, key revelation)
+       goldLight   #f4cf67  → Oracle's warm voice (interpretation, image)
+       goldPrimary #d4af37  → The I Ching itself (hexagram lines, coins, globe)
+       goldMuted   #c9a868  → Interactive warmth (buttons, active nav, links)
+       goldDark    #8a7424  → Decorative whisper (borders, bg accents, ghost elements)
+
+       RULE: intensity = importance of the Oracle's presence
+    */
+
+    /* Foundation — WARM near-black, not cold digital void */
+    --bg:          #0c0b10;   /* warm dark — ink stone, not LED black */
+    --surface:     #14131a;   /* first elevation */
+    --elevated:    #1e1c26;   /* card/modal level */
+    --border:      rgba(212,175,55, 0.06);
+
+    /* Gold Spectrum */
+    --gold-glow:   #ffe8a3;   /* peak — Oracle's revelation */
+    --gold-light:  #f4cf67;   /* warm — Oracle's voice */
+    --gold-primary:#d4af37;   /* core — the I Ching itself */
+    --gold-muted:  #c9a868;   /* interactive — touch here */
+    --gold-dark:   #8a7424;   /* whisper — decorative, ghost */
+
+    /* Text — warmed slightly from pure gray */
+    --text-1:      #e8e4dc;   /* primary — warm parchment white */
+    --text-2:      #b0a898;   /* secondary — warm mid */
+    --text-3:      #6a6458;   /* tertiary — receded warm */
+    --text-4:      #3e3a32;   /* ghost — barely visible */
+  }
+
+  body {
+    background: #050508;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-1);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ═══════════════════════════════════════════
+     HERO — THE GOLD SPECTRUM PHILOSOPHY
+     ═══════════════════════════════════════════ */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 80px 32px; max-width: 800px; margin: 0 auto;
+  }
+  .h-tag { font-size: 11px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: var(--gold-muted); margin-bottom: 48px; opacity:0; animation: rise .8s var(--ease) .2s forwards; }
+  .h-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,5vw,56px); font-weight: 300; font-style: italic; color: var(--text-1); text-align: center; line-height: 1.3; margin-bottom: 40px; opacity:0; animation: rise .8s var(--ease) .4s forwards; }
+  .h-body { font-size: 15px; line-height: 1.9; color: var(--text-3); text-align: center; max-width: 560px; opacity:0; animation: rise .8s var(--ease) .6s forwards; }
+  .h-body b { color: var(--text-2); font-weight: 500; }
+  .h-body em { font-style: normal; }
+  .h-body .g-glow { color: var(--gold-glow); }
+  .h-body .g-light { color: var(--gold-light); }
+  .h-body .g-primary { color: var(--gold-primary); }
+  .h-body .g-muted { color: var(--gold-muted); }
+  .h-body .g-dark { color: var(--gold-dark); }
+  @keyframes rise { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ═══ SPECTRUM BAR ═══ */
+  .spectrum-bar {
+    display: flex; gap: 4px; margin: 48px auto 0; padding: 20px 0;
+    opacity: 0; animation: rise .8s var(--ease) .8s forwards;
+  }
+  .swatch {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .swatch-color {
+    width: 56px; height: 56px; border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+  .swatch-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-4); }
+  .swatch-hex { font-size: 10px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--text-3); }
+  .swatch-role { font-size: 9px; color: var(--text-3); max-width: 80px; text-align: center; line-height: 1.4; margin-top: 2px; }
+
+  /* ═══ REASONING BLOCKS ═══ */
+  .reasoning { max-width: 640px; margin: 0 auto; padding: 80px 32px; }
+  .r-block { margin-bottom: 64px; opacity:0; transform:translateY(30px); transition: all .7s var(--ease); }
+  .r-block.visible { opacity:1; transform:translateY(0); }
+  .r-observation { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-muted); margin-bottom: 12px; }
+  .r-insight { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; font-style: italic; line-height: 1.5; color: var(--text-2); margin-bottom: 16px; }
+  .r-therefore { font-size: 14px; line-height: 1.8; color: var(--text-3); }
+  .r-therefore b { color: var(--text-2); font-weight: 600; }
+
+  .divider { height: 1px; max-width: 100px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(212,175,55,.12), transparent); }
+
+  /* ═══ PHONE SHOWCASE ═══ */
+  .showcase { padding: 100px 24px; }
+  .showcase-title { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: var(--text-4); margin-bottom: 80px; }
+  .phones { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .phone-col .p-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--text-4); }
+  .phone-col .p-why { font-size: 12px; color: var(--text-3); max-width: 340px; text-align: center; line-height: 1.6; margin-top: -8px; }
+  .phone-col .p-why em { color: var(--gold-muted); font-style: normal; }
+
+  .phone {
+    width: 375px; height: 812px; border-radius: 48px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    background: var(--bg);
+    border: 1px solid rgba(212,175,55,.04);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 60px 120px rgba(0,0,0,.2);
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .phone:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 80px 160px rgba(0,0,0,.2); }
+
+  .notch { width: 126px; height: 36px; background: #000; border-radius: 20px; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10; }
+  .sb { height: 58px; padding: 16px 28px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; color: var(--text-1); }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ═══════════════════════════════════════════
+     THE GOLD SPECTRUM — DESIGN SYSTEM
+
+     Gold intensity maps to Oracle proximity:
+
+     goldGlow    → Oracle's peak (judgment text, revelation)
+     goldLight   → Oracle's voice (interpretation, key quotes)
+     goldPrimary → The I Ching object (lines, coins, glyphs)
+     goldMuted   → Interactive (buttons, CTA, active tab)
+     goldDark    → Structure (borders, decorative, ghost)
+
+     Non-gold text:
+     text-1  → Seeker's voice (their notes, question)
+     text-2  → Scholar's voice (commentary, context)
+     text-3  → Scholar's labels (section headers, meta)
+     text-4  → Decorative (dividers, watermarks)
+     ═══════════════════════════════════════════ */
+
+  /* ═══ SCREEN 1: CAST ═══ */
+  .cast-space { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
+  .cast-header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .cast-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--text-1); }
+  .cast-method { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-4); }
+
+  .cast-void { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+  .cast-globe {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--gold-dark), transparent 70%);
+    border: 1px solid rgba(212,175,55,.08);
+    box-shadow: 0 0 60px rgba(212,175,55,.04), 0 0 120px rgba(212,175,55,.02);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 60px rgba(212,175,55,.04); transform: scale(1); }
+    50% { box-shadow: 0 0 80px rgba(212,175,55,.07); transform: scale(1.02); }
+  }
+  .cast-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic; text-align: center;
+    line-height: 1.8; max-width: 260px;
+    color: var(--text-3);
+  }
+  .cast-btn {
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; padding: 18px 48px; cursor: pointer;
+    border: none; border-radius: 14px;
+    background: rgba(212,175,55,.08);
+    color: var(--gold-muted);
+    transition: all .3s var(--ease);
+  }
+  .cast-btn:hover { background: rgba(212,175,55,.14); color: var(--gold-light); }
+
+  .cast-footer { margin-top: auto; text-align: center; padding-top: 20px; }
+  .cast-season { font-size: 10px; letter-spacing: 1.5px; color: var(--text-4); }
+
+  /* ═══ SCREEN 2: READING ═══ */
+  .reading-space { padding: 16px 0 60px; }
+
+  .rd-header { text-align: center; padding: 0 32px 24px; }
+  .rd-label { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+  .rd-num { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--text-4); margin-bottom: 12px; }
+  .rd-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; line-height: 1.15; margin-bottom: 6px; color: var(--text-1); }
+  .rd-cn { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; font-style: italic; letter-spacing: .1em; color: var(--gold-primary); }
+
+  /* Hexagram lines — goldPrimary: this IS the I Ching */
+  .rd-hex { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 0; }
+  .rd-hex .hrow { display: flex; gap: 14px; height: 7px; align-items: center; }
+  .rd-hex .seg { height: 7px; border-radius: 3px; background: var(--gold-primary); }
+  .rd-hex .seg.yang { width: 130px; }
+  .rd-hex .seg.yin { width: 56px; }
+  .rd-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 10px rgba(244,207,103,.2); }
+
+  /* Section: The Judgment — goldGlow: Oracle's peak revelation */
+  .rd-section { margin-top: 20px; }
+  .rd-section-label { padding: 0 32px; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--text-4); margin-bottom: 8px; }
+
+  .oracle-zone {
+    padding: 24px 32px;
+    background: linear-gradient(180deg, rgba(212,175,55,.02) 0%, rgba(212,175,55,.005) 100%);
+    border-left: 2px solid var(--gold-dark);
+  }
+  .oracle-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; font-style: italic;
+    line-height: 1.8;
+    color: var(--gold-glow);
+  }
+  .oracle-text.secondary {
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+
+  /* Source attribution */
+  .rd-source { padding: 4px 32px 0; font-size: 10px; color: var(--text-4); font-style: italic; }
+
+  /* Scholar section — text-2/text-3: receded, informational */
+  .scholar-section { padding: 20px 32px; }
+  .scholar-text { font-size: 14px; line-height: 1.7; color: var(--text-3); }
+
+  /* Structure (trigrams) — Scholar's domain */
+  .structure { padding: 16px 32px; display: flex; gap: 24px; }
+  .trigram-card {
+    flex: 1; padding: 16px; border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .tri-pos { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-4); margin-bottom: 8px; }
+  .tri-sym { font-size: 28px; margin-bottom: 4px; color: var(--gold-dark); }
+  .tri-name { font-size: 13px; font-weight: 500; color: var(--text-2); }
+  .tri-element { font-size: 10px; color: var(--text-4); margin-top: 2px; }
+
+  /* Changing Lines — goldLight: Oracle's transformative voice */
+  .changing-badge {
+    display: inline-block; font-size: 8px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(244,207,103,.08); color: var(--gold-light);
+    margin-left: 8px; vertical-align: middle;
+  }
+  .changing-line { padding: 20px 32px; border-left: 2px solid rgba(244,207,103,.15); margin-left: 0; }
+  .changing-line-pos { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-3); margin-bottom: 6px; }
+  .changing-line-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; line-height: 1.7; color: var(--gold-light); }
+
+  /* Seeker section — text-1: brightest, their voice */
+  .seeker-section { padding: 16px 32px 20px; }
+  .seeker-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px; }
+  .seeker-input { font-size: 14.5px; line-height: 1.6; color: var(--text-4); padding: 14px 0; border-bottom: 1px solid var(--border); }
+
+  /* CTA button — goldMuted: interactive warmth */
+  .rd-cta { padding: 24px 32px; }
+  .rd-btn {
+    display: flex; align-items: center; justify-content: center;
+    height: 52px; border-radius: 14px;
+    font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: .3px;
+    border: none; cursor: pointer;
+    background: rgba(212,175,55,.08);
+    color: var(--gold-muted);
+    transition: all .3s var(--ease);
+  }
+  .rd-btn:hover { background: rgba(212,175,55,.14); color: var(--gold-light); }
+
+  /* ═══ SCREEN 3: 天時 ═══ */
+  .tianshi-space { padding: 16px 0 60px; }
+  .ts-header { text-align: center; padding: 0 32px 16px; }
+  .ts-cn { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1; margin-bottom: 8px; color: var(--gold-primary); }
+  .ts-en { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; color: var(--text-1); }
+  .ts-detail { font-size: 11px; letter-spacing: 1.5px; color: var(--text-4); }
+
+  .ts-oracle { margin-top: 24px; }
+  .ts-oracle-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 400; font-style: italic;
+    line-height: 1.9; text-align: center;
+    color: var(--gold-light);
+  }
+
+  .ts-data { padding: 28px 32px; }
+  .ts-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .ts-row-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-4); }
+  .ts-row-value { font-size: 14px; font-weight: 500; color: var(--text-2); }
+
+  .ts-balance { padding: 0 32px 20px; }
+  .ts-bal-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-4); margin-bottom: 10px; }
+  .ts-bar { height: 3px; border-radius: 2px; display: flex; overflow: hidden; margin-bottom: 6px; background: rgba(255,255,255,.03); }
+  .ts-bar-fill { background: linear-gradient(90deg, var(--gold-dark), var(--gold-muted)); height: 100%; border-radius: 2px; }
+  .ts-bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-4); }
+
+  .ts-sync { margin-top: 8px; }
+  .ts-sync-text { font-size: 15px; line-height: 1.8; text-align: center; color: var(--text-2); }
+  .ts-sync-text strong { color: var(--gold-light); font-weight: 500; }
+
+  /* Nav — goldMuted for active, text-4 for inactive */
+  .nav { height: 80px; display: flex; align-items: center; justify-content: center; gap: 28px; flex-shrink: 0; border-top: 1px solid var(--border); }
+  .nav-item { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; color: var(--text-4); }
+  .nav-item.on { color: var(--gold-muted); }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal:nth-child(2) { transition-delay: .12s; }
+  .reveal:nth-child(3) { transition-delay: .24s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ THE REASONING ═══ -->
+<section class="hero">
+  <div class="h-tag">Gold Spectrum</div>
+  <div class="h-title">"Not all gold means the same thing.<br>Intensity maps to the Oracle's proximity."</div>
+  <div class="h-body">
+    The current app uses one gold everywhere — buttons, lines, labels, headers, decorative accents. This flattens meaning. The Gold Spectrum approach assigns each shade a <b>semantic role</b>: <span class="g-glow">glow</span> for Oracle revelations, <span class="g-light">light</span> for Oracle voice, <span class="g-primary">primary</span> for the I Ching itself, <span class="g-muted">muted</span> for interaction, <span class="g-dark">dark</span> for structure. <b>Brighter gold = closer to the Oracle.</b>
+  </div>
+
+  <!-- Spectrum Swatches -->
+  <div class="spectrum-bar">
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--gold-glow);"></div>
+      <div class="swatch-label">Glow</div>
+      <div class="swatch-hex">#ffe8a3</div>
+      <div class="swatch-role">Oracle's peak revelation</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--gold-light);"></div>
+      <div class="swatch-label">Light</div>
+      <div class="swatch-hex">#f4cf67</div>
+      <div class="swatch-role">Oracle's voice</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--gold-primary);"></div>
+      <div class="swatch-label">Primary</div>
+      <div class="swatch-hex">#d4af37</div>
+      <div class="swatch-role">The I Ching itself</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--gold-muted);"></div>
+      <div class="swatch-label">Muted</div>
+      <div class="swatch-hex">#c9a868</div>
+      <div class="swatch-role">Interactive warmth</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--gold-dark);"></div>
+      <div class="swatch-label">Dark</div>
+      <div class="swatch-hex">#8a7424</div>
+      <div class="swatch-role">Whisper, decorative</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="reasoning">
+  <div class="r-block reveal">
+    <div class="r-observation">Problem</div>
+    <div class="r-insight">The app uses #d4af37 for everything: hexagram lines, buttons, labels, quotes, navigation, section headers, borders. Gold means nothing if gold means everything.</div>
+    <div class="r-therefore"><b>Fix:</b> Map gold intensity to Oracle proximity. The Judgment (Oracle's peak voice) uses <b>goldGlow</b>. The interpretation uses <b>goldLight</b>. Hexagram lines use <b>goldPrimary</b>. Buttons use <b>goldMuted</b>. Borders use <b>goldDark</b>. Every shade now carries meaning.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Problem</div>
+    <div class="r-insight">The background #0a0a0f has a cold blue-purple undertone. This conflicts with gold's warmth and reads "digital UI" — not ink, not earth, not ancient.</div>
+    <div class="r-therefore"><b>Fix:</b> Warm the foundation to <b>#0c0b10</b>. Subtle shift — still OLED-friendly, still dark — but the gold now sits in a sympathetic environment. Ink, not LED.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Principle</div>
+    <div class="r-insight">The Oracle's voice deserves a distinct visual zone. When the Judgment speaks, the space should feel warmer — not through color-coding, but through a barely-there luminous background.</div>
+    <div class="r-therefore"><b>Therefore:</b> Oracle text sections get a <b>left gold border</b> and a <b>2% warm tint</b> background. Not a card — not a box — just a shift in the ambient temperature of the page.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Principle</div>
+    <div class="r-insight">Non-gold text needs a warm hierarchy too. Pure gray (#8a8a9a) on warm gold backgrounds creates a temperature clash.</div>
+    <div class="r-therefore"><b>Therefore:</b> Text grays shift warm: <b>#e8e4dc</b> (primary — parchment white), <b>#b0a898</b> (secondary — warm mid), <b>#6a6458</b> (tertiary — receded earth), <b>#3e3a32</b> (ghost). The entire palette breathes the same warm air.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ DARK PHONES ═══ -->
+<section class="showcase">
+  <div class="showcase-title">Dark — Gold Spectrum Applied</div>
+  <div class="phones">
+
+    <!-- CAST -->
+    <div class="phone-col reveal">
+      <div class="p-label">Cast</div>
+      <div class="p-why">Gold is present but <em>restrained</em>. The globe uses goldDark. The button uses goldMuted. The quote is textTertiary. Gold will intensify when the Oracle speaks.</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cast-space">
+            <div class="cast-header">
+              <div class="cast-title">Oracle</div>
+              <div class="cast-method">Three-Coin Method</div>
+            </div>
+            <div class="cast-void">
+              <div class="cast-globe"></div>
+              <div class="cast-quote">"The I Ching does not offer fixed answers.<br>It offers a mirror for your own reflection."</div>
+              <div class="cast-btn">Consult the Oracle</div>
+            </div>
+            <div class="cast-footer">
+              <div class="cast-season">雨水 Rain Water · Feb 19 — Mar 5</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- READING -->
+    <div class="phone-col reveal">
+      <div class="p-label">Reading</div>
+      <div class="p-why">Gold <em>intensifies</em>. Judgment in goldGlow (Oracle's peak). Interpretation in goldLight. Lines in goldPrimary. Commentary in warm gray. Notes in bright text-1.</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="reading-space">
+            <div class="rd-header">
+              <div class="rd-label">Your Reading</div>
+              <div class="rd-num">Hexagram 51</div>
+              <div class="rd-name">The Arousing</div>
+              <div class="rd-cn">震 Zhèn</div>
+            </div>
+
+            <div class="rd-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+
+            <!-- Structure — Scholar's territory -->
+            <div class="structure">
+              <div class="trigram-card">
+                <div class="tri-pos">Upper</div>
+                <div class="tri-sym">☳</div>
+                <div class="tri-name">Thunder</div>
+                <div class="tri-element">震 Zhèn</div>
+              </div>
+              <div class="trigram-card">
+                <div class="tri-pos">Lower</div>
+                <div class="tri-sym">☳</div>
+                <div class="tri-name">Thunder</div>
+                <div class="tri-element">震 Zhèn</div>
+              </div>
+            </div>
+
+            <!-- The Judgment — Oracle's peak: goldGlow -->
+            <div class="rd-section">
+              <div class="rd-section-label">The Judgment</div>
+              <div class="oracle-zone">
+                <div class="oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div>
+              </div>
+              <div class="rd-source">— Hexagram 51, Richard Wilhelm translation</div>
+            </div>
+
+            <!-- Commentary — Scholar: warm gray -->
+            <div class="scholar-section">
+              <div class="scholar-text">Thunder over thunder. The trigram Zhèn doubled: the eldest son, the arousing force. In the ancient court, shock preceded renewal.</div>
+            </div>
+
+            <!-- The Image — Oracle voice: goldLight -->
+            <div class="rd-section">
+              <div class="rd-section-label">The Image</div>
+              <div class="oracle-zone">
+                <div class="oracle-text secondary">"Thunder repeated: the image of Shock. Thus in fear and trembling the superior man sets his life in order and examines himself."</div>
+              </div>
+            </div>
+
+            <!-- Changing Line — goldLight for transformation -->
+            <div class="rd-section">
+              <div class="rd-section-label">Changing Lines <span class="changing-badge">Changing</span></div>
+              <div class="changing-line">
+                <div class="changing-line-pos">Line 1 · Beginning</div>
+                <div class="changing-line-text">"Shock comes — oh, oh! Then follow laughing words — ha, ha! Good fortune."</div>
+              </div>
+            </div>
+
+            <!-- Oracle Interpretation — goldLight -->
+            <div class="rd-section">
+              <div class="rd-section-label">Oracle Interpretation</div>
+              <div class="oracle-zone">
+                <div class="oracle-text secondary">The ground shakes so that what is loose may fall away. This is not destruction — it is the trembling that precedes growth. Stand still within the shock.</div>
+              </div>
+            </div>
+
+            <!-- Seeker's notes — brightest text -->
+            <div class="seeker-section">
+              <div class="seeker-label">Your Reflections</div>
+              <div class="seeker-input">Write what this means to you...</div>
+            </div>
+
+            <div class="rd-cta">
+              <div class="rd-btn">Save Reading</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 天時 -->
+    <div class="phone-col reveal">
+      <div class="p-label">天時 The Moment</div>
+      <div class="p-why">Seasonal text in <em>goldLight</em> (Oracle interprets the cosmos). Data rows in warm text-2. Balance bar uses goldDark→goldMuted gradient. Synchronicity in text-2 with goldLight highlights.</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="tianshi-space">
+            <div class="ts-header">
+              <div class="ts-cn">雨水</div>
+              <div class="ts-en">Rain Water</div>
+              <div class="ts-detail">Yǔshuǐ · 2nd of 24 Solar Terms · Feb 19 — Mar 5</div>
+            </div>
+
+            <!-- Oracle interprets the season -->
+            <div class="ts-oracle">
+              <div class="oracle-zone">
+                <div class="ts-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. This is a time of gentle awakening — not the force of spring, but its first whisper.</div>
+              </div>
+            </div>
+
+            <!-- Scholar: factual data -->
+            <div class="ts-data">
+              <div class="ts-row">
+                <div class="ts-row-label">Governing Trigram</div>
+                <div class="ts-row-value">☳ Thunder · 震 Zhèn</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Element</div>
+                <div class="ts-row-value">木 Wood · East · Spring</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Virtue</div>
+                <div class="ts-row-value">仁 Benevolence</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Next Term</div>
+                <div class="ts-row-value">驚蟄 Awakening of Insects · Mar 5</div>
+              </div>
+            </div>
+
+            <!-- Balance bar -->
+            <div class="ts-balance">
+              <div class="ts-bal-label">Yin / Yang Balance</div>
+              <div class="ts-bar"><div class="ts-bar-fill" style="width: 58%;"></div></div>
+              <div class="ts-bar-labels"><span>陰 Yin 58%</span><span>42% Yang 陽</span></div>
+            </div>
+
+            <!-- Synchronicity — Seeker meets cosmos -->
+            <div class="ts-sync">
+              <div class="oracle-zone">
+                <div class="ts-sync-text">Your last reading — <strong>The Arousing</strong> — shares the trigram <strong>☳ Thunder</strong> with the governing energy of this solar term. The I Ching and the season speak in unison.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item on">天時</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ COLOR TABLE ═══ -->
+<section class="reasoning" style="padding-top: 40px;">
+  <div class="r-block reveal">
+    <div class="r-observation">Changes from Current Palette</div>
+    <div class="r-therefore" style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; line-height: 2.4;">
+      <b>Foundation</b><br>
+      background &nbsp; #0a0a0f → <b>#0c0b10</b> &nbsp; warm shift<br>
+      surface &nbsp;&nbsp;&nbsp;&nbsp; #12121a → <b>#14131a</b> &nbsp; warm shift<br>
+      elevated &nbsp;&nbsp;&nbsp; #1e1e2e → <b>#1e1c26</b> &nbsp; warm shift<br>
+      border &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; rgba(w,.08) → <b>rgba(gold,.06)</b> &nbsp; gold tint<br>
+      <br>
+      <b>Gold Spectrum</b> (values unchanged — usage refined)<br>
+      goldGlow &nbsp;&nbsp;&nbsp; #ffe8a3 &nbsp; Oracle's peak revelation<br>
+      goldLight &nbsp;&nbsp; #f4cf67 &nbsp; Oracle's voice<br>
+      goldPrimary &nbsp;#d4af37 &nbsp; The I Ching itself<br>
+      goldMuted &nbsp;&nbsp; #c9a868 &nbsp; Interactive warmth<br>
+      goldDark &nbsp;&nbsp;&nbsp; #8a7424 &nbsp; Structural whisper<br>
+      <br>
+      <b>Text</b> (warmed from gray to parchment)<br>
+      textPrimary &nbsp; #e8e6e3 → <b>#e8e4dc</b> &nbsp; warm parchment<br>
+      textSecondary #b8b6b3 → <b>#b0a898</b> &nbsp; warm mid<br>
+      textTertiary &nbsp;#8a8a9a → <b>#6a6458</b> &nbsp; warm receded<br>
+    </div>
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .r-block').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

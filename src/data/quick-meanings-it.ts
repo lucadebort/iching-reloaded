@@ -1,0 +1,358 @@
+/**
+ * Quick Meanings (Italian) — Interpretazioni evocative per 64 esagrammi e 384 linee
+ */
+
+export const quickMeaningsIt: Record<number, { hexagram: string; lines: string[] }> = {
+  1: {
+    hexagram: "Pura forza creativa in movimento — la scintilla primordiale prima che qualsiasi cosa prenda forma. Questa è iniziativa allo stato grezzo, la volontà di cominciare, il potere che spinge ogni cosa a esistere. Ma la forza senza direzione si consuma da sola.",
+    lines: [
+      "Una forza ancora sotterranea, non ancora visibile. L'impulso esiste ma il momento di agire non è arrivato.",
+      "L'influenza diventa visibile. Gli altri cominciano a notare ciò che porti dentro — è il momento di farsi avanti.",
+      "Attivo tutto il giorno, vigile nella notte. Intensità senza sosta. Il pericolo è bruciarsi prima di arrivare.",
+      "Un salto — non ancora deciso. Sei sospeso tra profondità e altezze. Entrambe le direzioni sono ancora aperte.",
+      "Piena potenza, pienamente espressa. Questo è il momento di massima portata — tutto si allinea.",
+      "La forza ha oltrepassato il suo limite. Il culmine è alle spalle, non davanti. Ciò che era potenza diventa isolamento.",
+    ],
+  },
+  2: {
+    hexagram: "Il terreno sotto ogni cosa — vasto, paziente, infinitamente accogliente. Questo è il potere della ricettività, la forza che nasce dal cedere invece che dal forzare. Tutto cresce da ciò che sa sostenerlo.",
+    lines: [
+      "Brina sotto i piedi. Un piccolo segno di ciò che sta arrivando. Presta attenzione adesso, prima che il terreno indurisca.",
+      "Naturale, senza sforzo, spazioso. Non c'è bisogno di forzare nulla — il tuo istinto è già corretto.",
+      "Brillantezza nascosta. Il saggio tiene la propria luce contenuta, non per ingannare, ma per proteggere ciò che conta.",
+      "Riserbo totale. Non dire nulla, non rivelare nulla. Il silenzio non è vuoto — è uno scudo.",
+      "Vera forza portata in silenzio. Il potere più profondo non ha bisogno di annunciarsi.",
+      "Due forze si scontrano perché una ha dimenticato il proprio posto. Questo è il costo di forzare la propria natura.",
+    ],
+  },
+  3: {
+    hexagram: "Un seme che spinge attraverso il terreno gelato — tutto è caotico ma vivo di potenziale. La nascita di qualcosa di reale non è mai pulita. Raduna alleati, sii paziente, e lascia che la forma emerga da sola.",
+    lines: [
+      "Esitazione sulla soglia. Non forzare il primo passo — costruisci prima il tuo sostegno.",
+      "Un'offerta di aiuto arriva all'improvviso, quasi aggressiva. Aspetta. La confusione si chiarirà da sola.",
+      "Senza una guida, il desiderio ti spinge alla cieca nella foresta. Sapere quando fermarsi è saggezza, non debolezza.",
+      "La tua forza da sola non basta. Cerca l'alleanza che rende il movimento possibile.",
+      "Troppa forza spezza la cosa fragile che sta nascendo. Piccoli passi adesso — grandi soluzioni dopo.",
+      "Isolamento totale. Il legame con gli altri è reciso. Questa è l'unica linea senza via d'uscita.",
+    ],
+  },
+  4: {
+    hexagram: "Una sorgente che emerge dalla montagna — fresca ma senza direzione. Questa è l'energia dell'apprendimento, del non sapere ancora. Lo stolto deve cercare il maestro, non il contrario. La sincerità apre la porta; pretendere la chiude.",
+    lines: [
+      "La disciplina rompe il caos, ma una volta trovato l'ordine, le catene devono cadere.",
+      "Sopportare gli errori altrui richiede più forza che correggerli. La dolcezza qui è potere.",
+      "Non abbandonare te stesso nell'ammirazione di un altro. L'imitazione non è apprendimento.",
+      "Intrappolato nella fantasia, disconnesso dal reale. Questa follia porta solo imbarazzo.",
+      "Avvicinarsi con innocenza e umiltà. La mente del principiante è la mente giusta qui.",
+      "Punizione senza crudeltà. A volte l'unico modo per insegnare è porre un confine fermo.",
+    ],
+  },
+  5: {
+    hexagram: "Le nuvole si addensano ma la pioggia non è ancora caduta. Il pericolo davanti è reale, ma lo è anche la tua forza se aspetti il momento giusto. Nutriti adesso. L'attraversamento verrà — ma non ancora.",
+    lines: [
+      "Il pericolo è lontano. Resta nella tua routine. La pazienza qui non è passività — è preparazione.",
+      "Pettegolezzi e piccoli conflitti sulla riva del fiume. Non lasciare che frizioni meschine spezzino la tua compostezza.",
+      "Bloccato nel fango, esposto alla minaccia che avanza. La disattenzione ti ha portato qui — sii vigile.",
+      "Fermo nel sangue. La situazione è disperata. Non c'è nulla da fare se non resistere e aspettare che la sorte giri.",
+      "Una pausa per cibo e vino nel mezzo dell'attesa. Anche nella tensione, i momenti di riposo sono essenziali.",
+      "Tre sconosciuti non invitati arrivano. Qualcosa di inatteso entra. Accoglilo con rispetto — la fortuna segue.",
+    ],
+  },
+  6: {
+    hexagram: "Due forze che tirano in direzioni opposte — la verità interiore dice sì, il mondo esterno dice no. Il conflitto non è sempre sbagliato, ma perseguirlo fino all'amaro finale lo è sempre. Cerca consiglio. Incontra a metà strada. Non attraversare la grande acqua.",
+    lines: [
+      "Lascia cadere la questione presto. I pettegolezzi seguiranno, ma l'esito è favorevole se lasci andare la lotta.",
+      "Sei in svantaggio. La risposta saggia è la ritirata — torna a casa, e il conflitto non trova più combustibile.",
+      "Resta con ciò che già possiedi. Le vecchie virtù ti portano avanti. Inseguire nuova gloria adesso invita il pericolo.",
+      "Tornare indietro dalla lotta. Accetta le cose come sono. La pace arriva cedendo all'ordine naturale.",
+      "Portare il conflitto davanti a un giudice equo. Quando la disputa è legittima, la giustizia è possibile.",
+      "Una vittoria vuota. La cintura d'onore viene data, poi tolta tre volte prima dell'alba. Vincere qui è perdere.",
+    ],
+  },
+  7: {
+    hexagram: "Disciplina incanalata attraverso la devozione — un esercito si muove non solo per la forza ma per la fiducia tra chi guida e chi segue. Questo è il potere dello sforzo organizzato, di molti che agiscono come uno solo. La causa deve essere giusta, e il condottiero deve esserne degno.",
+    lines: [
+      "L'esercito parte con disciplina. Senza regole chiare dall'inizio, anche una causa giusta fallisce.",
+      "Nel cuore dell'esercito, fidato e capace. Questa è l'essenza della leadership — presente, non distante.",
+      "Troppi condottieri, o quello sbagliato. Quando i morti vengono portati sul carro, la campagna è già fallita.",
+      "Ritirata ordinata. Sapere quando arretrare non è sconfitta — è la preservazione di ciò che conta.",
+      "La minaccia è entrata nel campo. Inseguila, ma lascia che sia il più esperto a guidare. L'irruenza giovanile invita il disastro.",
+      "Vittoria completa, ricompense distribuite. Ma non affidare potere a chi manca di carattere — disferà ogni cosa.",
+    ],
+  },
+  8: {
+    hexagram: "Acqua sulla terra — scorre insieme naturalmente, cercando il proprio livello. Questo è il potere dell'alleanza, dell'unirsi ad altri attorno a un centro condiviso. Ma il legame deve essere autentico. Chiediti: il tuo cuore è davvero aperto a questa unione?",
+    lines: [
+      "Sincerità fin dall'inizio. Il vaso deve essere pieno prima di poter essere offerto. La veridicità è il fondamento.",
+      "Il legame viene da dentro, non dall'obbligo. Connessione autentica che dignifica entrambe le parti.",
+      "Unirsi alle persone sbagliate. Guarda con attenzione — non tutti quelli che sono vicini meritano di esserlo.",
+      "Esprimere apertamente la lealtà verso chi guida. Quando il legame è reale, mostrarlo apertamente lo rafforza.",
+      "Il re caccia con battitori su tre lati soli — un lato resta aperto. Chi viene, viene liberamente. Chi parte non viene inseguito.",
+      "Nessun capo per l'unione. L'impegno non è mai stato preso davvero. Senza un vero inizio, non può esserci un vero legame.",
+    ],
+  },
+  9: {
+    hexagram: "Il vento soffia attraverso il cielo — una forza gentile che trattiene senza scontrarsi. Non puoi spingere la grande impresa adesso. Il tempo chiede influenza piccola e costante. La pressione sottile nel tempo muove ciò che la forza bruta non può.",
+    lines: [
+      "Tornare al proprio sentiero. Quando la strada davanti è bloccata, la mossa giusta è tornare indietro e prepararsi.",
+      "Lasciarsi riportare indietro. Questa non è debolezza — è il riconoscimento che il tempo non è ancora maturo.",
+      "Le ruote si staccano dal carro. La frustrazione cresce tra i compagni. Forzare la questione adesso peggiora solo le cose.",
+      "La sincerità dissolve la paura. Quando ti aggrappi alla verità, anche il pericolo passa senza danno.",
+      "La lealtà che lega i vicini. La sincerità condivisa crea una forza più grande di qualsiasi singolo individuo.",
+      "La pioggia è già caduta — la tensione si è sciolta. Riposa adesso. Insistere ancora invita proprio ciò che avevi evitato.",
+    ],
+  },
+  10: {
+    hexagram: "Calpestare la coda della tigre — e non morde. Il pericolo è reale, ma il comportamento conta più delle circostanze. Cammina con consapevolezza, umiltà e buon umore. La via attraverso il pericolo non è la forza ma la grazia sotto pressione.",
+    lines: [
+      "Condotta semplice, chiara e onesta. Camminare avanti senza pretese. Nulla blocca un sentiero così limpido.",
+      "Il sentiero è liscio e piano. Una persona solitaria, concentrata, avanza con passo sicuro. Perseveranza quieta.",
+      "Un uomo con un occhio solo che crede di vedere. Uno zoppo che crede di camminare. La tigre morde — perché l'arroganza l'ha invitata.",
+      "Calpestare la coda della tigre con estrema cautela. La paura qui è appropriata. Attenzione, attenzione — e finisce bene.",
+      "Condotta risoluta. Conosci il pericolo e lo attraversi comunque. La determinazione è necessaria, ma resta vigile.",
+      "Guarda indietro a come hai camminato. Se il percorso è completo e vero, suprema buona fortuna. Il viaggio si chiude in cerchio.",
+    ],
+  },
+  11: {
+    hexagram: "Cielo e terra in armonia — l'energia scorre liberamente tra l'alto e il basso. Questa è la grande fioritura, la stagione in cui tutto prospera. Il piccolo se ne va, il grande si avvicina. Ma la prosperità, come la primavera, non dura per sempre. Usala con saggezza.",
+    lines: [
+      "Tirando su un nastro d'erba, le radici vengono con esso. Avanzare attira alleati. Il tempo è giusto per un'azione audace.",
+      "Sopportare l'incolto, attraversare il fiume con coraggio, non trascurare il lontano. La via di mezzo include tutti.",
+      "Nessuna pianura senza pendenza, nessun andare senza ritorno. La svolta sta arrivando. Resta saldo e goditi ciò che resta senza rimpianto.",
+      "Scendere leggeri, senza ostentare ricchezza. Incontrare il proprio vicino con apertura e sincerità, senza riserve.",
+      "Un sovrano dà sua figlia in sposa. Benedizione e suprema buona fortuna. La generosità dall'alto crea gioia in basso.",
+      "Il muro crolla nel fossato. L'ordine si dissolve. Il tempo prospero sta finendo — accettalo senza combattere.",
+    ],
+  },
+  12: {
+    hexagram: "Cielo e terra non comunicano — tutto ristagna. Il grande se ne va, il piccolo si avvicina. Questa è la stagione del ritiro, quando i degni si ritirano e i superficiali occupano la scena. Sopporta in silenzio. Non sprecare la tua energia in ciò che non può ancora riceverla.",
+    lines: [
+      "Tirando su il nastro d'erba, le radici vengono con esso. La perseveranza porta successo e buona fortuna. Ritiratevi insieme.",
+      "Sopportazione paziente. I mediocri adulano e si conformano. Il grande sopporta il ristagno senza perdere il proprio centro.",
+      "Portano la vergogna. La consapevolezza del disonore è il primo segno che il ristagno si sta spezzando.",
+      "Agire per un mandato superiore. Chi condivide la visione si raccoglie attorno. Nessuna colpa nel muoversi insieme.",
+      "Il ristagno cede. 'E se dovesse fallire?' Legalo a un germoglio di gelso — le radici tengono anche quando il tronco si piega.",
+      "Il ristagno giunge al termine. Prima il ristagno, poi la gioia. Il vecchio ordine si dissolve e il nuovo comincia.",
+    ],
+  },
+  13: {
+    hexagram: "Il fuoco sale verso il cielo — persone che si uniscono allo scoperto. La vera fratellanza richiede trasparenza. Le agende nascoste avvelenano qualsiasi unione. Parti da ciò che è universale, non da ciò che è privato, e l'insieme regge.",
+    lines: [
+      "Fratellanza alla porta. Nessuno è ancora escluso. L'inizio della comunità è aperto e senza fazioni.",
+      "Fratellanza solo all'interno del clan. Restringere il cerchio agli intimi crea divisione. Questa strada porta all'umiliazione.",
+      "Armi nascoste nel folto, si sale sulla collina alta. Sospetto e difensivismo avvelenano ciò che avrebbe potuto essere. Nessun avanzamento per anni.",
+      "Si sale il muro ma non si riesce ad attaccare. Si torna ai rapporti corretti. Buona fortuna — l'impulso di combattere viene rilasciato.",
+      "Prima piangono e gridano, poi ridono. Una grande lotta prima dell'incontro. Ma quando la fratellanza autentica viene raggiunta, nulla può spezzarla.",
+      "Fratellanza nel prato — il campo aperto, senza fazione, senza muro, senza segreto. Onesto ma senza calore profondo. Nessun rimpianto.",
+    ],
+  },
+  14: {
+    hexagram: "Il fuoco alto nel cielo — radiante, visibile, illumina tutto ciò che sta sotto. Grandi risorse e grande responsabilità. L'abbondanza è tua, ma solo se reprimi l'ego, onori ciò che è buono e cedi alla volontà del cielo. Il possesso non è proprietà — è custodia.",
+    lines: [
+      "Nessun rapporto con ciò che è nocivo. Sta' lontano dal male, e nessuna colpa potrà raggiungerti.",
+      "Un grande carro per il carico. Qualunque sia il compito, hai la capacità per sostenerlo. Avanza con coraggio.",
+      "Un principe offre i suoi beni al Figlio del Cielo. Una persona minore non ne sarebbe capace — solo la generosità che nasce dalla forza ha questo potere.",
+      "Distinguere tra te e il tuo vicino. Nessuna invidia, nessuna gelosia. Mantenere confini chiari è saggezza qui.",
+      "Verità che è al tempo stesso accessibile e dignitosa. Gli altri si avvicinano perché la tua sincerità ha peso. La fiducia crea autorità.",
+      "Benedetto dal cielo. Buona fortuna in ogni direzione. Chi possiede molto e resta umile riceve il dono finale.",
+    ],
+  },
+  15: {
+    hexagram: "Una montagna nascosta dentro la terra — grandezza che non si annuncia. La modestia non è auto-cancellazione; è forza trattenuta in silenzio. Ciò che è pieno si svuota; ciò che è vuoto si riempie. La persona modesta completa ogni cosa perché nulla le si oppone.",
+    lines: [
+      "Una persona modesta che è anche umile riguardo alla propria modestia. Questa semplicità attraversa la grande acqua senza dramma.",
+      "Modestia che si esprime naturalmente. La qualità interiore irradia verso l'esterno. La perseveranza porta buona fortuna.",
+      "Una persona di merito che resta modesta. Gli altri seguono perché il leader non lo pretende. L'opera viene portata a termine.",
+      "Nulla che non favorisca l'espressione della modestia. Il movimento in ogni direzione è benefico qui.",
+      "Non ostentare la ricchezza davanti al vicino. Quando necessario, anche l'azione decisa è permessa — perché nasce dalla modestia, non dall'ego.",
+      "La modestia si è espressa. Ora è tempo di mettere ordine. Marcia contro il disordine, ma solo nel tuo dominio.",
+    ],
+  },
+  16: {
+    hexagram: "Il tuono romba fuori dalla terra — un rilascio di energia compressa che muove tutto all'unisono. Questo è il potere dell'entusiasmo, il momento in cui musica, devozione e scopo si allineano. Nomina collaboratori. Metti le cose in moto. Il tempo risponde a chi si muove con gioia.",
+    lines: [
+      "Entusiasmo che si esprime troppo forte. Vantarsi delle proprie connessioni porta sfortuna. La gioia è reale, ma esibirla la guasta.",
+      "Saldo come una roccia — non aspetta l'intera giornata per vederci chiaro. Chi percepisce il primo segno agisce prima della massa.",
+      "Entusiasmo che guarda in alto cercando approvazione. Esitazione. Se non agisci quando il momento arriva, te ne pentirai.",
+      "La sorgente dell'entusiasmo. Ciò che raduni attorno a te è reale. Il dubbio si scioglie. Gli amici accorrono a te come capelli a una spilla.",
+      "Persistentemente malato ma mai morente. La pressione è costante, ma non ti distrugge. Qualcosa ti sostiene attraverso tutto.",
+      "Entusiasmo cieco — già buio, eppure si continua a cantare. Se cambi dopo che l'illusione si spezza, nessuna colpa resta.",
+    ],
+  },
+  17: {
+    hexagram: "Il tuono a riposo sotto il lago — il forte cede al gentile. Seguire non è sottomissione; è la saggezza dell'adattamento. Quando il tempo cambia, il saggio cambia con esso. Riposa quando il mondo riposa. La disponibilità a seguire è essa stessa una forma di guida.",
+    lines: [
+      "Lo standard sta cambiando. Esci dalla porta e mescolati con gli altri. L'isolamento adesso genera stagnazione.",
+      "Aggrapparsi al ragazzo significa perdere l'uomo. Scegli le tue alleanze con saggezza — non puoi seguire due padroni.",
+      "Aggrapparsi all'uomo forte significa perdere il ragazzo. Attraverso il seguire, trovi ciò che cerchi. Resta sul sentiero.",
+      "Seguire porta guadagno, ma la sincerità è essenziale. La chiarezza di intenti toglie ogni colpa dal raccolto.",
+      "Sincerità nel bene. Questo è il tipo di sequela che rinnova il mondo. La buona fortuna ne scaturisce naturalmente.",
+      "Legato e avvinto, poi seguito fino alla montagna occidentale. La connessione è così forte che diventa pellegrinaggio.",
+    ],
+  },
+  18: {
+    hexagram: "Il vento ai piedi della montagna — un ristagno che va ripulito. Qualcosa è stato trascurato o corrotto, e ora va riparato. Questo è il lavoro di restaurare ciò che altri hanno lasciato deteriorare. Tre giorni prima del punto di svolta, tre giorni dopo — pianifica con cura, poi agisci.",
+    lines: [
+      "Rimettere in ordine ciò che il padre ha lasciato guastare. Il figlio si assume il fardello ereditato. Pericolo, ma l'esito è favorevole.",
+      "Rimettere in ordine ciò che la madre ha lasciato guastare. Sforzo gentile ma persistente. Non essere troppo brusco.",
+      "Rimettere in ordine ciò che il padre ha guastato, con qualche rimpianto ma senza grande colpa. Un leggero eccesso di zelo è meglio della negligenza.",
+      "Tollerare ciò che il padre ha guastato. Continuare così porta all'umiliazione. Il problema è evidente — agisci ora.",
+      "Rimettere in ordine ciò che il padre ha guastato, e riceverne lode. Il restauro ha successo e viene riconosciuto.",
+      "Non servire re o principe. Porsi obiettivi più alti. Quando la corruzione è al di fuori della tua sfera, servi la tua integrità.",
+    ],
+  },
+  19: {
+    hexagram: "La terra sopra il lago — il grande si avvicina al piccolo con cura. Questa è l'energia dell'avvicinarsi, dell'approssimarsi con autorità e calore. L'influenza cresce quando è generosa. Ma entro l'ottavo mese, la marea girerà. Agisci con pieno impegno adesso, sapendo che la finestra è reale ma non permanente.",
+    lines: [
+      "Avvicinamento congiunto. La fermezza retta porta buona fortuna. Lo slancio è condiviso — avanzate insieme.",
+      "Avvicinamento congiunto. Buona fortuna. Tutto favorisce. L'avvicinamento è accolto da entrambe le parti.",
+      "Avvicinamento comodo — facile, spensierato. Ma se la preoccupazione ritorna, nessuna colpa. La comodità senza consapevolezza è il pericolo.",
+      "Avvicinamento completo, senza riserve. Nessuna colpa. Apertura al massimo livello.",
+      "Avvicinamento saggio. Un grande principe sa come avvicinarsi. Questo è il segno della vera leadership.",
+      "Avvicinamento generoso, con magnanimità e sincerità. Buona fortuna senza colpa. Il cuore è pienamente aperto.",
+    ],
+  },
+  20: {
+    hexagram: "Il vento soffia sulla terra — raggiunge ovunque, vede ogni cosa. Questo è il momento della contemplazione, non dell'azione. Sali sulla torre e osserva. Il modo in cui guardi il mondo plasma ciò che diventi. La sincerità nella contemplazione trasforma l'osservatore.",
+    lines: [
+      "Contemplazione infantile. Per l'immaturo, nessuna colpa. Per il maturo, umiliazione. Vedere senza comprendere.",
+      "Contemplazione dalla fessura della porta. Vedere solo frammenti. Utile per chi è al riparo, ma non sufficiente per chi guida.",
+      "Contemplazione della propria vita. Il punto di svolta tra guardare fuori e guardare dentro. Scegli la direzione con saggezza.",
+      "Contemplare la luce del regno. È favorevole agire come ospite del sovrano. La visione più ampia diventa accessibile.",
+      "Contemplazione della propria vita in relazione agli altri. La persona nobile esamina se la sua influenza porti bene o male.",
+      "Contemplazione della vita più alta. Un esame di sé così completo che il sé scompare. Non si tratta più di te.",
+    ],
+  },
+  21: {
+    hexagram: "Tuono e lampo — un ostacolo tra le mascelle che va morso fino in fondo. Qualcosa blocca l'unione che dovrebbe esistere. La giustizia va applicata, chiara e decisa. Non è crudeltà; è il ripristino dell'ordine. Rimuovi l'ostruzione.",
+    lines: [
+      "I piedi nelle gogne. La punizione è lieve ma ferma il male ulteriore. Una piccola correzione all'inizio previene tutto.",
+      "Mordere nella carne tenera. La questione è facile. Anche esagerare un po' è accettabile qui.",
+      "Mordere nella carne secca e incontrare qualcosa di velenoso. Una piccola umiliazione. Il vecchio problema riemerge, ma lo sopporti.",
+      "Mordere nella carne secca e ossuta. Trovare frecce di metallo. Difficoltà e avversità, ma la perseveranza porta buona fortuna. Il caso è duro ma giusto.",
+      "Mordere nella carne secca e magra. Trovare oro giallo. Il pericolo è reale, ma se resti consapevole, nessuna colpa.",
+      "Portare la canga di legno che copre le orecchie. La persona non riesce più a sentire gli avvertimenti. La punizione è andata troppo oltre o la testardaggine è totale.",
+    ],
+  },
+  22: {
+    hexagram: "Il fuoco ai piedi della montagna — un bagliore quieto che illumina la forma. La grazia è la bellezza della misura, dell'ornamento che rivela piuttosto che nascondere la verità sottostante. Cura la superficie, ma non confondere la decorazione con la sostanza. Le piccole cose riescono qui; le grandi decisioni richiedono più della bellezza.",
+    lines: [
+      "Grazia applicata ai piedi. Lasciare la carrozza e camminare. Scegliere la semplicità al posto dello status. Sforzo onesto al posto dell'eleganza in prestito.",
+      "La barba adorna il mento — si muove solo perché il mento si muove. Grazia che segue la sostanza, non il contrario.",
+      "Aggraziato e luminoso. La perseveranza costante porta buona fortuna. Non lasciare che la bellezza ti renda compiacente.",
+      "Grazia o semplicità? Un cavallo bianco arriva volando. Non è un ladro — è un pretendente. Scegli l'onesto al posto del decorato.",
+      "Grazia nelle colline e nei giardini. Il rotolo di seta è piccolo e modesto. Umiliazione — poi buona fortuna. La sincerità supera l'apparenza.",
+      "Grazia semplice. Bianca, senza ornamento. Quando ogni decorazione è tolta, la forma essenziale resta. Nessuna colpa.",
+    ],
+  },
+  23: {
+    hexagram: "Una montagna che poggia su una base sottile di terra — la struttura viene sgretolata dal basso. Questo è un tempo di dissoluzione, non di resistenza. Le linee forti cadono una dopo l'altra. Non combattere il processo. Sii generoso con ciò che resta, e aspetta che le fondamenta si ricostruiscano da sole.",
+    lines: [
+      "La gamba del letto si spacca. La distruzione comincia dalla base. Chi persevera contro questo viene spezzato. La direzione è sbagliata.",
+      "Il bordo del letto si spacca. La distruzione raggiunge più in alto. Non c'è sostegno — continuare avanti è pericoloso.",
+      "Separarsi da chi ti circonda. Un legame resta vero. Nessuna colpa in questa separazione — è necessaria.",
+      "Il letto si spacca fino alla pelle. La distruzione ora tocca la persona direttamente. La sfortuna è vicina.",
+      "Una fila di pesci — favore ottenuto attraverso le dame di corte. Tutto favorisce. Nel mezzo del crollo, un sostegno inatteso appare.",
+      "Un grande frutto non mangiato. Il forte sopravvive allo sfaldamento. Il ciclo gira — ciò che è stato perso verrà restaurato.",
+    ],
+  },
+  24: {
+    hexagram: "Il tuono dentro la terra — la prima luce che ritorna dopo l'oscurità più lunga. Una sola linea yang in fondo. Il punto di svolta. Non affrettarlo. Lascia che il nuovo impulso raccolga forza nella quiete. Il solstizio non è primavera, ma è la promessa della primavera.",
+    lines: [
+      "Ritorno da poca distanza. Cogliere l'errore presto. La correzione di rotta più rapida — nessun rimorso necessario.",
+      "Ritorno silenzioso. Volontario, dall'interno. Nessuno ha forzato il cambiamento. Questo è il tipo di svolta più stabile.",
+      "Ritorno ripetuto. Cadere, rialzarsi, cadere ancora. Pericoloso nella sua instabilità, ma non c'è colpa nel rifiutarsi di arrendersi.",
+      "Camminare in mezzo agli altri, eppure tornare da solo. Il sentiero diverge dalla folla. Convinzione individuale.",
+      "Ritorno generoso. Guardarsi onestamente e accettare ciò che si vede. Nessun rimpianto segue da questo tipo di verità.",
+      "Mancare il ritorno. Cieco al punto di svolta. Gli eserciti marciano invano — il disastro viene da dentro, non dai nemici.",
+    ],
+  },
+  25: {
+    hexagram: "Il tuono sotto il cielo — movimento in armonia con l'ordine naturale. L'innocenza non è ingenuità; è agire senza calcolo, senza secondi fini. Quando il tuo impulso si allinea con ciò che è giusto, il cosmo ti sostiene. Se l'intento non è puro, ogni passo porta più in fondo alla confusione.",
+    lines: [
+      "Il comportamento innocente porta buona fortuna. Il primissimo impulso, prima che il pensiero lo corrompa, è corretto.",
+      "Non contare il raccolto mentre ari. Non contare il campo del terzo anno mentre lo dissodi. Lavorare per il lavoro in sé, non per la ricompensa.",
+      "Sfortuna immeritata. Qualcuno trova il bue che avevi perso. Il guadagno del villico è la perdita del viaggiatore — e nessuno dei due ha colpa.",
+      "Ciò che ti appartiene non può essere perso. Tieni duro. Ciò che è veramente tuo resterà.",
+      "Una malattia non causata da te. Non cercare di curarla — guarirà da sola. L'interferenza qui crea danno reale.",
+      "Azione innocente, ma il tempo è sbagliato. Il movimento è prematuro. Non si guadagna nulla — aspetta l'apertura.",
+    ],
+  },
+  26: {
+    hexagram: "Il cielo trattenuto dentro la montagna — immenso potere creativo contenuto e rafforzato dalla quiete. Questa è l'accumulazione di saggezza, carattere e forza prima del grande rilascio. Nutriti del passato. Studia le parole antiche. Il momento di agire verrà, ma prima il contenitore deve essere degno dell'energia.",
+    lines: [
+      "Pericolo davanti. È meglio fermarsi. La forza che trattiene dice non ancora. Ascoltala.",
+      "Gli assi vengono tolti dal carro. Il progresso è fisicamente bloccato. Non combattere la restrizione.",
+      "Un buon cavallo all'inseguimento. Esercitati ogni giorno per restare saldo e retto. La consapevolezza del pericolo ti permette di avanzare.",
+      "La tavola frontale di un giovane toro. Prevenzione prima che le corna crescano. L'addestramento precoce risparmia sforzo incommensurabile più avanti.",
+      "Le zanne di un cinghiale castrato. La ferocia è contenuta alla sua sorgente. Grande buona fortuna attraverso la forza ridirezionata.",
+      "Comandare la via del cielo. Successo nel senso più ampio. Il potere accumulato viene finalmente liberato.",
+    ],
+  },
+  27: {
+    hexagram: "Il tuono ai piedi della montagna — la bocca. Questo esagramma governa il nutrimento: ciò che assorbi e ciò che emani. Osserva cosa dai in pasto al corpo, alla mente, allo spirito. Osserva quali parole escono dalla tua bocca. La qualità del tuo nutrimento determina la qualità della tua vita.",
+    lines: [
+      "Lasciare andare la sacra tartaruga e guardare gli altri con invidia. La fonte del nutrimento è già dentro — smetti di cercarla fuori.",
+      "Rivolgersi alla cima della collina per il nutrimento — allontanarsi dal consueto. Cercare sostentamento da fonti insolite funziona, ma andare troppo oltre porta sfortuna.",
+      "Rifiutare completamente il nutrimento. Nulla di buono ne viene. Per dieci anni, nessuna direzione favorisce. Il rifiuto del sostentamento è il rifiuto della vita.",
+      "Rivolgersi alla vetta per il nutrimento — con occhi splendenti come una tigre che osserva la preda. Nessuna colpa. Intensità nel cercare il cibo giusto.",
+      "Allontanarsi dal sentiero consueto. Restare fermi porta buona fortuna. Ma non puoi ancora attraversare la grande acqua.",
+      "La sorgente stessa del nutrimento. La consapevolezza della responsabilità porta buona fortuna, anche nel pericolo. Essere colui che nutre gli altri.",
+    ],
+  },
+  28: {
+    hexagram: "Il lago sale sopra gli alberi — il peso è troppo grande per la struttura. La trave maestra si piega. Questo è un tempo di pressione straordinaria che richiede misure straordinarie. Qualcosa deve cedere. La persona nobile sta sola senza paura e si ritira dal mondo senza rimpianto.",
+    lines: [
+      "Stendere giunchi bianchi sotto. Usare cura straordinaria per un compito straordinario. Nessuna colpa — l'eccesso di cautela qui è corretto.",
+      "Un pioppo secco germoglia alla radice. Un uomo anziano prende una moglie giovane. Nuova vita da ciò che sembrava finito. Tutto favorisce.",
+      "La trave maestra si piega. Se insisti a spingere, si spezza. Sfortuna.",
+      "La trave maestra è puntellata. Buona fortuna. Ma se ci sono secondi fini, ne segue umiliazione.",
+      "Un pioppo secco fiorisce in cima. Una donna anziana prende un marito giovane. Nessuna colpa, nessuna lode. L'inversione è sorprendente ma non sbagliata.",
+      "Attraversare l'acqua, che sale sopra la testa. Sfortuna — ma non colpa. Il sacrificio è stato fatto volontariamente, con piena consapevolezza.",
+    ],
+  },
+  29: {
+    hexagram: "L'acqua che scorre in un burrone, poi scorre oltre. Pericolo raddoppiato — l'abisso dentro l'abisso. Eppure l'acqua non indietreggia davanti alla profondità; riempie ogni cavità completamente prima di proseguire. L'insegnamento qui è la sincerità di fronte al pericolo. Aggrappati alla verità dentro di te e attraversa.",
+    lines: [
+      "Ripetizione dell'abisso. Cadere in una fossa dentro la fossa. Perdere la via. Il pericolo è diventato un'abitudine.",
+      "L'abisso è pericoloso. Cerca di ottenere solo piccole cose. Non puntare alla grande soluzione — prima sopravvivi.",
+      "Avanti e indietro, abisso su abisso. In un pericolo simile, fermati. Non agire ancora. Lascia che la via si riveli da sola.",
+      "Una brocca di vino, una ciotola di riso, passati attraverso la finestra. Semplice sincerità in tempi duri. Nessuna colpa in questa semplicità.",
+      "L'abisso non è colmo fino all'orlo. È a livello. Quando l'acqua trova il suo livello, il pericolo passa. Nessuna colpa.",
+      "Legato con corde nere, posto tra le spine. Per tre anni, nulla si trova. La via è completamente persa. Sfortuna.",
+    ],
+  },
+  30: {
+    hexagram: "Il fuoco si aggrappa al suo combustibile — la luminosità dipende da ciò a cui si attacca. Questa è la luce della consapevolezza, della chiarezza, della civiltà stessa. Ma il fuoco senza sostanza si spegne. Abbi cura di ciò che alimenta la fiamma. La docilità verso la natura di ciò che ti sostiene è la chiave per una luminosità duratura.",
+    lines: [
+      "Impronte che si incrociano in confusione — la luce si è appena risvegliata. Resta riverente e nessuna colpa segue il caos iniziale.",
+      "Luce gialla. La bellezza della via di mezzo. Suprema buona fortuna nella luminosità equilibrata e centrata.",
+      "Nella luce del sole al tramonto — si battono i vasi e si canta, oppure si geme sulla vecchiaia. Nessuna delle due reazioni serve. Lascia che il giorno finisca con dignità.",
+      "Arrivare come il fuoco, morire come il fuoco, scartato come il fuoco. Improvviso, divorante, poi sparito. Bruciare troppo in fretta non lascia nulla dietro.",
+      "Lacrime a fiotti, sospiri e lamenti. Ma da questo dolore, buona fortuna. Il fuoco del dolore purifica ciò che il fuoco dell'ambizione non poteva.",
+      "Il re usa questo per marciare e punire. La cosa migliore è colpire i capi e risparmiare i seguaci. Precisione nella giustizia. Nessuna colpa.",
+    ],
+  },
+  31: {
+    hexagram: "Il lago sulla montagna — il ricettivo in alto, il fermo in basso. Questa è l'energia dell'attrazione, dell'influenza reciproca senza forza. Qualcosa attira due cose insieme in modo naturale. Non cercare di capirlo; rispondi. Restare fermi dentro mantenendosi aperti crea lo spazio in cui la connessione accade.",
+    lines: [
+      "Influenza nell'alluce. Il primissimo fremito — troppo sottile per agire, troppo reale per ignorare.",
+      "Influenza nei polpacci. Non seguire l'impulso di muoverti. Aspetta che il movimento venga da una fonte più profonda. Restare fermi porta buona fortuna.",
+      "Influenza nelle cosce. Aggrapparsi a ciò che ti segue. Se rincorri ogni sentimento, arriva l'umiliazione.",
+      "La perseveranza porta buona fortuna. Il rimorso scompare. L'oscillare del cuore — gli amici seguono i tuoi pensieri. Solo un proposito vero crea connessione duratura.",
+      "Influenza nella nuca. La parte più profonda della determinazione. Nessun rimpianto. Ma l'influenza è sentita, non espressa.",
+      "Influenza nelle mascelle, nelle guance e nella lingua. Sole parole. Quando l'influenza diventa parole invece che presenza, perde il suo potere.",
+    ],
+  },
+  32: {
+    hexagram: "Tuono e vento che si rafforzano a vicenda — ciò che dura non è rigido ma costante. La durata non consiste nel rifiutare il cambiamento; consiste nel restare fedeli all'essenziale adattandosi alle circostanze. Il sole e la luna non deviano dalle loro orbite, e le stagioni non hanno fretta.",
+    lines: [
+      "Cercare la durata troppo in fretta. Scavare le fondamenta troppo in profondità per una struttura così nuova. Non si guadagna nulla forzando la permanenza.",
+      "Il rimorso scompare. La persona è all'altezza del compito. Capacità di resistenza proporzionale alla sfida.",
+      "Non dare durata al proprio carattere. Qualcuno offre disonore. La perseveranza porta umiliazione. L'incoerenza è visibile a tutti.",
+      "Nessuna selvaggina nel campo. Se cacci dove non c'è nulla, ti esaurisci e non prendi niente. Posto sbagliato.",
+      "Dare durata al carattere attraverso la dolcezza. Per una donna, buona fortuna. Per un uomo, sfortuna. Cedere è la via — ma conosci il tuo ruolo.",
+      "L'irrequietezza come condizione duratura. Fare della durata un'agitazione. Nulla porta buona fortuna quando la radice è l'ansia.",
+    ],
+  },
+};

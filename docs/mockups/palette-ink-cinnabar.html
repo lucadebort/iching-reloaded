@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision A — The Three Voices</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: rgba(201,168,104,0.25); color: #fff; }
+
+  :root {
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    background: #060606;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #e0dcd4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ═══════════════════════════════════════════
+     HERO — THE REASONING
+     Not "here's a palette." Instead:
+     "Here's WHY this design looks this way."
+     ═══════════════════════════════════════════ */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 80px 32px; max-width: 800px; margin: 0 auto;
+  }
+  .h-tag { font-size: 11px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: #c9a868; margin-bottom: 48px; opacity:0; animation: rise .8s var(--ease) .2s forwards; }
+  .h-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,5vw,56px); font-weight: 300; font-style: italic; color: #e0dcd4; text-align: center; line-height: 1.3; margin-bottom: 40px; opacity:0; animation: rise .8s var(--ease) .4s forwards; }
+  .h-body { font-size: 15px; line-height: 1.9; color: #6a6458; text-align: center; max-width: 560px; opacity:0; animation: rise .8s var(--ease) .6s forwards; }
+  .h-body b { color: #a09880; font-weight: 500; }
+  .h-body em { color: #c9a868; font-style: normal; }
+  @keyframes rise { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ═══ REASONING BLOCKS ═══ */
+  .reasoning { max-width: 640px; margin: 0 auto; padding: 80px 32px; }
+  .r-block { margin-bottom: 64px; opacity:0; transform:translateY(30px); transition: all .7s var(--ease); }
+  .r-block.visible { opacity:1; transform:translateY(0); }
+  .r-observation { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #c9a868; margin-bottom: 12px; }
+  .r-insight { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; font-style: italic; line-height: 1.5; color: #c0b8a8; margin-bottom: 16px; }
+  .r-therefore { font-size: 14px; line-height: 1.8; color: #6a6458; }
+  .r-therefore b { color: #a09880; font-weight: 600; }
+
+  .divider { height: 1px; max-width: 100px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(201,168,104,.12), transparent); }
+
+  /* ═══ PHONE SHOWCASE ═══ */
+  .showcase { padding: 100px 24px; }
+  .showcase-title { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: #4a4840; margin-bottom: 80px; }
+  .phones { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; max-width: 1500px; margin: 0 auto; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .phone-col .p-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #4a4840; }
+  .phone-col .p-why { font-size: 12px; color: #5a5850; max-width: 340px; text-align: center; line-height: 1.6; margin-top: -8px; }
+  .phone-col .p-why em { color: #c9a868; font-style: normal; }
+
+  .phone {
+    width: 375px; height: 812px; border-radius: 48px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .phone:hover { transform: translateY(-8px); }
+  .phone.dk {
+    background: #0a0a0e;
+    border: 1px solid rgba(255,255,255,.04);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 60px 120px rgba(0,0,0,.2);
+  }
+  .phone.lt {
+    background: #f5f2ec;
+    border: 1px solid rgba(0,0,0,.05);
+    box-shadow: 0 20px 60px rgba(0,0,0,.08), 0 60px 120px rgba(0,0,0,.04);
+  }
+  .notch { width: 126px; height: 36px; background: #000; border-radius: 20px; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10; }
+  .lt .notch { background: #1e1e1e; }
+  .sb { height: 58px; padding: 16px 28px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; }
+  .dk .sb { color: #e0dcd4; }
+  .lt .sb { color: #2a2820; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ════════════════════════════════════════════
+     THE THREE VOICES — the design idea
+
+     The app has three speakers:
+     1. THE ORACLE — serif, italic, warm gold.
+        Speaks the judgment, the image, the interpretation.
+     2. THE SCHOLAR — sans-serif, small, cool gray.
+        Labels, context, structure. Never the center.
+     3. THE SEEKER (user) — sans-serif, primary brightness.
+        Their question, their notes, their journey.
+
+     The visual design makes these voices VISIBLE.
+     When the Oracle speaks, the background warms subtly.
+     Gold only appears where the Oracle's voice lives.
+     ════════════════════════════════════════════ */
+
+  /* Voice: Oracle */
+  .v-oracle { font-family: 'Cormorant Garamond', serif; }
+  .dk .v-oracle { color: #dcc889; } /* warm gold — the oracle's words */
+  .lt .v-oracle { color: #7a6428; }
+
+  /* Voice: Scholar */
+  .v-scholar { font-family: 'Inter', sans-serif; }
+  .dk .v-scholar { color: #7a7670; } /* cool, receded */
+  .lt .v-scholar { color: #8a8680; }
+
+  /* Voice: Seeker */
+  .v-seeker { font-family: 'Inter', sans-serif; }
+  .dk .v-seeker { color: #e0dcd4; } /* brightest — this is YOUR truth */
+  .lt .v-seeker { color: #2a2820; }
+
+  /* ═══ WARM ZONE — when Oracle speaks, bg shifts warm ═══ */
+  .dk .warm-zone { background: rgba(201,168,104,.02); border-radius: 0; margin: 0; padding: 24px 32px; }
+  .lt .warm-zone { background: rgba(201,168,104,.03); padding: 24px 32px; }
+
+  /* ═══ SCREEN 1: CAST — The Seeker's moment ═══ */
+  /*
+     The cast screen belongs to the SEEKER.
+     Their question is the center.
+     The Oracle has not yet arrived.
+     Gold is ABSENT from this screen (except the trigram hint).
+     The void is genuinely empty — not decorated.
+  */
+
+  .cast-space { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
+  .cast-q { font-size: 14px; font-weight: 400; padding-bottom: 20px; margin-bottom: auto; }
+  .dk .cast-q { color: #5a5850; border-bottom: 1px solid rgba(255,255,255,.03); }
+  .lt .cast-q { color: #8a8680; border-bottom: 1px solid rgba(0,0,0,.04); }
+
+  .cast-void { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cast-glyph { font-size: 72px; margin-bottom: 28px; opacity: .25; }
+  .dk .cast-glyph { color: #c9a868; }
+  .lt .cast-glyph { color: #a08838; }
+  /* The button is the SEEKER's action — their color, not gold */
+  .cast-btn {
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; padding: 16px 40px; cursor: pointer;
+    border: none; border-radius: 14px;
+    transition: all .3s var(--ease);
+  }
+  .dk .cast-btn { background: rgba(224,220,212,.06); color: #e0dcd4; }
+  .dk .cast-btn:hover { background: rgba(224,220,212,.1); }
+  .lt .cast-btn { background: rgba(42,40,32,.04); color: #2a2820; }
+  .lt .cast-btn:hover { background: rgba(42,40,32,.08); }
+
+  .cast-season { margin-top: auto; text-align: center; padding-top: 24px; font-size: 12px; }
+  .dk .cast-season { color: #3a3830; }
+  .lt .cast-season { color: #b0a898; }
+
+  /* ═══ SCREEN 2: READING — The Oracle arrives ═══ */
+  /*
+     The Oracle has spoken. Now gold ENTERS.
+     The hexagram lines are gold — the Oracle's visual form.
+     The Judgment is serif italic gold — the Oracle's voice.
+     The scholar's commentary is small and gray — footnotes.
+     The seeker's notes are bright and sans-serif — their response.
+     Warm zone backgrounds mark where the Oracle is speaking.
+  */
+
+  .reading-space { padding: 16px 0 60px; }
+
+  .rd-header { text-align: center; padding: 0 32px 32px; }
+  .rd-num { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+  .dk .rd-num { color: #5a5850; }
+  .lt .rd-num { color: #8a8680; }
+  .rd-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; line-height: 1.15; margin-bottom: 6px; }
+  .dk .rd-name { color: #e0dcd4; }
+  .lt .rd-name { color: #2a2820; }
+  .rd-cn { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; font-style: italic; letter-spacing: .1em; }
+  .dk .rd-cn { color: #dcc889; }
+  .lt .rd-cn { color: #7a6428; }
+
+  .rd-hex { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 0; }
+  .rd-hex .hrow { display: flex; gap: 14px; height: 7px; align-items: center; }
+  .rd-hex .seg { height: 7px; border-radius: 3px; }
+  .rd-hex .seg.yang { width: 130px; }
+  .rd-hex .seg.yin { width: 56px; }
+  .dk .rd-hex .seg { background: #c9a868; }
+  .lt .rd-hex .seg { background: #a08838; }
+  .dk .rd-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #dcc889; box-shadow: 0 0 8px rgba(220,200,137,.15); }
+  .lt .rd-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #c9a868; }
+
+  /* The Oracle speaks — warm zone */
+  .rd-oracle-section { margin-top: 20px; }
+  .rd-oracle-label { padding: 0 32px; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .dk .rd-oracle-label { color: #5a5850; }
+  .lt .rd-oracle-label { color: #8a8680; }
+  .rd-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; font-style: italic; line-height: 1.8; }
+  .dk .rd-oracle-text { color: #dcc889; }
+  .lt .rd-oracle-text { color: #7a6428; }
+
+  /* The Scholar comments — no warm zone, receded */
+  .rd-scholar { padding: 20px 32px; }
+  .rd-scholar-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .dk .rd-scholar-label { color: #3a3830; }
+  .lt .rd-scholar-label { color: #a09888; }
+  .rd-scholar-text { font-size: 14px; line-height: 1.7; }
+  .dk .rd-scholar-text { color: #6a6458; }
+  .lt .rd-scholar-text { color: #7a7468; }
+
+  /* The Seeker responds — brightest text */
+  .rd-seeker { padding: 16px 32px 20px; }
+  .rd-seeker-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .dk .rd-seeker-label { color: #5a5850; }
+  .lt .rd-seeker-label { color: #8a8680; }
+  .rd-seeker-input { font-size: 14.5px; line-height: 1.6; padding: 14px 0; }
+  .dk .rd-seeker-input { color: #4a4840; border-bottom: 1px solid rgba(255,255,255,.03); }
+  .lt .rd-seeker-input { color: #a09888; border-bottom: 1px solid rgba(0,0,0,.04); }
+
+  .rd-save { padding: 24px 32px; }
+  .rd-btn { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: .3px; border: none; cursor: pointer; transition: all .3s var(--ease); }
+  .dk .rd-btn { background: rgba(201,168,104,.08); color: #c9a868; }
+  .dk .rd-btn:hover { background: rgba(201,168,104,.12); }
+  .lt .rd-btn { background: rgba(122,100,40,.06); color: #7a6428; }
+  .lt .rd-btn:hover { background: rgba(122,100,40,.1); }
+
+  /* ═══ SCREEN 3: 天時 — The Oracle speaks about NOW ═══ */
+  /*
+     This screen is the Oracle's voice applied to cosmic time.
+     It's not "data about the season" — it's the Oracle INTERPRETING
+     the season for the seeker.
+
+     So: the Oracle's warm zone dominates.
+     The scholar provides the factual frame (dates, trigram, element).
+     The seeker sees their reading reflected in the cosmos.
+  */
+
+  .tianshi-space { padding: 16px 0 60px; }
+
+  .ts-header { text-align: center; padding: 0 32px 16px; }
+  .ts-cn { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1; margin-bottom: 8px; }
+  .dk .ts-cn { color: #dcc889; }
+  .lt .ts-cn { color: #7a6428; }
+  .ts-en { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+  .dk .ts-en { color: #e0dcd4; }
+  .lt .ts-en { color: #2a2820; }
+  .ts-detail { font-size: 11px; letter-spacing: 1.5px; }
+  .dk .ts-detail { color: #4a4840; }
+  .lt .ts-detail { color: #a09888; }
+
+  /* Oracle interprets the season — warm zone */
+  .ts-oracle { margin-top: 24px; }
+  .ts-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; font-style: italic; line-height: 1.9; text-align: center; }
+  .dk .ts-oracle-text { color: #dcc889; }
+  .lt .ts-oracle-text { color: #7a6428; }
+
+  /* Scholar: factual context */
+  .ts-scholar { padding: 28px 32px; }
+  .ts-row { display: flex; justify-content: space-between; padding: 10px 0; }
+  .dk .ts-row { border-bottom: 1px solid rgba(255,255,255,.02); }
+  .lt .ts-row { border-bottom: 1px solid rgba(0,0,0,.03); }
+  .ts-row-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .dk .ts-row-label { color: #3a3830; }
+  .lt .ts-row-label { color: #a09888; }
+  .ts-row-value { font-size: 14px; font-weight: 500; }
+  .dk .ts-row-value { color: #a09880; }
+  .lt .ts-row-value { color: #5a5448; }
+
+  /* Balance bar — scholar's data */
+  .ts-balance { padding: 0 32px 20px; }
+  .ts-bal-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .dk .ts-bal-label { color: #3a3830; }
+  .lt .ts-bal-label { color: #a09888; }
+  .ts-bar { height: 3px; border-radius: 2px; display: flex; overflow: hidden; margin-bottom: 6px; }
+  .dk .ts-bar { background: rgba(255,255,255,.03); }
+  .lt .ts-bar { background: rgba(0,0,0,.04); }
+  .dk .ts-bar-fill { background: #c9a868; height: 100%; border-radius: 2px; }
+  .lt .ts-bar-fill { background: #a08838; height: 100%; border-radius: 2px; }
+  .ts-bar-labels { display: flex; justify-content: space-between; font-size: 10px; }
+  .dk .ts-bar-labels { color: #3a3830; }
+  .lt .ts-bar-labels { color: #a09888; }
+
+  /* Seeker: their reading meets the cosmos — warm zone */
+  .ts-sync { margin-top: 8px; }
+  .ts-sync-text { font-size: 15px; line-height: 1.8; text-align: center; }
+  .dk .ts-sync-text { color: #c0b8a8; }
+  .lt .ts-sync-text { color: #5a5448; }
+  .dk .ts-sync-text strong { color: #dcc889; font-weight: 500; }
+  .lt .ts-sync-text strong { color: #7a6428; font-weight: 500; }
+
+  /* Bottom nav — text only, voice-neutral */
+  .nav { height: 80px; display: flex; align-items: center; justify-content: center; gap: 28px; flex-shrink: 0; border-top: 1px solid; }
+  .dk .nav { border-color: rgba(255,255,255,.03); }
+  .lt .nav { border-color: rgba(0,0,0,.04); }
+  .nav-item { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; }
+  .dk .nav-item { color: #3a3830; }
+  .dk .nav-item.on { color: #a09880; }
+  .lt .nav-item { color: #b0a898; }
+  .lt .nav-item.on { color: #5a5448; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal:nth-child(2) { transition-delay: .12s; }
+  .reveal:nth-child(3) { transition-delay: .24s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ THE REASONING ═══ -->
+<section class="hero">
+  <div class="h-tag">Vision A</div>
+  <div class="h-title">"The app has three speakers.<br>The design makes them visible."</div>
+  <div class="h-body">
+    The I Ching Oracle contains <b>three distinct voices</b>: the <em>Oracle</em> (judgment, image, interpretation), the <b>Scholar</b> (context, labels, structure), and the <b>Seeker</b> (question, notes, reflection). The current app uses gold for everything. This vision gives each voice its own <b>typographic and chromatic register</b> — so the user always knows who is speaking.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="reasoning">
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">The Judgment, the Image, and the AI interpretation are all the Oracle's voice — timeless, impersonal, revelatory.</div>
+    <div class="r-therefore"><b>Therefore:</b> serif italic, warm gold tint. A subtle warm-background zone activates wherever the Oracle speaks — making its presence felt, not just read.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">Section labels, trigram data, hexagram numbers, and element tags are scholarly apparatus — not the voice of wisdom.</div>
+    <div class="r-therefore"><b>Therefore:</b> tiny sans-serif, cool gray, uppercase. Receded. Never the focus. The scholar is a footnote, not a headline.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">The user's question and their notes are the most personal content in the app — their own truth meeting the Oracle's.</div>
+    <div class="r-therefore"><b>Therefore:</b> sans-serif at full brightness. The seeker's voice is the clearest text on screen — because their participation completes the reading.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">The cast screen exists BEFORE the Oracle arrives. The Oracle is not yet present.</div>
+    <div class="r-therefore"><b>Therefore:</b> gold is nearly absent from the cast screen. The trigram is dim, a ghost. The button uses the seeker's color (neutral), not gold. Gold arrives only when the Oracle speaks.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Content Observation</div>
+    <div class="r-insight">天時 is the Oracle interpreting cosmic time — not a data dashboard.</div>
+    <div class="r-therefore"><b>Therefore:</b> the seasonal description uses the Oracle's voice (serif gold). The factual data (dates, trigram, element) uses the scholar's. The synchronicity detection is the seeker meeting the cosmos — their voice + the Oracle's together.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ DARK ═══ -->
+<section class="showcase">
+  <div class="showcase-title">Dark</div>
+  <div class="phones">
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Cast</div>
+      <div class="p-why">No gold. The Oracle hasn't arrived yet. The seeker is alone with their question. The glyph is a <em>ghost</em>, barely visible.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cast-space">
+            <div class="cast-q v-seeker">What weighs on your mind?</div>
+            <div class="cast-void">
+              <div class="cast-glyph">☰</div>
+              <div class="cast-btn">Consult the Oracle</div>
+            </div>
+            <div class="cast-season v-scholar">雨水 Rain Water · Feb 19 — Mar 5</div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Reading</div>
+      <div class="p-why">Gold enters. The Oracle speaks in <em>serif italic gold</em> inside a warm zone. The scholar is tiny and gray. The seeker's notes are the brightest text.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="reading-space">
+            <div class="rd-header">
+              <div class="rd-num v-scholar">Hexagram 51</div>
+              <div class="rd-name">The Arousing</div>
+              <div class="rd-cn v-oracle">震 Zhèn</div>
+            </div>
+
+            <div class="rd-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+
+            <!-- ORACLE SPEAKS — warm zone -->
+            <div class="rd-oracle-section">
+              <div class="rd-oracle-label v-scholar">The Judgment</div>
+              <div class="warm-zone">
+                <div class="rd-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div>
+              </div>
+            </div>
+
+            <!-- SCHOLAR comments -->
+            <div class="rd-scholar">
+              <div class="rd-scholar-label">Commentary</div>
+              <div class="rd-scholar-text">Thunder over thunder. The trigram Zhèn doubled: the eldest son, the arousing force. In the ancient court, shock preceded renewal.</div>
+            </div>
+
+            <!-- ORACLE SPEAKS again — AI interpretation -->
+            <div class="rd-oracle-section">
+              <div class="rd-oracle-label v-scholar">Oracle Interpretation</div>
+              <div class="warm-zone">
+                <div class="rd-oracle-text">The ground shakes so that what is loose may fall away. This is not destruction — it is the trembling that precedes growth. Stand still within the shock.</div>
+              </div>
+            </div>
+
+            <!-- SEEKER responds -->
+            <div class="rd-seeker">
+              <div class="rd-seeker-label v-scholar">Your Reflections</div>
+              <div class="rd-seeker-input v-seeker">Write what this means to you...</div>
+            </div>
+
+            <div class="rd-save">
+              <div class="rd-btn">Save Reading</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">天時 The Moment</div>
+      <div class="p-why">The Oracle interprets the season in <em>serif gold</em>. The scholar provides data. The seeker sees their reading reflected in the cosmos.</div>
+      <div class="phone dk">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="tianshi-space">
+            <div class="ts-header">
+              <div class="ts-cn">雨水</div>
+              <div class="ts-en">Rain Water</div>
+              <div class="ts-detail v-scholar">Yǔshuǐ · 2nd of 24 Solar Terms · Feb 19 — Mar 5</div>
+            </div>
+
+            <!-- ORACLE interprets the season -->
+            <div class="ts-oracle">
+              <div class="warm-zone">
+                <div class="ts-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. This is a time of gentle awakening — not the force of spring, but its first whisper.</div>
+              </div>
+            </div>
+
+            <!-- SCHOLAR: factual data -->
+            <div class="ts-scholar">
+              <div class="ts-row">
+                <div class="ts-row-label">Governing Trigram</div>
+                <div class="ts-row-value">☳ Thunder · 震 Zhèn</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Element</div>
+                <div class="ts-row-value">木 Wood · East · Spring</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Virtue</div>
+                <div class="ts-row-value">仁 Benevolence</div>
+              </div>
+            </div>
+
+            <div class="ts-balance">
+              <div class="ts-bal-label v-scholar">Seasonal Balance</div>
+              <div class="ts-bar"><div class="ts-bar-fill" style="width:38%"></div></div>
+              <div class="ts-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div>
+            </div>
+
+            <!-- SEEKER meets ORACLE — synchronicity -->
+            <div class="ts-sync">
+              <div class="warm-zone">
+                <div class="ts-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. The trigram of your reading matches the trigram governing this solar term. <strong>A genuine synchronicity.</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item on">天時</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ LIGHT ═══ -->
+<section class="showcase" style="background: linear-gradient(180deg, #060606, #0a0a0a 20%, #0a0a0a 80%, #060606);">
+  <div class="showcase-title">Light</div>
+  <div class="phones">
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Cast</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cast-space">
+            <div class="cast-q v-seeker">What weighs on your mind?</div>
+            <div class="cast-void">
+              <div class="cast-glyph">☰</div>
+              <div class="cast-btn">Consult the Oracle</div>
+            </div>
+            <div class="cast-season v-scholar">雨水 Rain Water · Feb 19 — Mar 5</div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Reading</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="reading-space">
+            <div class="rd-header">
+              <div class="rd-num v-scholar">Hexagram 51</div>
+              <div class="rd-name">The Arousing</div>
+              <div class="rd-cn v-oracle">震 Zhèn</div>
+            </div>
+            <div class="rd-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+            <div class="rd-oracle-section">
+              <div class="rd-oracle-label v-scholar">The Judgment</div>
+              <div class="warm-zone">
+                <div class="rd-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div>
+              </div>
+            </div>
+            <div class="rd-scholar">
+              <div class="rd-scholar-label">Commentary</div>
+              <div class="rd-scholar-text">Thunder over thunder. The trigram Zhèn doubled: the eldest son, the arousing force. In the ancient court, shock preceded renewal.</div>
+            </div>
+            <div class="rd-oracle-section">
+              <div class="rd-oracle-label v-scholar">Oracle Interpretation</div>
+              <div class="warm-zone">
+                <div class="rd-oracle-text">The ground shakes so that what is loose may fall away. This is not destruction — it is the trembling that precedes growth. Stand still within the shock.</div>
+              </div>
+            </div>
+            <div class="rd-seeker">
+              <div class="rd-seeker-label v-scholar">Your Reflections</div>
+              <div class="rd-seeker-input v-seeker">Write what this means to you...</div>
+            </div>
+            <div class="rd-save"><div class="rd-btn">Save Reading</div></div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item on">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item">天時</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">天時 The Moment</div>
+      <div class="phone lt">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="tianshi-space">
+            <div class="ts-header">
+              <div class="ts-cn">雨水</div>
+              <div class="ts-en">Rain Water</div>
+              <div class="ts-detail v-scholar">Yǔshuǐ · 2nd of 24 Solar Terms · Feb 19 — Mar 5</div>
+            </div>
+            <div class="ts-oracle">
+              <div class="warm-zone">
+                <div class="ts-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. This is a time of gentle awakening — not the force of spring, but its first whisper.</div>
+              </div>
+            </div>
+            <div class="ts-scholar">
+              <div class="ts-row">
+                <div class="ts-row-label">Governing Trigram</div>
+                <div class="ts-row-value">☳ Thunder · 震 Zhèn</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Element</div>
+                <div class="ts-row-value">木 Wood · East · Spring</div>
+              </div>
+              <div class="ts-row">
+                <div class="ts-row-label">Virtue</div>
+                <div class="ts-row-value">仁 Benevolence</div>
+              </div>
+            </div>
+            <div class="ts-balance">
+              <div class="ts-bal-label v-scholar">Seasonal Balance</div>
+              <div class="ts-bar"><div class="ts-bar-fill" style="width:38%"></div></div>
+              <div class="ts-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div>
+            </div>
+            <div class="ts-sync">
+              <div class="warm-zone">
+                <div class="ts-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. The trigram of your reading matches the trigram governing this solar term. <strong>A genuine synchronicity.</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="nav-item">Oracle</span>
+          <span class="nav-item">I Ching</span>
+          <span class="nav-item">Learn</span>
+          <span class="nav-item on">天時</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const o = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target)} }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => o.observe(el));
+</script>
+</body>
+</html>

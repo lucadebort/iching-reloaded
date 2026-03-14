@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision B — The Threshold</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: rgba(94,74,54,0.2); color: #fff; }
+
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  body {
+    background: #060605;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #e0dcd4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ═══ HERO ═══ */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 32px; max-width: 800px; margin: 0 auto; }
+  .h-tag { font-size: 11px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: #8a7060; margin-bottom: 48px; opacity:0; animation: rise .8s var(--ease) .2s forwards; }
+  .h-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,5vw,56px); font-weight: 300; font-style: italic; color: #e0dcd4; text-align: center; line-height: 1.3; margin-bottom: 40px; opacity:0; animation: rise .8s var(--ease) .4s forwards; }
+  .h-body { font-size: 15px; line-height: 1.9; color: #5a5448; text-align: center; max-width: 560px; opacity:0; animation: rise .8s var(--ease) .6s forwards; }
+  .h-body b { color: #8a8070; font-weight: 500; }
+  .h-body em { color: #b09070; font-style: normal; }
+  @keyframes rise { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .reasoning { max-width: 640px; margin: 0 auto; padding: 80px 32px; }
+  .r-block { margin-bottom: 64px; opacity:0; transform:translateY(30px); transition: all .7s var(--ease); }
+  .r-block.visible { opacity:1; transform:translateY(0); }
+  .r-observation { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #8a7060; margin-bottom: 12px; }
+  .r-insight { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; font-style: italic; line-height: 1.5; color: #b0a898; margin-bottom: 16px; }
+  .r-therefore { font-size: 14px; line-height: 1.8; color: #5a5448; }
+  .r-therefore b { color: #8a8070; font-weight: 600; }
+
+  .divider { height: 1px; max-width: 100px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(140,112,96,.12), transparent); }
+
+  /* ═══ SHOWCASE ═══ */
+  .showcase { padding: 100px 24px; }
+  .showcase-title { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: #4a4438; margin-bottom: 80px; }
+  .phones { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; max-width: 1500px; margin: 0 auto; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .phone-col .p-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #4a4438; }
+  .phone-col .p-why { font-size: 12px; color: #5a5448; max-width: 340px; text-align: center; line-height: 1.6; margin-top: -8px; }
+  .phone-col .p-why em { color: #b09070; font-style: normal; }
+
+  .phone {
+    width: 375px; height: 812px; border-radius: 48px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .phone:hover { transform: translateY(-8px); }
+  .phone.dk {
+    border: 1px solid rgba(255,255,255,.04);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 60px 120px rgba(0,0,0,.2);
+  }
+  .phone.lt {
+    border: 1px solid rgba(0,0,0,.05);
+    box-shadow: 0 20px 60px rgba(0,0,0,.08), 0 60px 120px rgba(0,0,0,.04);
+  }
+  .notch { width: 126px; height: 36px; background: #000; border-radius: 20px; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10; }
+  .lt .notch { background: #1e1e1e; }
+  .sb { height: 58px; padding: 16px 28px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; }
+  .dk .sb { color: #e0dcd4; }
+  .lt .sb { color: #2a2820; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ════════════════════════════════════════════
+     THE THRESHOLD — the design idea
+
+     The casting ritual is a 1.2-second crossing:
+     void contracts → darkness → answer emerges.
+
+     This IS the app. Every screen is a ROOM
+     the user has stepped into. The rooms get
+     progressively warmer as the Oracle speaks.
+
+     Cast = cold (the threshold, before crossing)
+     Reading = warm (the Oracle's chamber, after crossing)
+     天時 = warmest (the cosmos, the largest room)
+
+     Color temperature IS narrative position.
+  ════════════════════════════════════════════ */
+
+  /* Room temperatures */
+  .phone.dk.room-cold { background: #08080c; } /* blue-black: the threshold */
+  .phone.dk.room-warm { background: #0c0a08; } /* amber-black: the Oracle's chamber */
+  .phone.dk.room-cosmos { background: #0a0808; } /* deep warm: the season room */
+  .phone.lt.room-cold { background: #f0f0f0; } /* cool neutral */
+  .phone.lt.room-warm { background: #f5f2ec; } /* warm paper */
+  .phone.lt.room-cosmos { background: #f8f4ec; } /* warmest paper */
+
+  /* The cinnabar threshold mark — appears at transition points */
+  .threshold-mark { height: 2px; margin: 0 32px; }
+  .dk .threshold-mark { background: linear-gradient(90deg, transparent, rgba(180,100,70,.15), transparent); }
+  .lt .threshold-mark { background: linear-gradient(90deg, transparent, rgba(160,80,50,.08), transparent); }
+
+  /* ═══ CAST — THE COLD ROOM ═══ */
+  .cold-room { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
+  .cr-question { font-size: 14px; font-weight: 400; padding-bottom: 20px; margin-bottom: auto; }
+  .dk .cr-question { color: #4a4858; } /* cool-tinted gray */
+  .lt .cr-question { color: #8a8890; }
+  .cr-void { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  /* The threshold itself — a horizontal line the user must cross */
+  .cr-line { width: 200px; height: 1px; margin-bottom: 32px; }
+  .dk .cr-line { background: linear-gradient(90deg, transparent, rgba(180,100,70,.2), transparent); }
+  .lt .cr-line { background: linear-gradient(90deg, transparent, rgba(160,80,50,.12), transparent); }
+  .cr-glyph { font-size: 64px; margin-bottom: 20px; }
+  .dk .cr-glyph { color: #3a3848; } /* cold, dormant */
+  .lt .cr-glyph { color: #c0bec8; }
+  .cr-btn {
+    font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; padding: 16px 36px; cursor: pointer;
+    border: none; border-radius: 14px; transition: all .4s var(--ease);
+  }
+  .dk .cr-btn { background: rgba(180,100,70,.08); color: #b08060; border: 1px solid rgba(180,100,70,.12); }
+  .dk .cr-btn:hover { background: rgba(180,100,70,.14); border-color: rgba(180,100,70,.2); }
+  .lt .cr-btn { background: rgba(160,80,50,.04); color: #a06848; border: 1px solid rgba(160,80,50,.08); }
+  .lt .cr-btn:hover { background: rgba(160,80,50,.08); }
+  .cr-line2 { width: 200px; height: 1px; margin-top: 32px; }
+  .dk .cr-line2 { background: linear-gradient(90deg, transparent, rgba(180,100,70,.2), transparent); }
+  .lt .cr-line2 { background: linear-gradient(90deg, transparent, rgba(160,80,50,.12), transparent); }
+  .cr-season { margin-top: auto; text-align: center; font-size: 12px; }
+  .dk .cr-season { color: #2a2838; }
+  .lt .cr-season { color: #b0aeb8; }
+
+  /* ═══ READING — THE WARM ROOM ═══ */
+  .warm-room { padding: 16px 0 60px; }
+  .wr-header { text-align: center; padding: 0 32px 24px; }
+  .wr-num { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .dk .wr-num { color: #5a5448; }
+  .lt .wr-num { color: #8a8478; }
+  .wr-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; line-height: 1.15; margin-bottom: 6px; }
+  .dk .wr-name { color: #e8e0d4; }
+  .lt .wr-name { color: #2a2420; }
+  .wr-cn { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; font-style: italic; letter-spacing: .1em; }
+  .dk .wr-cn { color: #c9a868; }
+  .lt .wr-cn { color: #7a6428; }
+
+  .wr-hex { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; }
+  .wr-hex .hrow { display: flex; gap: 14px; height: 7px; align-items: center; }
+  .wr-hex .seg { height: 7px; border-radius: 3px; }
+  .wr-hex .seg.yang { width: 130px; }
+  .wr-hex .seg.yin { width: 56px; }
+  .dk .wr-hex .seg { background: #c9a868; }
+  .lt .wr-hex .seg { background: #a08838; }
+  .dk .wr-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #b08060; box-shadow: 0 0 8px rgba(176,128,96,.15); }
+  .lt .wr-hex .cdot { width: 7px; height: 7px; border-radius: 50%; background: #a06848; }
+
+  .wr-section { padding: 0 32px; margin-bottom: 8px; }
+  .wr-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .dk .wr-label { color: #4a4438; }
+  .lt .wr-label { color: #a09888; }
+
+  /* Oracle text — warm, serif, the answer you crossed for */
+  .wr-oracle { padding: 20px 32px; margin: 0; border-radius: 0; }
+  .dk .wr-oracle { background: rgba(201,168,104,.02); }
+  .lt .wr-oracle { background: rgba(201,168,104,.03); }
+  .wr-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; font-style: italic; line-height: 1.8; }
+  .dk .wr-oracle-text { color: #dcc889; }
+  .lt .wr-oracle-text { color: #7a6428; }
+
+  .wr-commentary { font-size: 14px; line-height: 1.7; }
+  .dk .wr-commentary { color: #5a5448; }
+  .lt .wr-commentary { color: #7a7468; }
+
+  .wr-notes { padding: 20px 32px; }
+  .wr-notes-input { font-size: 14px; padding: 12px 0; }
+  .dk .wr-notes-input { color: #3a3830; border-bottom: 1px solid rgba(255,255,255,.03); }
+  .lt .wr-notes-input { color: #a09888; border-bottom: 1px solid rgba(0,0,0,.04); }
+
+  .wr-save { padding: 20px 32px; }
+  .wr-btn { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all .3s var(--ease); }
+  .dk .wr-btn { background: rgba(176,128,96,.1); color: #b08060; }
+  .dk .wr-btn:hover { background: rgba(176,128,96,.15); }
+  .lt .wr-btn { background: rgba(160,104,72,.06); color: #a06848; }
+
+  /* ═══ 天時 — THE COSMOS ROOM ═══ */
+  .cosmos-room { padding: 16px 0 60px; }
+  .cos-header { text-align: center; padding: 0 32px 20px; }
+  .cos-cn { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1; margin-bottom: 8px; }
+  .dk .cos-cn { color: #c9a868; }
+  .lt .cos-cn { color: #7a6428; }
+  .cos-en { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+  .dk .cos-en { color: #e8e0d4; }
+  .lt .cos-en { color: #2a2420; }
+  .cos-detail { font-size: 11px; letter-spacing: 1.5px; }
+  .dk .cos-detail { color: #4a4438; }
+  .lt .cos-detail { color: #a09888; }
+
+  .cos-oracle { padding: 24px 32px; }
+  .dk .cos-oracle { background: rgba(201,168,104,.025); }
+  .lt .cos-oracle { background: rgba(201,168,104,.035); }
+  .cos-oracle-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; font-style: italic; line-height: 1.9; text-align: center; }
+  .dk .cos-oracle-text { color: #dcc889; }
+  .lt .cos-oracle-text { color: #7a6428; }
+
+  .cos-data { padding: 24px 32px; }
+  .cos-row { display: flex; justify-content: space-between; padding: 10px 0; }
+  .dk .cos-row { border-bottom: 1px solid rgba(255,255,255,.02); }
+  .lt .cos-row { border-bottom: 1px solid rgba(0,0,0,.03); }
+  .cos-row-l { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .dk .cos-row-l { color: #3a3428; }
+  .lt .cos-row-l { color: #a09888; }
+  .cos-row-v { font-size: 14px; font-weight: 500; }
+  .dk .cos-row-v { color: #9a9080; }
+  .lt .cos-row-v { color: #5a5448; }
+
+  .cos-balance { padding: 0 32px 16px; }
+  .cos-bar { height: 3px; border-radius: 2px; display: flex; margin-bottom: 6px; }
+  .dk .cos-bar { background: rgba(255,255,255,.03); }
+  .lt .cos-bar { background: rgba(0,0,0,.04); }
+  .dk .cos-bar-fill { background: #c9a868; height: 100%; border-radius: 2px; }
+  .lt .cos-bar-fill { background: #a08838; height: 100%; border-radius: 2px; }
+  .cos-bar-labels { display: flex; justify-content: space-between; font-size: 10px; }
+  .dk .cos-bar-labels { color: #3a3428; }
+  .lt .cos-bar-labels { color: #a09888; }
+
+  .cos-sync { padding: 20px 32px; }
+  .dk .cos-sync { background: rgba(201,168,104,.02); }
+  .lt .cos-sync { background: rgba(201,168,104,.03); }
+  .cos-sync-text { font-size: 15px; line-height: 1.8; text-align: center; }
+  .dk .cos-sync-text { color: #b0a898; }
+  .lt .cos-sync-text { color: #5a5448; }
+  .dk .cos-sync-text strong { color: #dcc889; font-weight: 500; }
+  .lt .cos-sync-text strong { color: #7a6428; font-weight: 500; }
+
+  .nav { height: 80px; display: flex; align-items: center; justify-content: center; gap: 28px; flex-shrink: 0; border-top: 1px solid; }
+  .dk .nav { border-color: rgba(255,255,255,.03); }
+  .lt .nav { border-color: rgba(0,0,0,.04); }
+  .nav-item { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; }
+  .dk .nav-item { color: #2a2828; }
+  .dk .nav-item.on { color: #8a7060; }
+  .lt .nav-item { color: #b0a898; }
+  .lt .nav-item.on { color: #8a6848; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal:nth-child(2) { transition-delay: .12s; }
+  .reveal:nth-child(3) { transition-delay: .24s; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="h-tag">Vision B</div>
+  <div class="h-title">"The casting ritual contracts the void,<br>then expands into the answer.<br>The entire app follows this arc."</div>
+  <div class="h-body">
+    The cast animation is 1.2 seconds: void contracts → darkness → answer emerges. That's not just an animation — it's the <b>emotional architecture</b> of the whole app. Before casting: <b>cold, sparse, the threshold</b>. After casting: <em>warm, rich, the Oracle's chamber</em>. 天時: <em>the warmest room</em>, where your reading meets the cosmos. Color temperature IS narrative position.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="reasoning">
+  <div class="r-block reveal">
+    <div class="r-observation">Emotional Observation</div>
+    <div class="r-insight">The cast screen is a moment of anticipation — the Oracle has not yet arrived. The user stands at the threshold.</div>
+    <div class="r-therefore"><b>Therefore:</b> the cast screen is cold — blue-tinted blacks, dim glyphs, cool grays. The only warm element is the cast button itself: a <b>cinnabar threshold mark</b>, the doorway to cross.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Emotional Observation</div>
+    <div class="r-insight">The reading screen is what you find AFTER crossing. The Oracle has spoken. You've arrived somewhere warm.</div>
+    <div class="r-therefore"><b>Therefore:</b> the background shifts from cold blue-black to warm amber-black. Gold enters. Serif appears. The room is warm — you've crossed the threshold into the Oracle's chamber.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Emotional Observation</div>
+    <div class="r-insight">天時 is the largest room — the cosmos itself. Your individual reading is a small pattern within the great pattern.</div>
+    <div class="r-therefore"><b>Therefore:</b> the warmest background. The most generous spacing. The Oracle interprets the season in large serif gold. The synchronicity detection is where your personal crossing meets the cosmic arc.</div>
+  </div>
+  <div class="r-block reveal">
+    <div class="r-observation">Interaction Observation</div>
+    <div class="r-insight">The user presses ONE button in the entire casting flow. Everything else is witnessing.</div>
+    <div class="r-therefore"><b>Therefore:</b> the cast button is the only element with a warm border — a literal <b>threshold line</b>. Two horizontal lines frame the glyph: you cross between them. The action color is cinnabar (earth, clay, warmth) — not cold blue.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="showcase">
+  <div class="showcase-title">Dark</div>
+  <div class="phones">
+    <div class="phone-col reveal">
+      <div class="p-label">The Threshold</div>
+      <div class="p-why">Cold room. Blue-tinted black. The Oracle hasn't arrived. The glyph is dormant. Two <em>cinnabar lines</em> frame the crossing.</div>
+      <div class="phone dk room-cold">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cold-room">
+            <div class="cr-question">What weighs on your mind?</div>
+            <div class="cr-void">
+              <div class="cr-line"></div>
+              <div class="cr-glyph">☰</div>
+              <div class="cr-btn">Cross</div>
+              <div class="cr-line2"></div>
+            </div>
+            <div class="cr-season">雨水 Rain Water</div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Oracle's Chamber</div>
+      <div class="p-why">Warm room. Amber-tinted black. Gold has arrived. The threshold is behind you. The Oracle speaks in <em>warm serif gold</em>.</div>
+      <div class="phone dk room-warm">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="warm-room">
+            <div class="wr-header">
+              <div class="wr-num">Hexagram 51</div>
+              <div class="wr-name">The Arousing</div>
+              <div class="wr-cn">震 Zhèn</div>
+            </div>
+            <div class="wr-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+            <div class="threshold-mark"></div>
+            <div class="wr-oracle">
+              <div class="wr-section"><div class="wr-label">The Judgment</div></div>
+              <div class="wr-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div>
+            </div>
+            <div class="wr-section" style="padding-top:20px">
+              <div class="wr-label">Commentary</div>
+              <div class="wr-commentary">Thunder over thunder. The eldest son, the arousing force. In the ancient court, shock preceded renewal.</div>
+            </div>
+            <div class="threshold-mark" style="margin-top:20px"></div>
+            <div class="wr-oracle" style="margin-top:0">
+              <div class="wr-section"><div class="wr-label">Oracle Interpretation</div></div>
+              <div class="wr-oracle-text">The ground shakes so that what is loose may fall away. Stand still within the shock. This is how new things are born.</div>
+            </div>
+            <div class="wr-notes">
+              <div class="wr-section"><div class="wr-label">Your Reflections</div></div>
+              <div class="wr-notes-input">Write what this means to you...</div>
+            </div>
+            <div class="wr-save"><div class="wr-btn">Save Reading</div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+
+    <div class="phone-col reveal">
+      <div class="p-label">The Cosmos</div>
+      <div class="p-why">Warmest room. The season wraps around you. Your reading is a ripple in the cosmic pattern.</div>
+      <div class="phone dk room-cosmos">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cosmos-room">
+            <div class="cos-header">
+              <div class="cos-cn">雨水</div>
+              <div class="cos-en">Rain Water</div>
+              <div class="cos-detail">Yǔshuǐ · Feb 19 — Mar 5, 2026</div>
+            </div>
+            <div class="cos-oracle">
+              <div class="cos-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. Not the force of spring — but its first whisper.</div>
+            </div>
+            <div class="cos-data">
+              <div class="cos-row"><div class="cos-row-l">Trigram</div><div class="cos-row-v">☳ Thunder · 震 Zhèn</div></div>
+              <div class="cos-row"><div class="cos-row-l">Element</div><div class="cos-row-v">木 Wood · East</div></div>
+              <div class="cos-row"><div class="cos-row-l">Virtue</div><div class="cos-row-v">仁 Benevolence</div></div>
+            </div>
+            <div class="cos-balance">
+              <div class="cos-bar"><div class="cos-bar-fill" style="width:38%"></div></div>
+              <div class="cos-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div>
+            </div>
+            <div class="threshold-mark"></div>
+            <div class="cos-sync">
+              <div class="cos-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. Your reading is not floating in a void — it is embedded in the living cycle of the cosmos. <strong>A genuine synchronicity.</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item on">天時</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="showcase" style="background: linear-gradient(180deg, #060605, #0a0a08 20%, #0a0a08 80%, #060605);">
+  <div class="showcase-title">Light</div>
+  <div class="phones">
+    <div class="phone-col reveal">
+      <div class="p-label">The Threshold</div>
+      <div class="phone lt room-cold">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cold-room">
+            <div class="cr-question">What weighs on your mind?</div>
+            <div class="cr-void"><div class="cr-line"></div><div class="cr-glyph">☰</div><div class="cr-btn">Cross</div><div class="cr-line2"></div></div>
+            <div class="cr-season">雨水 Rain Water</div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+    <div class="phone-col reveal">
+      <div class="p-label">The Oracle's Chamber</div>
+      <div class="phone lt room-warm">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="warm-room">
+            <div class="wr-header"><div class="wr-num">Hexagram 51</div><div class="wr-name">The Arousing</div><div class="wr-cn">震 Zhèn</div></div>
+            <div class="wr-hex">
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yin"></span><span class="seg yin"></span></div>
+              <div class="hrow"><span class="seg yang"></span><span class="cdot"></span></div>
+            </div>
+            <div class="threshold-mark"></div>
+            <div class="wr-oracle"><div class="wr-section"><div class="wr-label">The Judgment</div></div><div class="wr-oracle-text">"Shock brings success. Shock comes — oh, oh! Laughing words — ha, ha! The shock terrifies for a hundred miles."</div></div>
+            <div class="wr-section" style="padding-top:20px"><div class="wr-label">Commentary</div><div class="wr-commentary">Thunder over thunder. The eldest son, the arousing force. In the ancient court, shock preceded renewal.</div></div>
+            <div class="threshold-mark" style="margin-top:20px"></div>
+            <div class="wr-oracle" style="margin-top:0"><div class="wr-section"><div class="wr-label">Oracle Interpretation</div></div><div class="wr-oracle-text">The ground shakes so that what is loose may fall away. Stand still within the shock. This is how new things are born.</div></div>
+            <div class="wr-notes"><div class="wr-section"><div class="wr-label">Your Reflections</div></div><div class="wr-notes-input">Write what this means to you...</div></div>
+            <div class="wr-save"><div class="wr-btn">Save Reading</div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item on">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item">天時</span></div>
+      </div>
+    </div>
+    <div class="phone-col reveal">
+      <div class="p-label">The Cosmos</div>
+      <div class="phone lt room-cosmos">
+        <div class="notch"></div>
+        <div class="sb"><span>9:41</span><span style="font-size:12px">●●●●</span></div>
+        <div class="scroll">
+          <div class="cosmos-room">
+            <div class="cos-header"><div class="cos-cn">雨水</div><div class="cos-en">Rain Water</div><div class="cos-detail">Yǔshuǐ · Feb 19 — Mar 5, 2026</div></div>
+            <div class="cos-oracle"><div class="cos-oracle-text">The ice is melting. Rain replaces snow. The earth begins to remember warmth. Not the force of spring — but its first whisper.</div></div>
+            <div class="cos-data">
+              <div class="cos-row"><div class="cos-row-l">Trigram</div><div class="cos-row-v">☳ Thunder · 震 Zhèn</div></div>
+              <div class="cos-row"><div class="cos-row-l">Element</div><div class="cos-row-v">木 Wood · East</div></div>
+              <div class="cos-row"><div class="cos-row-l">Virtue</div><div class="cos-row-v">仁 Benevolence</div></div>
+            </div>
+            <div class="cos-balance"><div class="cos-bar"><div class="cos-bar-fill" style="width:38%"></div></div><div class="cos-bar-labels"><span>Yang 38%</span><span>Yin 62%</span></div></div>
+            <div class="threshold-mark"></div>
+            <div class="cos-sync"><div class="cos-sync-text">You cast <strong>Thunder</strong> during Thunder's own season. Your reading is not floating in a void — it is embedded in the living cycle of the cosmos. <strong>A genuine synchronicity.</strong></div></div>
+          </div>
+        </div>
+        <div class="nav"><span class="nav-item">Oracle</span><span class="nav-item">I Ching</span><span class="nav-item">Learn</span><span class="nav-item on">天時</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const o = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target)} }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => o.observe(el));
+</script>
+</body>
+</html>
